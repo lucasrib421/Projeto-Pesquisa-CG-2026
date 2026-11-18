@@ -1,5 +1,7 @@
 # Saída de compilação (gerada por scripts/setup.sh)
 build/
+build-container/
+__pycache__/
 
 # Grafos completos (~17 MB cada); regeneráveis e idênticos via scripts/baseline-fig11.sh
 results/**/*_eden.svg

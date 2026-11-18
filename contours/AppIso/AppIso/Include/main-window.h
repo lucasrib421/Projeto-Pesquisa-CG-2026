@@ -1,6 +1,6 @@
 #pragma once
 
-#include "uic_interface.h" 
+#include <uic_interface.h>
 #include "realtime.h" 
 #include "heightfield.h"
 #include "displacement-function.h"
