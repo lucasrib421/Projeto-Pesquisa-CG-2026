@@ -2,6 +2,8 @@
 
 **Cópia local independente de investigação, sem remotos Git.** Use `mise tasks ls`, `mise run doctor` e o [guia de operação](docs/operacao.md). A [direção vigente](docs/rumo-atual.md) mantém o canal manual do colega; a [auditoria local](artifacts/auditoria-2026-11-18/README.md) acrescenta verificações e medidas de desnível. As páginas HTML e resultados abaixo preservam a publicação de referência; suas conclusões sobre “sem degrau” devem ser lidas com as ressalvas da auditoria.
 
+[Plano de trabalho contínuo — pronto para revisão, aguardando comando de execução](PLANO_DE_TRABALHO.md).
+
 Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof. Wagner Ferreira de Barros.
 
 **Equipe:** Lucas Santos · João Victor · Luis Fhilipe

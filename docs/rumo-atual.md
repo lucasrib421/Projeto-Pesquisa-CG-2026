@@ -4,6 +4,8 @@ Revisão local de 18/11/2026. Este documento fixa o foco da investigação nesta
 
 ## Checkpoint para retomar o trabalho
 
+O [plano de trabalho contínuo](../PLANO_DE_TRABALHO.md) consolida entregas, critérios e modo de execução. Está pronto para revisão e aguarda comando do usuário; a preparação desse plano não iniciou P0.
+
 **Próxima entrega: fechar P0, com geração e exportação verificadas de ponta a ponta.** Revisão consultiva independente em 18/11 confirmou esse recorte. Não iniciar o adaptador de margens nem ampliar a bancada antes de concluir essa entrega.
 
 Contexto que precisa acompanhar a continuidade:
