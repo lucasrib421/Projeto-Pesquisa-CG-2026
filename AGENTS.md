@@ -4,6 +4,8 @@ Esta é uma cópia local independente, sem remotos Git. Leia [docs/rumo-atual.md
 
 As prioridades e critérios de conclusão estão no [ADR 0005](docs/adr/0005-consolidar-canal-e-prioridades.md). Para demonstrar a GUI, leia [interface e saídas](docs/interface-e-saidas.md): `Generation` chama o V3 original, não reaplica o CSV do rio; `--stay` mantém o experimento aberto, mas edições posteriores não atualizam automaticamente seus CSVs.
 
+Para a frente das margens, leia [pesquisa e plano de adaptação](docs/adaptacao-margens.md) e [ADR 0006](docs/adr/0006-adaptacao-local-das-margens.md). O operador local é proposto e ainda não está implementado. Medir o campo final e avaliar os atrasos existentes antecedem uma nova transformação. Não prometer preservar o histograma e a garantia por ranks após alterar alturas.
+
 Leia [docs/operacao.md](docs/operacao.md) antes de compilar, rodar experimentos ou recalcular métricas. Use `mise tasks ls` e `mise run doctor`. O mise fixa Python e chama os scripts existentes; Docker/Qt continuam necessários para geração. Não inicie serviços automaticamente para uma tarefa de análise de CSVs.
 
 Para planejar a rodada que entra no artigo e na apresentação, use o [protocolo experimental](docs/protocolo-experimental.md).

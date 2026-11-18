@@ -31,7 +31,7 @@ Fontes externas: [artigo-base](https://doi.org/10.1111/cgf.70389), [página do p
 
 | Questão | Evidência observada | Limite da conclusão |
 | --- | --- | --- |
-| O crescimento dos casos publicados completou? | Reauditoria dos 135 casos: ranks são permutações de `0..n-1`, alturas finitas e todos os nós alcançam a borda por ranks decrescentes. Sem avisos de crescimento incompleto ou ativações forçadas nesses casos. | Há um caminho de falha no código que permite exportar após interrupção do crescimento. Esses artefatos não acionaram essa falha. Não há evidência de vazamento de memória associada a ela. |
+| O crescimento dos casos publicados completou? | Reauditoria dos 135 casos: ranks são permutações de `0..n-1`, alturas finitas e todos os nós alcançam a borda por ranks decrescentes. Sem avisos de crescimento incompleto ou ativações forçadas nesses casos. | A base `8de54ec` permitia exportar após interrupção; há proteção local implementada, com integração completa ainda pendente. Os artefatos publicados não acionaram essa falha. Não há evidência de vazamento de memória associada a ela. |
 | O canal D=2 controla melhor o perfil baixo? | Nas cinco sementes, erro médio normalizado: referência `0,0406`, D=2 `0,0230`. Entalhe bilateral: referência `0%`, D=2 `85,9%`. | Uma linha, um histograma e uma máscara; não prova superioridade geral. |
 | O atraso tem efeito próprio? | D=0 e D=2 têm o mesmo erro de cotas; no perfil baixo, o entalhe passa de cerca de `0,4%` para `85,9%`. | D=2 foi escolhido durante exploração desses casos. Precisa de confirmação independente. |
 | D=2 elimina precipícios? | A assimetria média das margens no perfil baixo cai de aproximadamente `0,146` em D=never para `0,023` em D=2. | Assimetria não é declividade. Duas margens igualmente íngremes podem ter assimetria zero. “Sem degrau” é uma interpretação mais forte que a medida permite. |
@@ -53,6 +53,8 @@ Fontes externas: [artigo-base](https://doi.org/10.1111/cgf.70389), [página do p
 4. **P3 — confirmação:** outro traçado com D=2 fixado previamente e mapa P correspondente; mesmas sementes e condições equivalentes. Só escolher uma correção geométrica depois de identificar onde e por que a forma é indesejada.
 
 Os critérios verificáveis e o contrato proposto estão no [ADR 0005](adr/0005-consolidar-canal-e-prioridades.md). A interface original e a bancada do rio são fluxos distintos; ver [interface e saídas](interface-e-saidas.md).
+
+A [pesquisa de adaptação das margens](adaptacao-margens.md) e o [ADR 0006](adr/0006-adaptacao-local-das-margens.md) detalham a frente P2: fronteiras do código, literatura primária, compromisso entre atrasos existentes e operador opcional a avaliar. A hipótese é uma transição confinada ao corredor, com leito e exterior fixos. O adaptador ainda não foi implementado; histograma e conexão teriam de ser reavaliados após mudar cotas.
 
 Critérios de validade vêm antes das médias de qualidade. A comparação só sustenta a alegação delimitada que suas medidas verificam. Um resultado suficientemente bom para a investigação pode mostrar ganho de controle acompanhado de limitações de forma, desde que isso seja explicitamente demonstrado e analisado.
 

@@ -55,7 +55,11 @@ Na rodada do Mac, a busca reversa a partir das bordas alcançou todos os nós da
 
 Há um contraexemplo ao argumento por construção para entradas arbitrárias. Na malha da rodada local da semente 239, o nó 0 é interior e nenhum dos seus cinco vizinhos está marcado como borda. Uma linha da posição do nó 0 à do nó 255, com cotas normalizadas 0 e 0,01 da foz à nascente, é mapeada nesses dois nós. Ambas as cotas apontam para a primeira classe. Pelo código, o nó 0 recebe rank logo após os nós de borda, antes de qualquer vizinho seu. Portanto fica sem vizinho de rank menor, ainda que a linha tenha uma aresta válida e cotas de entrada monotônicas. A verificação usa os CSVs da malha para conferir o encaixe e deduz a ordem pelo código. O AppIso não foi executado com esse CSV de contraexemplo.
 
-Quando a frente esvazia, o gerador pode liberar um nó antecipadamente, forçar a próxima semente ou encerrar o crescimento com um aviso. A rotina de experimento segue para a conversão em cotas sem checar se todos os ranks foram atribuídos. Para uma validação de geração, conferir ao menos o preenchimento dos ranks, a continuidade do leito e o alcance à borda antes de interpretar ou publicar a saída. Para validar o relevo final, aplicar as medições ao campo numérico interpolado.
+Quando a frente esvazia, o gerador pode liberar um nó antecipadamente, forçar a próxima semente ou encerrar o crescimento. Na base publicada `8de54ec`, a rotina seguia para conversão em cotas após o aviso, sem verificar conclusão. Nesta cópia há proteção local para devolver erro antes da conversão, ainda pendente de integração completa do AppIso. Para validar uma geração, conferir preenchimento dos ranks, continuidade do leito e alcance à borda. O marcador de conclusão ainda não certifica PNG/SVG. Para validar o relevo final, aplicar as medições ao campo numérico interpolado. Ver [ADR 0005](adr/0005-consolidar-canal-e-prioridades.md).
+
+### Frente de pesquisa das margens
+
+O [plano de adaptação](adaptacao-margens.md) e o [ADR 0006](adr/0006-adaptacao-local-das-margens.md) delimitam a extensão opcional. Primeiro medir o campo final e comparar os atrasos já existentes; só introduzir um operador se houver um artefato localizado que o justifique. `mise run study-banks --out artifacts/estudo-margens-2026-11-18` reproduz a comparação de 70 casos publicados, sem gerar terrenos ou regravar referências. A análise dos casos existentes é exploratória; a confirmação exige novo traçado com parâmetros fixados.
 
 ## Fim — interpretar, mostrar e entregar
 

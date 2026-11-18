@@ -12,6 +12,7 @@ mise run doctor
 mise run test
 mise run validate results/experiment-river results/experiment-delay
 mise run bank-slopes results/experiment-delay/perfil-baixo/channel-d2
+mise run study-banks --out artifacts/estudo-margens-2026-11-18
 
 # Geração: exige o backend ativo e compilado; não é necessária para analisar CSVs.
 mise run setup
@@ -30,6 +31,8 @@ mise run experiment channel experiments/river-fig11-perfil-baixo.csv \
 No C++ local, o experimento verifica ranks antes de convertê-los em cotas. `run_status.txt` marca a tentativa como `running`, `invalid` ou `complete`. Isso impede que a análise aceite arquivos antigos deixados por uma tentativa nova que falhou no mesmo destino. Falhas de gravação dos CSVs também propagam erro. A conclusão da rotina e a integridade do grafo não certificam a qualidade das imagens ou do curso.
 
 `bank-slopes` mede `abs(Δcota)/distância XY` nas arestas entre leito e vizinhos fora do rio. Informa mediana, p95 interpolado, máximo e a aresta extrema por execução. As arestas podem ser oblíquas ao rio; isso ainda não é um perfil transversal perpendicular nem uma medida do campo reconstruído. As unidades são cotas normalizadas por unidade XY, não ângulos físicos. Os dados publicados permitem medir esse compromisso sem gerar terreno novamente. Consulte [a auditoria local](../artifacts/auditoria-2026-11-18/README.md).
+
+`study-banks --out DIR` compara referência, controle e todos os atrasos publicados dos perfis baixo/terreno, nas cinco sementes. Confere compatibilidade dos pares, calcula medidas de leito/entalhe/variação local e grava README/JSON somente sob `artifacts/`. Não altera os casos ou resumos de referência. Consulte [o estudo](../artifacts/estudo-margens-2026-11-18/README.md) e o [plano de adaptação](adaptacao-margens.md).
 
 | Uso | Onde rodar | Comandos |
 | --- | --- | --- |
