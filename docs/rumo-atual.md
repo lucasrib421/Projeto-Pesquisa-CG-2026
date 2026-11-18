@@ -2,6 +2,33 @@
 
 Revisão local de 18/11/2026. Este documento fixa o foco da investigação nesta cópia; não representa aprovação do professor nem alteração publicada pela equipe.
 
+## Checkpoint para retomar o trabalho
+
+**Próxima entrega: fechar P0, com geração e exportação verificadas de ponta a ponta.** Revisão consultiva independente em 18/11 confirmou esse recorte. Não iniciar o adaptador de margens nem ampliar a bancada antes de concluir essa entrega.
+
+Contexto que precisa acompanhar a continuidade:
+
+- A contribuição vigente é o CSV de percurso/cotas e a propagação atrasada do colega, dentro do AppIso. Continuar essa implementação. Physarum, busca automática, afluentes e novo editor gráfico permanecem fora desta etapa.
+- Esta cópia é independente e não tem remotos; branch `docs/viabilidade-curso-dagua`. Não transferir alterações ao checkout anterior ou publicar por consequência deste trabalho.
+- O professor só forneceu o enunciado conhecido, sem orientação verbal adicional. Superar o artigo não é obrigatório. O vínculo com o artigo é a autoria de rios com cotas explícitas, §6.6.
+- Há 135 casos publicados auditados e um estudo de 70 casos reaproveitados dessas bancadas. **Não são 205 execuções novas.** Esses resultados não certificam drenagem física na superfície reconstruída.
+- Há 17 testes leves aprovados, incluindo o verificador C++ de ranks. O AppIso com a proteção local ainda não foi compilado/exercitado nesta cópia. A validação anterior em Docker no Mac não testa automaticamente esses novos commits C++.
+- D=1 e D=2 têm compromisso exploratório entre entalhe e variação local. O adaptador de margens não está implementado; não há evidência para chamá-lo de solução concluída.
+- Ambiente conferido por `mise run doctor`: Mac arm64, Python 3.12.13, CMake nativo ausente, daemon Docker indisponível e esta cópia sem AppIso compilado. O diagnóstico não iniciou serviços.
+- Marcos de implementação: `5c31620` (operação/mise), `59a4fae` (guarda e auditoria), `1f817f4` (estudo dos atrasos); pesquisa/plano em `c726dde`. Use `git log` e `git status` para conferir o estado atual.
+
+### Entrega imediata e critérios de conclusão
+
+1. Compilar o AppIso local com paralelismo 2, registrando ambiente e revisão. Executar só `baseline` e `channel D=2`, perfil baixo, semente 239, em destinos próprios sob `artifacts/`. Não repetir as 135 execuções para essa integração.
+2. Confirmar que CSVs e PNG/SVG são novos, legíveis e pertencem à mesma tentativa. O marcador `complete` só deve ser aceito depois dessas verificações; hoje as chamadas visuais não propagam essa confirmação.
+3. Testar crescimento realmente bloqueado usando `IsoVectoGenerationRiver`, sem injetar ranks inválidos. Fixture proposta: malha pequena com interior profundo; reservar como sementes de rank-alvo 0 todos os nós interiores adjacentes à borda, em `Channel` com atraso -1. Esse anel não propaga; a fixture deve confirmar previamente que existem nós além dele. A geração deve devolver `false`. É um caso artificial de regressão da classe, não um novo curso de referência.
+4. Verificar que o caminho de experimento interrompe antes da conversão/exportação quando o crescimento falha. Testar também falha de gravação visual e nova tentativa fracassada em um destino que contém artefatos antigos.
+5. Guardar um relatório de integração com comandos, códigos de saída, verificações e limitações. Não marcar P0 concluído sem compilação e execuções reais. Se a infraestrutura impedir a rodada, registrar exatamente a etapa não executada.
+
+Formato de relatório, fixture e diretórios são decisões técnicas que podem avançar sem novos requisitos do usuário. Tolerância da foz, largura de corredor e limite de precipício não bloqueiam P0; não inventá-los para concluir essa etapa.
+
+**Entrega seguinte, após P0:** exportar numericamente o mesmo `HeightField` usado no PNG, com transformação espacial e escala, e conferir uma rampa nos dois eixos. Só então medir os cortes D=1/D=2 e decidir se a adaptação local é necessária. Fontes, pontos de intervenção e critérios permanecem no [plano de margens](adaptacao-margens.md), sem reabrir a pesquisa geral.
+
 ## Procedência e isolamento
 
 A base do colega é o commit `8de54eccc5d8196c2a92892e39415cd4860dccd1` de `lucasrib421/Projeto-Pesquisa-CG-2026`. A consulta remota em 18/11 encontrou esse mesmo commit em `main`. A página pública foi lida e seu HTML coincide com o `index.html` dessa base (SHA256 `3fe557ac982a720378040b8e0919d8c59df1577a5ea0ff4cdf26d829e98467ba`).

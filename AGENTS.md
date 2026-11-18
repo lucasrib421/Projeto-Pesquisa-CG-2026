@@ -2,6 +2,8 @@
 
 Esta é uma cópia local independente, sem remotos Git. Leia [docs/rumo-atual.md](docs/rumo-atual.md) para o escopo vigente: consolidar e avaliar o canal manual implementado pela equipe. As propostas anteriores de roteamento automático nos ADRs 0001–0004 são exploratórias e não constituem o plano atual. Não configurar remotos, publicar ou alterar o checkout `../Projeto-Pesquisa-CG-2026` por consequência deste trabalho.
 
+Ao retomar, use o checkpoint no início de `docs/rumo-atual.md`. A próxima entrega é fechar P0 por compilação e integração reais com dois casos curtos e falhas controladas; campo numérico vem depois. Não substituir essa execução por outra rodada de planejamento ou pela repetição dos testes leves.
+
 As prioridades e critérios de conclusão estão no [ADR 0005](docs/adr/0005-consolidar-canal-e-prioridades.md). Para demonstrar a GUI, leia [interface e saídas](docs/interface-e-saidas.md): `Generation` chama o V3 original, não reaplica o CSV do rio; `--stay` mantém o experimento aberto, mas edições posteriores não atualizam automaticamente seus CSVs.
 
 Para a frente das margens, leia [pesquisa e plano de adaptação](docs/adaptacao-margens.md) e [ADR 0006](docs/adr/0006-adaptacao-local-das-margens.md). O operador local é proposto e ainda não está implementado. Medir o campo final e avaliar os atrasos existentes antecedem uma nova transformação. Não prometer preservar o histograma e a garantia por ranks após alterar alturas.
