@@ -55,6 +55,10 @@ run = "python3 -B scripts/bank_slopes.py"
 description = "Regressões de integridade e medições (sem Qt/Docker)"
 run = "python3 -B -m unittest discover -s tests -v"
 
+[tasks.study-banks]
+description = "Compara atrasos existentes; grava relatório em --out DIR"
+run = "python3 -B scripts/study_bank_tradeoff.py"
+
 [tasks.site]
 description = "Regenera HTML a partir dos resumos existentes"
 run = "bash scripts/project.sh site"
