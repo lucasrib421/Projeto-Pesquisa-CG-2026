@@ -1,5 +1,7 @@
 # Rios com elevação explícita na síntese de terrenos por iso-contornos
 
+**Cópia local independente de investigação, sem remotos Git.** Use `mise tasks ls`, `mise run doctor` e o [guia de operação](docs/operacao.md). A [direção vigente](docs/rumo-atual.md) mantém o canal manual do colega; a [auditoria local](artifacts/auditoria-2026-11-18/README.md) acrescenta verificações e medidas de desnível. As páginas HTML e resultados abaixo preservam a publicação de referência; suas conclusões sobre “sem degrau” devem ser lidas com as ressalvas da auditoria.
+
 Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof. Wagner Ferreira de Barros.
 
 **Equipe:** Lucas Santos · João Victor · Luis Fhilipe
@@ -7,6 +9,14 @@ Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof
 **Página de resultados:** https://lucasrib421.github.io/Projeto-Pesquisa-CG-2026/ (gerada por `scripts/site_page.py`)
 
 **Slides do Checkpoint 2:** https://claude.ai/artifact/1UBaWMzWhfY5voAZN24pEk
+
+[Estudo da solução implementada, comparação com a Figura 11 e plano de validação](docs/curso-dagua.md).
+
+[Guia de operação do AppIso e dos experimentos](docs/operacao.md).
+
+[Protocolo experimental e roteiro da apresentação final](docs/protocolo-experimental.md).
+
+[Decisão vigente e prioridades](docs/adr/0005-consolidar-canal-e-prioridades.md) · [Interface e interpretação das saídas](docs/interface-e-saidas.md).
 
 ## Artigo base
 
@@ -19,7 +29,7 @@ O método gera terrenos como conjuntos aninhados de curvas de nível. Um crescim
 Na seção 6.6, os autores apontam que gerar rios com largura e inclinação variáveis continua sendo um desafio: hoje o rio só pode ser sugerido pelo mapa de probabilidade P ou por várias regiões desenhadas à mão. A proposta da equipe é permitir que o usuário desenhe o rio com a **elevação do leito explícita**. Os pontos do grafo sobre o rio passam a ser sementes extras do crescimento, ativadas quando ele atinge a elevação prescrita.
 
 - **Baseline:** o método original, com o rio definido pelo mapa P (Figura 11 do artigo).
-- **Métricas medidas:** erro de elevação no leito, nós sem vizinho mais baixo (garantia de não haver bacias endorreicas), forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens) e tempo de geração.
+- **Métricas medidas:** erro de elevação no leito, nós interiores sem vizinho de rank menor, forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens) e tempo de geração. A métrica de rank verifica uma propriedade da malha. A conexão do leito com a foz no terreno interpolado requer uma medição própria.
 - **Métricas planejadas, ainda não medidas:** área de drenagem e ordem de Strahler.
 
 ## Estrutura do repositório
@@ -27,6 +37,7 @@ Na seção 6.6, os autores apontam que gerar rios com largura e inclinação var
 ```
 contours/        código do artigo (C++/Qt), importado intacto e depois modificado
 scripts/
+  project.sh     entrada para o AppIso, experimentos, análise e contêiner
   setup.sh       verifica dependências e compila em build/
   run.sh         executa o programa com o ambiente correto
   baseline-fig11.sh  reproduz a baseline (Figura 11 do artigo)
@@ -132,7 +143,7 @@ Resultados completos em `results/experiment-river/perfil-<alto|baixo|terreno>/su
 | terreno | channel | 0 | 0,024 | 37,7 | −0,040 | +0,068 |
 
 O que os resultados mostram até aqui:
-- Nenhum modo cria nós sem vizinho mais baixo: a garantia do artigo (sem bacias endorreicas) se mantém com o rio explícito.
+- Nos experimentos publicados, todos os nós interiores têm um vizinho de rank menor. Isso sustenta a conectividade por ranks até alguma borda da malha nos casos avaliados. A continuidade até a foz designada no terreno interpolado segue por medir.
 - A proposta controla a altura do leito: o erro fica no piso de quantização (o menor possível com 12 alturas). O erro da baseline em relação aos perfis é de 0,04 a 0,10.
 - Há dois efeitos distintos, e cada variante produz um:
   - **Corredor rebaixado** (`reserve`, `passive`, e também a `baseline`): o rio vira semente, o crescimento se espalha a partir dele e as margens recebem as senhas seguintes. O terreno desce numa faixa de ~60 a 100 m (até +0,16 com o perfil baixo, igual à baseline), mas o leito fica na mesma altura das margens: um lóbulo largo, sem a forma de vale (leito entalhado ~0%, inclusive na baseline).
@@ -140,11 +151,11 @@ O que os resultados mostram até aqui:
 - Um vale de rio real combina os dois efeitos (canal entalhado dentro de um vale mais largo). Nenhuma das variantes acima faz as duas coisas; o canal com espalhamento atrasado (seção seguinte) faz.
 
 Definições (em `scripts/metrics.py`):
-- **Nós sem vizinho mais baixo:** nós fora da costa sem vizinho de senha menor. É a garantia do artigo; deve ser 0.
+- **Nós sem vizinho de rank menor:** nós fora da borda sem vizinho de senha menor. O teste verifica o grafo de crescimento, onde cotas iguais podem ter ranks distintos.
 - **Erro no leito:** \|altura gerada − altura pedida\| nos nós do rio.
 - **Piso de quantização:** menor erro possível, porque o terreno só tem 12 alturas (uma por caixa do histograma).
 - **Leito entalhado nos dois lados:** nó do rio pelo menos um nível abaixo da média da margem esquerda **e** da direita (nós a 20–60 m dele e a pelo menos 20 m do traçado, separados pela direção local do rio). Mede a forma de vale. Uma versão anterior usava a média das duas margens juntas e superestimava o entalhe quando um lado era muito mais alto (ex.: 74,5% contra 37,7% no perfil terreno).
-- **Degrau (assimetria extra):** (margem esquerda − margem direita) no modo menos a mesma diferença no controle, por semente. Perto de 0: o rio não criou degrau; negativo: o vale ficou mais simétrico que o terreno natural.
+- **Assimetria extra (antes chamada de degrau):** (margem esquerda − margem direita) no modo menos a mesma diferença no controle, por semente. Perto de 0 indica pouca mudança nessa diferença média assinada. O sinal, sozinho, não indica melhora de simetria; a medida não exclui paredes locais ou duas margens igualmente íngremes.
 - **Isolinhas que cruzam o rio** (no `summary.md`): mudanças de altura entre nós consecutivos do rio.
 - **Perfil transversal** (no `summary.md`): altura média por faixa de distância até o rio. **Rebaixamento do corredor:** média das faixas 0–30 m e 30–60 m no controle menos a mesma média no modo, por semente.
 - **Abaixo das margens imediatas** (no `summary.md`, por senha e por altura): a versão por senha pode ser alta enquanto a por altura é ~0%, porque senhas próximas caem na mesma caixa de altura.
@@ -177,8 +188,8 @@ No perfil terreno, a tendência é a mesma, mas mais fraca (D = 2: 36,7% de enta
 
 O que a varredura mostra:
 - O entalhe cresce com o atraso e satura em D = 2; o corredor diminui com o atraso.
-- O degrau só aparece quando o rio **nunca** espalha: com qualquer atraso finito, depois de liberado o rio deixa o crescimento atravessar, e o outro lado não fica atrasado. Isso confirma a hipótese da parede (permanente) para o degrau do `channel`.
-- Com D = 2 e o perfil baixo, o rio fica entalhado nos dois lados **e** dentro de um corredor rebaixado, sem degrau: a primeira variante com a forma de um vale de rio. No terreno, aparece como um canal dentro de uma faixa mais escura dos dois lados.
+- O caso que **nunca** espalha apresenta maior assimetria média observada. O atraso finito permite a propagação posterior pelas margens, apoiando a hipótese de uma barreira de crescimento no `channel` sem liberação. A média não certifica ausência de degraus em todos os trechos.
+- Com D = 2 e o perfil baixo, o rio combina entalhe bilateral e corredor rebaixado. A auditoria local encontrou menor variação leito–margem que D=never, mas maior que D=0: há um compromisso entre entalhe e transição das margens. No perfil terreno, o ganho de entalhe é menor.
 
 ## Decisões de implementação (provisórias)
 
