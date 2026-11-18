@@ -12,18 +12,12 @@ import math
 import statistics
 import sys
 from pathlib import Path
-
-
-def read_info(path):
-    info = {}
-    for line in path.read_text().splitlines():
-        if '=' in line:
-            k, v = line.split('=', 1)
-            info[k] = v
-    return info
+from validate_runs import read_info, read_run
 
 
 def run_metrics(run_dir):
+    # Never turn a malformed/incomplete generation into quality statistics.
+    read_run(run_dir)
     info = read_info(run_dir / 'run_info.txt')
     nodes = {int(r['id']): r for r in csv.DictReader(open(run_dir / 'nodes.csv'))}
     neigh = {i: [] for i in nodes}
@@ -182,7 +176,7 @@ def main():
     control = {r['seed']: r for r in rows if r['mode'] == 'control'}
     effect_lines = []
     if control:
-        effect_lines = ['| Modo | Rebaixamento do corredor 0–60 m | Assimetria extra (degrau) |', '|---|---|---|']
+        effect_lines = ['| Modo | Rebaixamento do corredor 0–60 m | Assimetria extra |', '|---|---|---|']
         corridor = lambda x: (x[band_key((0, 30))] + x[band_key((30, 60))]) / 2
         for mode in modes:
             if mode == 'control':
@@ -201,7 +195,7 @@ def main():
             '(uma caixa do histograma ≈ 0,09).\n\n' + main_table +
             '\n## Forma do vale\n\n' + shape_table +
             '\n## Perfil transversal: altura média por distância até o rio\n\n' + profile_table +
-            ('\n## Efeito do rio em relação ao controle (mesmas sementes)\n\nRebaixamento: positivo = corredor mais baixo que no controle. Assimetria extra: assimetria do modo menos a do controle; perto de 0 = sem degrau criado pelo rio.\n\n' + effect_table if effect_table else ''))
+            ('\n## Efeito do rio em relação ao controle (mesmas sementes)\n\nRebaixamento: positivo = corredor mais baixo que no controle. Assimetria extra: diferença média assinada entre margens no modo menos a do controle; perto de 0 indica pouca mudança dessa média, sem garantir ausência de paredes locais.\n\n' + effect_table if effect_table else ''))
     (root / 'summary.md').write_text(text)
     print(text)
 

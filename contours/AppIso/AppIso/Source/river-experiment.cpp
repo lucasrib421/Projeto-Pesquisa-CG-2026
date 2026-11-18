@@ -4,6 +4,7 @@
 #include <QtCore/QDir>
 #include <QtCore/QElapsedTimer>
 #include <QtCore/QFile>
+#include <QtCore/QSaveFile>
 #include <QtCore/QTextStream>
 
 #include <cmath>
@@ -138,6 +139,25 @@ namespace
  */
 bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix, double spreadDelayLevels)
 {
+	if (!QDir().mkpath(prefix))
+	{
+		qCritical() << "[River] Cannot create output directory" << prefix;
+		return false;
+	}
+	// Mark every attempt before reading inputs. A failed rerun must not leave old
+	// artifacts looking like evidence for the new attempt.
+	auto writeStatus = [&](const QByteArray& status) {
+		QSaveFile file(prefix + "run_status.txt");
+		if (!file.open(QIODevice::WriteOnly) || file.write(status) != status.size() || !file.commit())
+		{
+			qCritical() << "[River] Cannot record run status in" << prefix;
+			return false;
+		}
+		return true;
+	};
+	if (!writeStatus("running\n"))
+		return false;
+
 	IsoVectoGenerationRiver::Mode genMode;
 	const bool riverInP = (mode == "baseline");
 	if (mode == "baseline" || mode == "control")
@@ -170,8 +190,6 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 		return false;
 	}
 	int corrected = MakeMonotonic(river);
-
-	QDir().mkpath(prefix);
 
 	// Same inputs and call order as GenerateFigure11, so that "baseline" with seed 239 reproduces it
 	Random::R239 = Random(seed);
@@ -227,7 +245,12 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	IsoVectoGenerationRiver gen(g, m_generation_noise, genMode, seeds, seed);
 	const int spreadDelayRanks = spreadDelayLevels < 0 ? -1 : int(std::lround(spreadDelayLevels * n / h.GetSize()));
 	gen.SetSpreadDelay(spreadDelayRanks);
-	gen.Generate();
+	if (!gen.Generate())
+	{
+		writeStatus("invalid\n");
+		qCritical() << "[River] Invalid or incomplete growth; height conversion and export cancelled";
+		return false;
+	}
 	qint64 msGrowth = timer.elapsed();
 	IsoVectoGenerationRiver::Stats stats = gen.GetStats();
 
@@ -265,6 +288,14 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 				<< m_generation_graph_result[i] << ',' << m_generation_graph_heights[i] << '\n';
 		}
 	}
+	else
+	{
+		qCritical() << "[River] Cannot export" << nodesFile.fileName();
+		return false;
+	}
+	nodesFile.close();
+	if (nodesFile.error() != QFileDevice::NoError)
+		return false;
 
 	QFile edgesFile(prefix + "edges.csv");
 	if (edgesFile.open(QIODevice::WriteOnly | QIODevice::Text))
@@ -280,6 +311,14 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 			}
 		}
 	}
+	else
+	{
+		qCritical() << "[River] Cannot export" << edgesFile.fileName();
+		return false;
+	}
+	edgesFile.close();
+	if (edgesFile.error() != QFileDevice::NoError)
+		return false;
 
 	QFile infoFile(prefix + "run_info.txt");
 	if (infoFile.open(QIODevice::WriteOnly | QIODevice::Text))
@@ -310,8 +349,16 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 			out << (i ? ";" : "") << h.Value(i);
 		out << '\n';
 	}
+	else
+	{
+		qCritical() << "[River] Cannot export" << infoFile.fileName();
+		return false;
+	}
+	infoFile.close();
+	if (infoFile.error() != QFileDevice::NoError)
+		return false;
 
 	qInfo() << "[River]" << mode << "seed" << seed << ":" << riverNodes.size() << "river nodes," << gaps << "gaps,"
 		<< stats.activatedOnTarget << "on target," << stats.alreadyAssigned << "already assigned," << stats.forcedEarly << "forced";
-	return true;
+	return writeStatus("complete\n");
 }

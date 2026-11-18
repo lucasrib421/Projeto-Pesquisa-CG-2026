@@ -1,4 +1,5 @@
 #include "river-generation.h"
+#include "rank-validation.h"
 
 #include <algorithm>
 
@@ -22,7 +23,7 @@ IsoVectoGenerationRiver::IsoVectoGenerationRiver(const GraphPoisson& z, const Sc
 	std::stable_sort(seeds.begin(), seeds.end(), [](const Seed& a, const Seed& b) { return a.targetRank < b.targetRank; });
 }
 
-void IsoVectoGenerationRiver::Generate()
+bool IsoVectoGenerationRiver::Generate()
 {
 	PreProcessRiver();
 
@@ -40,10 +41,11 @@ void IsoVectoGenerationRiver::Generate()
 			if (!ReleaseNextDelayed() && !ForceNextSeed())
 			{
 				qWarning() << "[River] Impossible to keep growing:" << R.Size() - nbAssigned << "nodes without rank";
-				break;
+				return false;
 			}
 		}
 	}
+	return nbAssigned == R.Size() && HasCompleteRanks(R.Size(), [this](int i) { return R[i]; });
 }
 
 // Same as IsoVectoGenerationV1::PreProcess, plus the reservation of river nodes
