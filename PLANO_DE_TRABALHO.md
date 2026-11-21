@@ -1,6 +1,6 @@
 # Plano de trabalho contínuo — canal e adaptação do terreno
 
-**Estado: execução sequencial autorizada em 21/11/2026; E0 concluída; E1 em andamento.**
+**Estado: execução sequencial autorizada em 21/11/2026; E0 e E1 concluídas; E2 em andamento.**
 
 Elaborado em 18/11/2026, a partir do checkpoint `0e1ee93`, dos ADRs 0005/0006 e da revisão consultiva já realizada. Este documento organiza a execução; não autoriza iniciar a implementação durante a solicitação de planejamento.
 
@@ -155,6 +155,7 @@ O usuário deu o comando de execução integral em 21/11/2026. Não há automaç
 | --- | --- | --- | --- |
 | Planejamento | Pronto para revisão | Este documento; base de contexto `0e1ee93` | Revisão e comando do usuário |
 | E0 | Concluída em 21/11 | [Relatório](artifacts/execucao-2026-11-21/e0/README.md) | Integração e falhas verificadas |
-| E1–E3 | Pendentes | Pesquisa e dados existentes referenciados acima | Aguardar dependências |
+| E1 | Concluída em 21/11 | [Campo numérico](artifacts/execucao-2026-11-21/e1/README.md) | Rampa e dois casos verificados |
+| E2–E3 | Em execução / pendente | Contrato e diagnóstico | Avançar sequencialmente |
 | E4 | Condicional, não implementada | ADR 0006 | Aguardar diagnóstico E3 |
 | E5–E6 | Pendentes | Protocolo experimental existente | Aguardar evidências anteriores |

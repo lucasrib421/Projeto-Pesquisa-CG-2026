@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "ramp": "5x4; h=2x+3y+7; all 20 values and 16-bit PNG pixels verified",
+  "fields": {
+    "baseline": {
+      "box": [
+        -500,
+        -500,
+        500,
+        500
+      ],
+      "display_isoline_range": [
+        0,
+        2500
+      ],
+      "dtype": "float64-le",
+      "format_version": 1,
+      "height_unit": "editor display units; not calibrated geographic elevations",
+      "land_mask": "domain.bin",
+      "land_mask_sha256": "ee9b68812540ae6a331a40b962976e4c2c8f848852936ae190c525d0e36e48b2",
+      "nx": 512,
+      "ny": 512,
+      "order": "j-major, i-fast",
+      "png_bits": 16,
+      "png_flip_y": true,
+      "range": [
+        -208.33333333333334,
+        2595.8910659592507
+      ],
+      "reconstruction": "IsoLineTerrain::InterpolateField",
+      "sha256": "2e29510817f153bc750994bb2ae42e36d8a27af695d75ceb93c7073a4e704a80",
+      "source_isoline_range": [
+        -0.04405258467023173,
+        0.9471042780748664
+      ]
+    },
+    "channel-d2": {
+      "box": [
+        -500,
+        -500,
+        500,
+        500
+      ],
+      "display_isoline_range": [
+        0,
+        2500
+      ],
+      "dtype": "float64-le",
+      "format_version": 1,
+      "height_unit": "editor display units; not calibrated geographic elevations",
+      "land_mask": "domain.bin",
+      "land_mask_sha256": "ee9b68812540ae6a331a40b962976e4c2c8f848852936ae190c525d0e36e48b2",
+      "nx": 512,
+      "ny": 512,
+      "order": "j-major, i-fast",
+      "png_bits": 16,
+      "png_flip_y": true,
+      "range": [
+        -208.33333333333334,
+        2594.884220676079
+      ],
+      "reconstruction": "IsoLineTerrain::InterpolateField",
+      "sha256": "919e85e6d6c67e11a1b81aec17f7678529be60e2aa85f8f925db65b9dfc6725a",
+      "source_isoline_range": [
+        -0.04405258467023173,
+        0.9471042780748664
+      ]
+    }
+  },
+  "png_identical_to_e0": true,
+  "tests": 21
+}

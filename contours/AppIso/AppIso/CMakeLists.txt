@@ -60,6 +60,7 @@ add_executable(AppIso
   Source/displacement-function.cpp
   Source/graph.cpp
   Source/growth-regression.cpp
+  Source/field-export.cpp
   Source/histogramd.cpp
   Source/iso-line.cpp
   Source/iso-line-terrain.cpp

@@ -53,6 +53,10 @@ case "$command_name" in
         esac
         ;;
     river) exec bash scripts/experiment-river.sh "$@" ;;
+    field-test)
+        (( $# == 1 )) || fail "informe diretório da rampa."
+        exec bash scripts/run.sh --self-test-field --out "$(absolute_path "$1")"
+        ;;
     delay) exec bash scripts/experiment-delay.sh "$@" ;;
     experiment)
         (( $# >= 3 )) || fail "informe modo, CSV e diretório de saída."

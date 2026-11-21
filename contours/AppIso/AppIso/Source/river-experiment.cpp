@@ -1,5 +1,9 @@
 #include "main-window.h"
 #include "river-generation.h"
+#include "iso-line-terrain.h"
+#include "field-export.h"
+
+void get_pixel_sizes_for_box(const Box2&, int, int, int&, int&);
 
 #include <QtCore/QDir>
 #include <QtCore/QElapsedTimer>
@@ -277,7 +281,16 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 
 	// Images
 	ExportIsosSVG(prefix + "isos.svg");
-	ExportIsosInterpolate(prefix + "terrain.png", 512, 512);
+	// Use one numeric field for both scientific measurements and PNG encoding.
+	IsoLines sourceIsos(m_generation_graph_heights,m_generation_histogram);
+	double sourceMin,sourceMax; sourceIsos.GetRange(sourceMin,sourceMax);
+	int fieldX,fieldY; get_pixel_sizes_for_box(m_generation_box,512,512,fieldX,fieldY);
+	HeightField field=IsoLineTerrain(m_isos).InterpolateField(m_uiw.iso_view->ViewRect(),fieldX,fieldY);
+	if (!ExportNumericField(field,prefix,sourceMin,sourceMax,m_min_height,m_max_height,&m_generation_mask))
+	{
+		writeStatus("invalid\n");
+		return false;
+	}
 	ExportNoise(prefix + "proba.png");
 	QImageReader terrainReader(prefix + "terrain.png");
 	QImageReader probaReader(prefix + "proba.png");

@@ -1,5 +1,6 @@
 #include "main-window.h"
 #include "growth-regression.h"
+#include "field-export.h"
 
 #include <QtCore/QCommandLineParser>
 #include <QtCore/QTimer>
@@ -15,6 +16,8 @@ int main(int argc, char *argv[])
 	parser.addHelpOption();
 	QCommandLineOption growthTestOption("self-test-growth", "Run actual generator regression fixtures and quit.");
 	parser.addOption(growthTestOption);
+	QCommandLineOption fieldTestOption("self-test-field", "Export and verify a two-axis ramp and quit.");
+	parser.addOption(fieldTestOption);
 	QCommandLineOption figureOption("figure", "Generate figure <n> of the paper and quit (supported: 11).", "n");
 	QCommandLineOption experimentOption("experiment", "Run the river experiment and quit: baseline, control, reserve, passive or channel.", "mode");
 	QCommandLineOption riverOption("river", "River CSV for --experiment: x,y in meters, elevation normalized to [0,1], from mouth to source.", "file");
@@ -26,6 +29,12 @@ int main(int argc, char *argv[])
 	parser.process(app);
 	if (parser.isSet(growthTestOption))
 		return RunGrowthRegression();
+	if (parser.isSet(fieldTestOption))
+	{
+		QString folder=parser.value(outOption);
+		if (!folder.endsWith('/')) folder+='/';
+		return RunFieldRegression(folder);
+	}
 
 	const bool figure = parser.isSet(figureOption);
 	const bool experiment = parser.isSet(experimentOption);

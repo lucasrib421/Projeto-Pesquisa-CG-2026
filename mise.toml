@@ -59,6 +59,14 @@ run = "python3 -B -m unittest discover -s tests -v"
 description = "Regressão real da geração: caso válido e frente bloqueada"
 run = "bash scripts/launch.sh growth-test"
 
+[tasks.field-test]
+description = "Verifica rampa numérica/PNG; argumento: pasta de saída"
+run = "bash scripts/launch.sh field-test"
+
+[tasks.field-check]
+description = "Confere campo binário, escala e máscara: pasta"
+run = "python3 -B scripts/field_data.py"
+
 [tasks.qa-integration]
 description = "QA sequencial de E0; use --out artifacts/DIR novo"
 run = "python3 -B scripts/qa_integration.py"
