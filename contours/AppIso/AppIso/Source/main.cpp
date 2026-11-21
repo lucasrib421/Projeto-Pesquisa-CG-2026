@@ -1,4 +1,5 @@
 #include "main-window.h"
+#include "growth-regression.h"
 
 #include <QtCore/QCommandLineParser>
 #include <QtCore/QTimer>
@@ -12,6 +13,8 @@ int main(int argc, char *argv[])
 	// Batch mode: generate one figure of the paper, or run the river experiment, then quit.
 	QCommandLineParser parser;
 	parser.addHelpOption();
+	QCommandLineOption growthTestOption("self-test-growth", "Run actual generator regression fixtures and quit.");
+	parser.addOption(growthTestOption);
 	QCommandLineOption figureOption("figure", "Generate figure <n> of the paper and quit (supported: 11).", "n");
 	QCommandLineOption experimentOption("experiment", "Run the river experiment and quit: baseline, control, reserve, passive or channel.", "mode");
 	QCommandLineOption riverOption("river", "River CSV for --experiment: x,y in meters, elevation normalized to [0,1], from mouth to source.", "file");
@@ -21,6 +24,8 @@ int main(int argc, char *argv[])
 	QCommandLineOption stayOption("stay", "Keep the window open after --figure or --experiment.");
 	parser.addOptions({ figureOption, experimentOption, riverOption, seedOption, delayOption, outOption, stayOption });
 	parser.process(app);
+	if (parser.isSet(growthTestOption))
+		return RunGrowthRegression();
 
 	const bool figure = parser.isSet(figureOption);
 	const bool experiment = parser.isSet(experimentOption);

@@ -9,6 +9,7 @@ usage() {
 Uso: bash scripts/project.sh <comando> [argumentos]
 
   setup                          Compila o AppIso.
+  growth-test                    Testa crescimento válido e bloqueado na classe real.
   gui                            Abre a interface do AppIso.
   fig11                          Reproduz a Figura 11.
   river [sementes...]             Roda a bateria do rio (PROFILES, MODES).
@@ -41,10 +42,11 @@ if (( $# )); then shift; fi
 
 case "$command_name" in
     help|-h|--help) usage ;;
-    setup|gui|fig11|site)
+    setup|gui|fig11|site|growth-test)
         (( $# == 0 )) || fail "$command_name não recebe argumentos."
         case "$command_name" in
             setup) exec bash scripts/setup.sh ;;
+            growth-test) exec bash scripts/run.sh --self-test-growth ;;
             gui)   exec bash scripts/run.sh ;;
             fig11) exec bash scripts/baseline-fig11.sh ;;
             site)  exec python3 -B scripts/site_page.py ;;

@@ -1,6 +1,6 @@
 # Operação do projeto
 
-O [plano de trabalho contínuo](PLANO_DE_TRABALHO.md) está pronto para revisão e aguarda comando do usuário para iniciar. Esta solicitação é de planejamento: não iniciar implementação ou serviços em consequência dela. Quando houver comando de execução, atualizar o andamento no plano e seguir as etapas e seus critérios, preservando o checkpoint.
+O usuário autorizou em 21/11/2026 executar o [plano de trabalho contínuo](PLANO_DE_TRABALHO.md) inteiro, sequencialmente, com testes e revisão. Atualizar o andamento no plano e seguir as etapas e seus critérios, preservando o checkpoint. Não repetir a antiga espera por autorização; manter os limites de isolamento e recursos.
 
 Esta é uma cópia local independente, sem remotos Git. Leia [docs/rumo-atual.md](docs/rumo-atual.md) para o escopo vigente: consolidar e avaliar o canal manual implementado pela equipe. As propostas anteriores de roteamento automático nos ADRs 0001–0004 são exploratórias e não constituem o plano atual. Não configurar remotos, publicar ou alterar o checkout `../Projeto-Pesquisa-CG-2026` por consequência deste trabalho.
 

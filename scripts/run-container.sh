@@ -5,7 +5,7 @@ repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 image="appiso-cg:ubuntu-26.04"
 
 case "${1:-}" in
-    setup|fig11|river|delay|experiment|metrics|compare|site) ;;
+    setup|fig11|river|delay|experiment|metrics|compare|site|growth-test) ;;
     gui)
         echo 'Use bash scripts/project.sh gui em Linux ou WSL2 com sessão gráfica.' >&2
         exit 2
@@ -29,7 +29,7 @@ if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
 fi
 
 case "$1" in
-    fig11|river|delay|experiment)
+    fig11|river|delay|experiment|growth-test)
         if [[ ! -x "$repo_dir/build-container/AppIso" ]]; then
             echo 'Compile primeiro com bash scripts/project.sh docker setup.' >&2
             exit 1
@@ -42,8 +42,15 @@ if [[ "$1" == setup ]] || ! docker image inspect "$image" >/dev/null 2>&1; then
 fi
 
 launcher=(bash scripts/project.sh)
+container_args=()
+for argument in "$@"; do
+    case "$argument" in
+        "$repo_dir"|"$repo_dir"/*) container_args+=("/workspace${argument#"$repo_dir"}") ;;
+        *) container_args+=("$argument") ;;
+    esac
+done
 case "$1" in
-    fig11|river|delay|experiment)
+    fig11|river|delay|experiment|growth-test)
         launcher=(xvfb-run -a -e /dev/stderr -s '-screen 0 1280x800x24' "${launcher[@]}")
         ;;
 esac
@@ -57,4 +64,4 @@ exec docker run --rm --init \
     --env PROFILES --env MODES --env DELAYS \
     --env QT_HASH_SEED=0 --env QT_QPA_PLATFORM=xcb --env LIBGL_ALWAYS_SOFTWARE=1 \
     --env XDG_CACHE_HOME=/tmp/appiso-cache \
-    "$image" "${launcher[@]}" "$@"
+    "$image" "${launcher[@]}" "${container_args[@]}"

@@ -4,8 +4,11 @@
 #include <QtCore/QDir>
 #include <QtCore/QElapsedTimer>
 #include <QtCore/QFile>
+#include <QtCore/QFileInfo>
 #include <QtCore/QSaveFile>
 #include <QtCore/QTextStream>
+#include <QtGui/QImageReader>
+#include <QtSvg/QSvgRenderer>
 
 #include <cmath>
 
@@ -157,6 +160,18 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	};
 	if (!writeStatus("running\n"))
 		return false;
+	// Remove only our expected visual files, never directories. This prevents a
+	// silent exporter failure from passing validation with a previous image.
+	for (const QString& name : {QString("isos.svg"), QString("terrain.png"), QString("proba.png")})
+	{
+		QString path = prefix + name;
+		if (QFileInfo::exists(path) && (!QFileInfo(path).isFile() || !QFile::remove(path)))
+		{
+			writeStatus("invalid\n");
+			qCritical() << "[River] Cannot replace visual artifact" << path;
+			return false;
+		}
+	}
 
 	IsoVectoGenerationRiver::Mode genMode;
 	const bool riverInP = (mode == "baseline");
@@ -264,6 +279,15 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	ExportIsosSVG(prefix + "isos.svg");
 	ExportIsosInterpolate(prefix + "terrain.png", 512, 512);
 	ExportNoise(prefix + "proba.png");
+	QImageReader terrainReader(prefix + "terrain.png");
+	QImageReader probaReader(prefix + "proba.png");
+	QSvgRenderer svg(prefix + "isos.svg");
+	if (terrainReader.read().isNull() || probaReader.read().isNull() || !svg.isValid())
+	{
+		writeStatus("invalid\n");
+		qCritical() << "[River] Missing or undecodable visual artifact" << prefix;
+		return false;
+	}
 
 	// Graph data for the metrics (scripts/metrics.py)
 	QHash<int, int> riverIndex;

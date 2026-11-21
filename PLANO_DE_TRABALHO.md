@@ -1,6 +1,6 @@
 # Plano de trabalho contínuo — canal e adaptação do terreno
 
-**Estado: pronto para revisão, aguardando comando do usuário para executar.**
+**Estado: execução sequencial autorizada em 21/11/2026; E0 concluída; E1 em andamento.**
 
 Elaborado em 18/11/2026, a partir do checkpoint `0e1ee93`, dos ADRs 0005/0006 e da revisão consultiva já realizada. Este documento organiza a execução; não autoriza iniciar a implementação durante a solicitação de planejamento.
 
@@ -147,14 +147,14 @@ Comando para autorizar a sequência inteira, incluindo a etapa condicional confo
 
 > Execute o PLANO_DE_TRABALHO.md em sequência, preserve os limites documentados e mantenha o checkpoint atualizado.
 
-O plano fica aguardando esse comando. Não foi criada automação nem iniciada execução em segundo plano.
+O usuário deu o comando de execução integral em 21/11/2026. Não há automação periódica: as etapas são conduzidas nesta frente de trabalho, uma por vez.
 
 ## 7. Registro de andamento
 
 | Etapa | Situação | Evidência/commit | Próxima ação |
 | --- | --- | --- | --- |
 | Planejamento | Pronto para revisão | Este documento; base de contexto `0e1ee93` | Revisão e comando do usuário |
-| E0 | Não iniciada neste plano | Proteção local prévia em `59a4fae`; integração pendente | Conferir ambiente e iniciar compilação após comando |
+| E0 | Concluída em 21/11 | [Relatório](artifacts/execucao-2026-11-21/e0/README.md) | Integração e falhas verificadas |
 | E1–E3 | Pendentes | Pesquisa e dados existentes referenciados acima | Aguardar dependências |
 | E4 | Condicional, não implementada | ADR 0006 | Aguardar diagnóstico E3 |
 | E5–E6 | Pendentes | Protocolo experimental existente | Aguardar evidências anteriores |
