@@ -65,7 +65,17 @@ case "$command_name" in
         output_dir="$(absolute_path "$3")"
         shift 3
         [[ -f "$river_file" ]] || fail "CSV não encontrado: $river_file"
-        exec bash scripts/run.sh --experiment "$mode" --river "$river_file" --out "$output_dir" "$@"
+        extra=()
+        while (( $# )); do
+            case "$1" in
+                --probability-map)
+                    (( $# >= 2 )) || fail "informe o mapa P."
+                    extra+=("--probability-map" "$(absolute_path "$2")"); shift 2 ;;
+                --probability-map=*) extra+=("--probability-map=$(absolute_path "${1#*=}")"); shift ;;
+                *) extra+=("$1"); shift ;;
+            esac
+        done
+        exec bash scripts/run.sh --experiment "$mode" --river "$river_file" --out "$output_dir" "${extra[@]}"
         ;;
     metrics)
         (( $# == 1 )) || fail "informe o diretório do perfil."

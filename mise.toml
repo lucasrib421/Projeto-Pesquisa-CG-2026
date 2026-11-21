@@ -67,6 +67,14 @@ run = "bash scripts/launch.sh field-test"
 description = "Confere campo binário, escala e máscara: pasta"
 run = "python3 -B scripts/field_data.py"
 
+[tasks.course-check]
+description = "Verifica curso/foz no grafo e diagnostica o campo: pasta"
+run = "python3 -B scripts/course_check.py"
+
+[tasks.qa-contract]
+description = "QA real sequencial de entradas; --out artifacts/DIR novo"
+run = "python3 -B scripts/qa_contract.py"
+
 [tasks.qa-integration]
 description = "QA sequencial de E0; use --out artifacts/DIR novo"
 run = "python3 -B scripts/qa_integration.py"

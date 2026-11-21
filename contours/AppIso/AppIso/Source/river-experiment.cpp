@@ -15,6 +15,7 @@ void get_pixel_sizes_for_box(const Box2&, int, int, int&, int&);
 #include <QtSvg/QSvgRenderer>
 
 #include <cmath>
+#include <limits>
 
 namespace
 {
@@ -46,12 +47,14 @@ namespace
 			if (line.isEmpty() || line.startsWith('#'))
 				continue;
 			QStringList cols = line.split(',');
-			if (cols.size() < 3)
-				continue;
+			if (line == "x,y,elevation") continue;
+			if (cols.size() != 3) { qCritical()<<"Invalid river CSV row"<<line; return {}; }
 			bool okx, oky, oke;
 			double x = cols[0].toDouble(&okx), y = cols[1].toDouble(&oky), e = cols[2].toDouble(&oke);
-			if (okx && oky && oke)
-				river.append({ Vector2(x, y), e });
+			if (!(okx && oky && oke) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(e)
+				|| e<0 || e>1 || std::fabs(x)>500 || std::fabs(y)>500)
+			{ qCritical()<<"Nonfinite or out-of-domain river row"<<line; return {}; }
+			river.append({ Vector2(x, y), e });
 		}
 		return river;
 	}
@@ -88,12 +91,13 @@ namespace
 	}
 
 	// Decision D4: walk the polyline with a step of r/4 and keep the nearest graph node at each step, without repetition.
-	QVector<RiverNode> MapRiverToGraph(const GraphPoisson& g, const QVector<RiverPoint>& river)
+	QVector<RiverNode> MapRiverToGraph(const GraphPoisson& g, const QVector<RiverPoint>& river, double& maxSnap)
 	{
 		QVector<RiverNode> nodes;
 		QSet<int> used;
 		auto add = [&](const Vector2& q, double e) {
 			int n = NearestNode(g, q);
+			if (n != -1) maxSnap=std::max(maxSnap,Norm(g.Position(n)-q));
 			if (n != -1 && !used.contains(n))
 			{
 				used.insert(n);
@@ -144,7 +148,8 @@ namespace
  * \param spreadDelayLevels "channel" only: delay before a river node spreads the growth, in height levels
  *        (one level = number of nodes / number of histogram bins ranks); negative = never
  */
-bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix, double spreadDelayLevels)
+bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
+	double spreadDelayLevels, const QString& probabilityFile, bool repairProfile)
 {
 	if (!QDir().mkpath(prefix))
 	{
@@ -179,6 +184,8 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 
 	IsoVectoGenerationRiver::Mode genMode;
 	const bool riverInP = (mode == "baseline");
+	if (!probabilityFile.isEmpty() && QImage(probabilityFile).isNull())
+	{ qCritical()<<"[River] Invalid probability image"<<probabilityFile; return false; }
 	if (mode == "baseline" || mode == "control")
 		genMode = IsoVectoGenerationRiver::Mode::None;
 	else if (mode == "reserve")
@@ -197,7 +204,7 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	if (!riverFile.isEmpty())
 	{
 		river = ReadRiverCsv(riverFile);
-		if (river.isEmpty())
+		if (river.size()<2)
 		{
 			qCritical() << "[River] No point read from" << riverFile;
 			return false;
@@ -208,7 +215,15 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 		qCritical() << "[River] Mode" << mode << "needs --river <file.csv>";
 		return false;
 	}
-	int corrected = MakeMonotonic(river);
+	int corrected=0;
+	if (repairProfile)
+	{
+		corrected=MakeMonotonic(river);
+		if (corrected) qWarning()<<"[River] Explicit profile repair raised points:"<<corrected;
+	}
+	else for(int k=1;k<river.size();++k)
+		if (river[k].elevation<river[k-1].elevation)
+		{ qCritical()<<"[River] Nonmonotonic profile; use --repair-profile to request the legacy correction"; return false; }
 
 	// Same inputs and call order as GenerateFigure11, so that "baseline" with seed 239 reproduces it
 	Random::R239 = Random(seed);
@@ -217,7 +232,7 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	ChangeHistogramFromFile("../Data/dems/rockies_zoom_breach.png", 12);
 	ChangeEstimatedNbParticles(3000);
 	if (riverInP)
-		ChangeNoiseFromFile("../Images/input/proba.png", 4);
+		ChangeNoiseFromFile(probabilityFile.isEmpty()?"../Images/input/proba.png":probabilityFile, 4);
 	else
 		ChangeNoise(ScalarField2(Box2(0.5), 256, 256, 1));
 
@@ -229,8 +244,11 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	const int n = g.Size();
 
 	// River nodes and target ranks (start of the histogram bin nearest to the requested elevation)
-	QVector<RiverNode> riverNodes = MapRiverToGraph(g, river);
+	double maxSnap=0;
+	QVector<RiverNode> riverNodes = MapRiverToGraph(g, river,maxSnap);
 	int gaps = CountGaps(g, riverNodes);
+	if (!river.isEmpty() && (riverNodes.size()<2 || gaps || maxSnap>2*g.Radius()))
+	{ qCritical()<<"[River] Inadmissible projection: gaps"<<gaps<<"max distance"<<maxSnap; return false; }
 
 	Histogram h = m_generation_histogram.ToHistogram(n);
 	QVector<int> binStart;
@@ -262,7 +280,9 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	// Growth
 	timer.restart();
 	IsoVectoGenerationRiver gen(g, m_generation_noise, genMode, seeds, seed);
-	const int spreadDelayRanks = spreadDelayLevels < 0 ? -1 : int(std::lround(spreadDelayLevels * n / h.GetSize()));
+	double delayCount=spreadDelayLevels*n/h.GetSize();
+	if (!std::isfinite(delayCount) || delayCount>std::numeric_limits<int>::max()) return false;
+	const int spreadDelayRanks = spreadDelayLevels < 0 ? -1 : int(std::lround(delayCount));
 	gen.SetSpreadDelay(spreadDelayRanks);
 	if (!gen.Generate())
 	{
@@ -362,6 +382,10 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	{
 		QTextStream out(&infoFile);
 		out << "mode=" << mode << '\n'
+			<< "probability_file=" << probabilityFile << '\n'
+			<< "profile_policy=" << (repairProfile?"explicit-repair":"strict") << '\n'
+			<< "max_projection_distance=" << maxSnap << '\n'
+			<< "max_projection_allowed=" << 2*g.Radius() << '\n'
 			<< "seed=" << seed << '\n'
 			<< "spread_delay_levels=" << spreadDelayLevels << '\n'
 			<< "spread_delay_ranks=" << spreadDelayRanks << '\n'

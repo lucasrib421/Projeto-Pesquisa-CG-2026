@@ -123,7 +123,8 @@ class MainWindow : public QMainWindow {
 	void GenerateFigurePresentation6(const QString&);
 
 	// River experiment (river-experiment.cpp)
-	bool RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix, double spreadDelayLevels = -1);
+	bool RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
+		double spreadDelayLevels = -1, const QString& probabilityFile = "", bool repairProfile = false);
 
 	// Parameters
 	void ResetHistogramView();

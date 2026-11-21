@@ -10,3 +10,4 @@ artifacts/**/field.bin
 results/**/*_eden.svg
 
 artifacts/**/*.log
+artifacts/execucao-*/e2/qa*/

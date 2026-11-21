@@ -1,6 +1,7 @@
 #include "main-window.h"
 #include "growth-regression.h"
 #include "field-export.h"
+#include <cmath>
 
 #include <QtCore/QCommandLineParser>
 #include <QtCore/QTimer>
@@ -25,6 +26,9 @@ int main(int argc, char *argv[])
 	QCommandLineOption delayOption("spread-delay", "For --experiment channel: height levels before a river node spreads the growth (default: -1 = never).", "levels", "-1");
 	QCommandLineOption outOption("out", "Output folder (default: Figures/).", "folder", "Figures/");
 	QCommandLineOption stayOption("stay", "Keep the window open after --figure or --experiment.");
+	QCommandLineOption probabilityOption("probability-map", "Custom baseline P map (default: Figure 11).", "file");
+	QCommandLineOption repairOption("repair-profile", "Explicitly allow raising nonmonotonic input elevations (legacy policy).");
+	parser.addOptions({ probabilityOption, repairOption });
 	parser.addOptions({ figureOption, experimentOption, riverOption, seedOption, delayOption, outOption, stayOption });
 	parser.process(app);
 	if (parser.isSet(growthTestOption))
@@ -60,7 +64,7 @@ int main(int argc, char *argv[])
 	}
 	bool delayOk;
 	const double spreadDelay = parser.value(delayOption).toDouble(&delayOk);
-	if (!delayOk)
+	if (!delayOk || !std::isfinite(spreadDelay))
 	{
 		qCritical() << "Invalid spread delay:" << parser.value(delayOption);
 		return 2;
@@ -86,7 +90,8 @@ int main(int argc, char *argv[])
 				mainWin.GenerateFigure11(outFolder);
 				qInfo() << "Figure 11 written to" << outFolder;
 			}
-			else if (mainWin.RunRiverExperiment(parser.value(experimentOption), parser.value(riverOption), seed, outFolder, spreadDelay))
+			else if (mainWin.RunRiverExperiment(parser.value(experimentOption), parser.value(riverOption), seed, outFolder, spreadDelay,
+				parser.value(probabilityOption), parser.isSet(repairOption)))
 				qInfo() << "Experiment written to" << outFolder;
 			else
 				exitCode = 1;
