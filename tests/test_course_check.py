@@ -1,4 +1,5 @@
 import sys
+import math
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'scripts'))
@@ -25,3 +26,25 @@ class Courses(unittest.TestCase):
         self.assertEqual(r['receiver'],s['receiver']);self.assertFalse(s['graph_course_valid'])
     def test_gap(self):
         self.assertFalse(course_diagnostics(self.nodes,self.neighbours,[0,2],1)['graph_course_valid'])
+    def test_reconstructed_ramp(self):
+        class Ramp:
+            dx=dy=1
+            def sample(self,x,y,**kwargs): return .1*x
+        for node in self.nodes.values(): node['target_elevation']=node['height']
+        r=course_diagnostics(self.nodes,self.neighbours,[0,1,2],1,Ramp())
+        self.assertTrue(r['field_nonascending'])
+    def test_missing_field_sample_is_not_success(self):
+        class Missing:
+            dx=dy=1
+            def sample(self,x,y,**kwargs): return None if x<.4 else .1*x
+        for node in self.nodes.values(): node['target_elevation']=node['height']
+        r=course_diagnostics(self.nodes,self.neighbours,[0,1,2],1,Missing())
+        self.assertFalse(r['field_nonascending']);self.assertGreater(r['field_missing_samples'],0)
+    def test_inter_node_barrier(self):
+        class Waves:
+            dx=dy=1
+            def sample(self,x,y,**kwargs): return .01*math.sin(math.pi*x)
+        for node in self.nodes.values(): node['target_elevation']=node['height']
+        r=course_diagnostics(self.nodes,self.neighbours,[0,1,2],1,Waves())
+        self.assertFalse(r['field_nonascending'])
+        self.assertAlmostEqual(r['field_max_barrier_rise'],.02)

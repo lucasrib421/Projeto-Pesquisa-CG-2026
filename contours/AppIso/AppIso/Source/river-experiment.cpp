@@ -247,7 +247,7 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	double maxSnap=0;
 	QVector<RiverNode> riverNodes = MapRiverToGraph(g, river,maxSnap);
 	int gaps = CountGaps(g, riverNodes);
-	if (!river.isEmpty() && (riverNodes.size()<2 || gaps || maxSnap>2*g.Radius()))
+	if (!river.isEmpty() && (riverNodes.size()<2 || gaps || maxSnap>3*g.Radius()))
 	{ qCritical()<<"[River] Inadmissible projection: gaps"<<gaps<<"max distance"<<maxSnap; return false; }
 
 	Histogram h = m_generation_histogram.ToHistogram(n);
@@ -385,7 +385,7 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 			<< "probability_file=" << probabilityFile << '\n'
 			<< "profile_policy=" << (repairProfile?"explicit-repair":"strict") << '\n'
 			<< "max_projection_distance=" << maxSnap << '\n'
-			<< "max_projection_allowed=" << 2*g.Radius() << '\n'
+			<< "max_projection_allowed=" << 3*g.Radius() << '\n'
 			<< "seed=" << seed << '\n'
 			<< "spread_delay_levels=" << spreadDelayLevels << '\n'
 			<< "spread_delay_ranks=" << spreadDelayRanks << '\n'

@@ -75,6 +75,10 @@ run = "python3 -B scripts/course_check.py"
 description = "QA real sequencial de entradas; --out artifacts/DIR novo"
 run = "python3 -B scripts/qa_contract.py"
 
+[tasks.field-study]
+description = "Bancada serial e cortes do campo; --out DIR [--generate]"
+run = "python3 -B scripts/field_study.py"
+
 [tasks.qa-integration]
 description = "QA sequencial de E0; use --out artifacts/DIR novo"
 run = "python3 -B scripts/qa_integration.py"
