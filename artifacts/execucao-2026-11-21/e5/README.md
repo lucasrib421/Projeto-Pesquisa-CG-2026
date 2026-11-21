@@ -9,3 +9,5 @@ A tendência se repetiu: D1 campo18,63% de entalhe/p95 0,005305; D2 80,44%/0,009
 Não se comprovou drenagem física nem superioridade geral. A confirmação é outro traçado na mesma máscara, não outra região geográfica ou uma amostra ampla de bacias. O protótipo de margens não foi usado, pois falhou na aceitação E4. Resultados desfavoráveis foram preservados.
 
 Reprodução: `mise run field-study --out artifacts/execucao-2026-11-21/e5 --case confirm --profiles baixo --generate`. O comando recusa divergência dos hashes congelados. `summary.md` e `report.json` contêm pares e diagnósticos, e datasets/confirm contém artefatos locais regeneráveis.
+
+Resultado desfavorável adicional: no campo da confirmação, MAE médio da referência0,03213; D1 0,03229; D2 0,03525. A melhoria nodal não implica vantagem média da superfície; não omitir esse resultado no artigo.

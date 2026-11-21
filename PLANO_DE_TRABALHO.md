@@ -1,6 +1,6 @@
 # Plano de trabalho contínuo — canal e adaptação do terreno
 
-**Estado: execução sequencial autorizada em 21/11/2026; E0–E5 executadas; E4 negativo, E6 em preparação.**
+**Estado: execução sequencial autorizada em 21/11/2026; E0–E5 executadas; E4 negativo. E6: pacote interno pronto, artigo final pendente do modelo oficial.**
 
 Elaborado em 18/11/2026, a partir do checkpoint `0e1ee93`, dos ADRs 0005/0006 e da revisão consultiva já realizada. Este documento organiza a execução; não autoriza iniciar a implementação durante a solicitação de planejamento.
 
@@ -10,7 +10,9 @@ Entregar uma investigação reproduzível sobre o canal manual implementado pelo
 
 O resultado pode ser um compromisso bem demonstrado entre entalhe e forma das margens, ou uma limitação/resultado negativo bem analisado. Não assumir superioridade geral, ganho de tempo, ausência de precipícios ou drenagem física sem verificação correspondente.
 
-## 2. Contexto que deve ser preservado
+## 2. Contexto de partida em 18/11 (histórico)
+
+O quadro abaixo registra o ponto de partida do plano. Para o estado após a execução, consulte a seção 7 e [o relatório consolidado](artifacts/execucao-2026-11-21/README.md).
 
 | Assunto | Estado conhecido |
 | --- | --- |
@@ -160,4 +162,4 @@ O usuário deu o comando de execução integral em 21/11/2026. Não há automaç
 | E3 | Concluída em 21/11 | [40 campos e diagnóstico](artifacts/execucao-2026-11-21/e3/README.md) | Compromisso e critérios E4 registrados |
 | E4 | Executada; candidatos não aprovados | [Piloto e QA](artifacts/execucao-2026-11-21/e4/README.md) | Manter desligado; confirmar D1/D2 |
 | E5 | Concluída em 21/11 | [Confirmação](artifacts/execucao-2026-11-21/e5/README.md) | Tendência replicada; limites preservados |
-| E6 | Em preparação | Conteúdo, figuras e pacote local | Modelo oficial solicitado ao usuário |
+| E6 | Pacote interno pronto; artigo final pendente | [Pacote e QA](artifacts/execucao-2026-11-21/e6/README.md) | Integrar o modelo oficial solicitado ao usuário |

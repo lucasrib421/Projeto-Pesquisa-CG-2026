@@ -4,6 +4,8 @@
 
 [Plano de trabalho contínuo — pronto para revisão, aguardando comando de execução](PLANO_DE_TRABALHO.md).
 
+**Execução de 21/11:** [resultados e QA](artifacts/execucao-2026-11-21/README.md) · [pacote acadêmico para revisão](paper/README.md) · [demonstração](docs/demonstracao.md). E0–E5 executadas; protótipo de margens recusado e desligado. E6 aguarda o modelo oficial para a diagramação final.
+
 Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof. Wagner Ferreira de Barros.
 
 **Equipe:** Lucas Santos · João Victor · Luis Fhilipe
@@ -251,3 +253,7 @@ As decisões de projeto (escolha do problema, proposta, métricas) foram tomadas
 ## Licença
 
 O código em `contours/` é dos autores do artigo, sob a licença MIT ([contours/LICENSE](contours/LICENSE)). O Qt é usado sob a LGPL.
+
+## Apoio de IA nesta cópia local
+
+Codex auxiliou na investigação, implementação de guardas/exportação/diagnósticos, bancadas, revisão consultiva, análise dos dados e redação do material de revisão. As verificações executadas e seus limites constam no registro de21/11. A equipe deve revisar e compreender o texto e o código antes de defender ou publicar. Esta declaração não atribui à IA nem à equipe a autoria do método original de Huftier et al.

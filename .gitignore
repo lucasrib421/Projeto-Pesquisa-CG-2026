@@ -2,6 +2,8 @@
 build/
 build-container/
 __pycache__/
+.venv/
+artifacts/**/render/
 artifacts/execucao-*/e0/qa*/
 artifacts/execucao-*/datasets/
 artifacts/**/field.bin
@@ -12,3 +14,4 @@ results/**/*_eden.svg
 artifacts/**/*.log
 artifacts/execucao-*/e2/qa*/
 artifacts/execucao-*/e4/qa*/
+artifacts/execucao-*/final-qa/

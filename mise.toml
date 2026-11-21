@@ -1,6 +1,7 @@
 # Qt, OpenGL and the C++ compiler remain supplied by Linux/WSL or Docker.
 [tools]
 python = "3.12.13"
+uv = "0.11.24"
 
 [env]
 QT_HASH_SEED = "0"
@@ -10,6 +11,14 @@ CMAKE_BUILD_PARALLEL_LEVEL = "2"
 [tasks.doctor]
 description = "Inspeciona ambiente e backend sem iniciar serviços"
 run = "python3 -B scripts/doctor.py"
+
+[tasks.backend]
+description = "Gerencia explicitamente Docker Desktop: status|start|stop"
+run = "bash scripts/backend.sh"
+
+[tasks.reproduce]
+description = "Reprodução serial em pasta nova; --quick ou --dry-run disponíveis"
+run = "python3 -B scripts/reproduce.py"
 
 [tasks.setup]
 description = "Compila (Docker no macOS, nativo no Linux/WSL)"
@@ -98,3 +107,12 @@ run = "python3 -B scripts/study_bank_tradeoff.py"
 [tasks.site]
 description = "Regenera HTML a partir dos resumos existentes"
 run = "bash scripts/project.sh site"
+
+[tasks.report-setup]
+description = "Instala dependências de figuras/PDF em .venv, com lock"
+run = "uv sync --frozen"
+
+[tasks.report]
+description = "Gera figuras e relatório interno de revisão; não substitui template oficial"
+depends = ["report-setup"]
+run = ".venv/bin/python scripts/build_review_report.py"

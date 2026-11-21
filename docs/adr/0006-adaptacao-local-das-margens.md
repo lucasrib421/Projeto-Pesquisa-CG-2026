@@ -2,6 +2,10 @@
 
 **Estado: direção de pesquisa vigente; operador proposto, não implementado · 18/11/2026.** Complementa o [ADR 0005](0005-consolidar-canal-e-prioridades.md), sem remover a prioridade de integração e validade.
 
+## Atualização de execução — 21/11
+
+O operador opcional foi implementado entre cotas e isolinhas, com caminho desligado compatível e testes. W30 reduziu os desníveis, mas criou células sem conexão no teste de grade e não foi aprovado; W60 foi rejeitado por ambiguidade. O resultado é negativo, o padrão continua sem adaptação e nenhuma garantia física foi alegada. [Relatório E4](../../artifacts/execucao-2026-11-21/e4/README.md). As decisões seguintes são o histórico que orientou o ensaio.
+
 ## Contexto
 
 O percurso é definido antes do crescimento, mas o relevo do leito e das margens é gerado em conjunto. O atraso controla propagação em ranks; não especifica uma largura ou limite de inclinação. O [estudo pareado](../../artifacts/estudo-margens-2026-11-18/README.md) mostra compromisso entre entalhe e variação local inclusive nos atrasos intermediários.

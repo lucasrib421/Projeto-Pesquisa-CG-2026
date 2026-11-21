@@ -2,7 +2,15 @@
 
 Revisão local de 18/11/2026. Este documento fixa o foco da investigação nesta cópia; não representa aprovação do professor nem alteração publicada pela equipe.
 
-## Checkpoint para retomar o trabalho
+## Checkpoint atual — execução de 21/11/2026
+
+O usuário autorizou executar o plano inteiro, serialmente. E0–E5 foram executadas: integração e falhas reais, campo numérico/PNG, contrato de curso/foz, 40 casos exploratórios, piloto opcional recusado e 20 casos de confirmação. Há 36 regressões leves e uma reprodução rápida final aprovada. O [registro de execução](../artifacts/execucao-2026-11-21/README.md) concentra evidências e comandos.
+
+O protótipo E4 é código experimental desligado: W30 preservou leito/exterior e suavizou, mas introduziu1.622 células sem conexão no teste de grade; W60 foi recusado por sobreposição. Não foi incorporado como solução aprovada. D1/D2 reproduziram o compromisso de entalhe/desnível na nova linha; nenhum percurso de campo passou no teste estrito de não ascensão.
+
+E6: conteúdo Markdown/LaTeX, bibliografia, figuras e relatório interno de oito páginas prontos para revisão. O modelo oficial não está nos arquivos recebidos e não há URL no enunciado; foi solicitado ao usuário. Não substituir esse modelo nem declarar o artigo final concluído. Próxima ação externa: receber modelo e adaptar/compilar/revisar o artigo. Revisão da equipe e publicação permanecem pendentes; nenhum push ou alteração no checkout anterior.
+
+## Histórico do checkpoint de planejamento (18/11)
 
 O [plano de trabalho contínuo](../PLANO_DE_TRABALHO.md) consolida entregas, critérios e modo de execução. Está pronto para revisão e aguarda comando do usuário; a preparação desse plano não iniciou P0.
 

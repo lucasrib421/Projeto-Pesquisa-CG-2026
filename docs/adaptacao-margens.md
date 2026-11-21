@@ -140,4 +140,7 @@ Se o protótipo não reduzir o artefato com custos aceitáveis, reportar esse li
 
 ## 9. Estado da entrega
 
+**Atualização de 21/11:** M0–M4 foram executados até o piloto e confirmação; consulte [registro](../artifacts/execucao-2026-11-21/README.md). Há campo numérico, testes reais e 60 casos novos. O adaptador opcional foi implementado e ensaiado: W30 falhou na aceitação de conectividade do campo; W60 foi recusado por ambiguidade. Permanece desligado e não aprovado. O texto abaixo preserva o estado histórico da proposta de18/11.
+
+
 Concluído nesta etapa: mapa do código, levantamento primário, plano com dependências e estudo reproduzível dos 70 casos publicados. Nenhuma nova geração ou adaptação de terreno foi executada. M0–M4 são trabalho futuro delimitado; o novo adaptador não foi implementado. Não houve mudança no artigo original, na base do colega, no comportamento do gerador ou nos resultados de referência. Esta cópia continua local, sem remotos, na branch `docs/viabilidade-curso-dagua`.

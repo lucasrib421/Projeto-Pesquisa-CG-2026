@@ -28,7 +28,7 @@ mise run experiment channel experiments/river-fig11-perfil-baixo.csv \
 
 `validate` aceita um caso ou árvores de resultados. Emite JSON na saída padrão; não regrava os casos. Retorna 1 para arquivos malformados, ranks incompletos, valores não finitos e tentativas marcadas como interrompidas; retorna 2 se não encontrar casos. `generation_valid` indica apenas integridade estrutural. A alcançabilidade por rank, as lacunas, as subidas, os patamares e a posição da foz são campos separados; um retorno 0 não significa que todos esses critérios passaram ou que existe escoamento físico. As exportações históricas sem marcador são aceitas como dados legados sujeitos às mesmas checagens estruturais.
 
-No C++ local, o experimento verifica ranks antes de convertê-los em cotas. `run_status.txt` marca a tentativa como `running`, `invalid` ou `complete`. Isso impede que a análise aceite arquivos antigos deixados por uma tentativa nova que falhou no mesmo destino. Falhas de gravação dos CSVs também propagam erro. A conclusão da rotina e a integridade do grafo não certificam a qualidade das imagens ou do curso.
+No C++ local, o experimento verifica ranks antes de convertê-los em cotas. `run_status.txt` marca a tentativa como `running`, `invalid` ou `complete`. Isso impede que a análise aceite arquivos antigos deixados por uma tentativa nova que falhou no mesmo destino. Falhas de gravação dos CSVs também propagam erro. A rotina também decodifica os PNGs e valida o SVG antes de complete. Isso verifica integridade dos arquivos, não a qualidade visual ou a drenagem do curso.
 
 `bank-slopes` mede `abs(Δcota)/distância XY` nas arestas entre leito e vizinhos fora do rio. Informa mediana, p95 interpolado, máximo e a aresta extrema por execução. As arestas podem ser oblíquas ao rio; isso ainda não é um perfil transversal perpendicular nem uma medida do campo reconstruído. As unidades são cotas normalizadas por unidade XY, não ângulos físicos. Os dados publicados permitem medir esse compromisso sem gerar terreno novamente. Consulte [a auditoria local](../artifacts/auditoria-2026-11-18/README.md).
 
@@ -42,7 +42,7 @@ No C++ local, o experimento verifica ranks antes de convertê-los em cotas. `run
 
 ## Interface e modo em lote
 
-Consulte [interface e saídas](interface-e-saidas.md) para as ações práticas e as diferenças entre editor original e bancada do rio. O botão `Generation` usa V3 e não reaplica o CSV, mesmo em uma janela aberta com `--stay`. O [ADR 0005](adr/0005-consolidar-canal-e-prioridades.md) define a prioridade de validar imagens e suas transformações; o marcador `complete` ainda não certifica PNG/SVG.
+Consulte [interface e saídas](interface-e-saidas.md) para as ações práticas e as diferenças entre editor original e bancada do rio. O botão `Generation` usa V3 e não reaplica o CSV, mesmo em uma janela aberta com `--stay`. O [ADR 0005](adr/0005-consolidar-canal-e-prioridades.md) define a prioridade de validar imagens e suas transformações; a checagem atual exige PNG decodificável e SVG válido da mesma tentativa; `complete` não certifica qualidade ou drenagem.
 
 O AppIso usa o mesmo executável nos dois modos. Sem argumentos de experimento, ele abre o editor Qt. Use esse modo para explorar máscaras, histogramas, isolinhas e a visualização 3D. O [tutorial do AppIso](../contours/TUTORIAL.md) descreve os controles. O comando `experiment` aceita `--stay` para manter a janela aberta depois de gerar um caso.
 
@@ -102,3 +102,18 @@ bash scripts/project.sh site
 ```
 
 `metrics` reescreve `summary.csv` e `summary.md` no perfil informado. `compare` lê os pares de sementes e imprime a comparação na malha. `site` reescreve o `index.html` da raiz a partir dos resumos publicados.
+
+## Execução concluída em 21/11 e novos comandos
+
+O [registro](../artifacts/execucao-2026-11-21/README.md) contém E0–E5 e a preparação E6. O artigo final ainda depende do modelo da disciplina. O protótipo --bank-width é experimental, desligado e não aprovado pelo piloto.
+
+- `mise run backend start|status|stop`: ação explícita; stop recusa encerrar com contêineres ativos.
+- `mise run reproduce --quick --out artifacts/demo-nova`: compila, roda 40 testes e QA real em destinos novos.
+- `mise run reproduce --dry-run`: lista o roteiro completo serial, sem executá-lo.
+- `mise run field-test pasta` / `field-check pasta`: rampa e leitor float64/PNG.
+- `mise run qa-contract --out artifacts/qa-nova`: sete entradas reais, incluindo erros e reparo explícito.
+- `mise run course-check pasta`: receptor fixado geometricamente e diagnósticos separados do grafo/campo.
+- `mise run field-study --out artifacts/RUN/e3 --generate`: campos originais e cortes em sequência.
+- `mise run report`: sincroniza uv.lock e gera figuras, conteúdo modular e PDF interno; não depende de Docker.
+
+As dependências gráficas testadas foram Ubuntu26.04, Qt6.10.2, Mesa/Xvfb e GCC15; não se promete compatibilidade com qualquer Qt6. Os dados volumosos de datasets/ e os logs ficam locais e regeneráveis; relatórios, entradas, códigos, lock e figuras são versionados.
