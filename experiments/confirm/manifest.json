@@ -1,0 +1,32 @@
+{
+  "status": "frozen before generation",
+  "case": "same mask, new x-displaced polyline, original low target profile",
+  "displacement": 40,
+  "sign": 1,
+  "selection": "mask geometry only; choose sign with all interior CSV points on land, tie positive",
+  "endpoint_positions_preserved": true,
+  "guide_effective_fwhm_after_power4_m": 50,
+  "resolution": [
+    512,
+    512
+  ],
+  "seeds": [
+    239,
+    240,
+    241,
+    242,
+    243
+  ],
+  "modes": [
+    "baseline",
+    "control",
+    "channel-d1",
+    "channel-d2"
+  ],
+  "bank_adapter": "disabled; E4 pilot failed acceptance",
+  "sha256": {
+    "perfil-baixo.csv": "548795c4d5d5fcdb65818cddae6fd70508e4c64f94ba7cdb4ae9593eeffdb94d",
+    "proba.png": "a1c7b9a3a043658dd243591720100c32943056e4d1fd12dff022add9acdb2326"
+  },
+  "serialization": "LF normalized before first confirmation generation"
+}

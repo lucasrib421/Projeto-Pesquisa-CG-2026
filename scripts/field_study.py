@@ -1,6 +1,7 @@
 """Sequential study of reconstructed fields; explicit per-case evidence."""
 import argparse
 import csv
+import hashlib
 import json
 import math
 import statistics
@@ -77,6 +78,12 @@ def main():
     if ROOT/'artifacts' not in out.parents: parser.error('use artifacts output')
     out.mkdir(parents=True,exist_ok=True)
     data=out.parent/'datasets'/args.case
+    confirmation=None
+    if args.case=='confirm':
+        confirmation=json.loads((ROOT/'experiments/confirm/manifest.json').read_text())
+        for name,digest in confirmation['sha256'].items():
+            if hashlib.sha256((ROOT/'experiments/confirm'/name).read_bytes()).hexdigest()!=digest:
+                raise ValueError('Confirmation inputs changed after freeze')
     rejected=[]
     for profile in args.profiles:
         csv_path=ROOT/(f'experiments/river-fig11-perfil-{profile}.csv' if args.case=='original' else f'experiments/confirm/perfil-{profile}.csv')
@@ -126,7 +133,7 @@ def main():
         group['field_nonascending']=sum(r.get('field_nonascending',False) for r in selected)
         groups.append(group)
     report={'case':args.case,'stage':'reconstructed field; not hydraulic certification','sections':'2m step, +/-60m; incomplete/ambiguous sections excluded',
-            'groups':groups,'runs':rows,'rejected_prototypes':rejected}
+            'groups':groups,'runs':rows,'rejected_prototypes':rejected,'confirmation_manifest':confirmation}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     lines=['# Reconstructed-field study','', '| Profile | Mode | n | Nodal incision % | Field incision % | Field p95 | Max barrier | Graph valid | Field nonascending |',
            '|---|---|---:|---:|---:|---:|---:|---:|---:|']

@@ -83,6 +83,10 @@ run = "python3 -B scripts/field_study.py"
 description = "Audita protótipo contra critérios prévios: base candidato --out JSON"
 run = "python3 -B scripts/qa_bank_results.py"
 
+[tasks.prepare-confirmation]
+description = "Congela segunda linha e mapa P; recusa sobrescrever após resultados"
+run = "python3 -B scripts/prepare_confirmation.py"
+
 [tasks.qa-integration]
 description = "QA sequencial de E0; use --out artifacts/DIR novo"
 run = "python3 -B scripts/qa_integration.py"
