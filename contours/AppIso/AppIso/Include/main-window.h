@@ -124,7 +124,7 @@ class MainWindow : public QMainWindow {
 
 	// River experiment (river-experiment.cpp)
 	bool RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
-		double spreadDelayLevels = -1, const QString& probabilityFile = "", bool repairProfile = false);
+		double spreadDelayLevels = -1, const QString& probabilityFile = "", bool repairProfile = false, double bankWidth = 0);
 
 	// Parameters
 	void ResetHistogramView();

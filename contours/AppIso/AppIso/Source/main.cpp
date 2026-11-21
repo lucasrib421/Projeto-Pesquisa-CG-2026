@@ -28,7 +28,8 @@ int main(int argc, char *argv[])
 	QCommandLineOption stayOption("stay", "Keep the window open after --figure or --experiment.");
 	QCommandLineOption probabilityOption("probability-map", "Custom baseline P map (default: Figure 11).", "file");
 	QCommandLineOption repairOption("repair-profile", "Explicitly allow raising nonmonotonic input elevations (legacy policy).");
-	parser.addOptions({ probabilityOption, repairOption });
+	QCommandLineOption bankOption("bank-width", "Experimental bank transition width in XY meters; 0 disables it.","meters","0");
+	parser.addOptions({ probabilityOption, repairOption, bankOption });
 	parser.addOptions({ figureOption, experimentOption, riverOption, seedOption, delayOption, outOption, stayOption });
 	parser.process(app);
 	if (parser.isSet(growthTestOption))
@@ -70,6 +71,9 @@ int main(int argc, char *argv[])
 		return 2;
 	}
 	const bool stay = parser.isSet(stayOption);
+	bool bankOk;
+	double bankWidth=parser.value(bankOption).toDouble(&bankOk);
+	if(!bankOk || !std::isfinite(bankWidth) || bankWidth<0 || bankWidth>500) return 2;
 
 	MainWindow mainWin;
 
@@ -91,7 +95,7 @@ int main(int argc, char *argv[])
 				qInfo() << "Figure 11 written to" << outFolder;
 			}
 			else if (mainWin.RunRiverExperiment(parser.value(experimentOption), parser.value(riverOption), seed, outFolder, spreadDelay,
-				parser.value(probabilityOption), parser.isSet(repairOption)))
+				parser.value(probabilityOption), parser.isSet(repairOption),bankWidth))
 				qInfo() << "Experiment written to" << outFolder;
 			else
 				exitCode = 1;

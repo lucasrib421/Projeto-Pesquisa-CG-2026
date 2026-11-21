@@ -71,11 +71,13 @@ def main():
     parser.add_argument('--profiles',nargs='+',default=['baixo','terreno'])
     parser.add_argument('--modes',nargs='+',default=['baseline','control','channel-d1','channel-d2'])
     parser.add_argument('--generate',action='store_true')
+    parser.add_argument('--allow-rejected',action='store_true',help='record explicitly incompatible bank prototypes')
     args=parser.parse_args()
     out=args.out.resolve()
     if ROOT/'artifacts' not in out.parents: parser.error('use artifacts output')
     out.mkdir(parents=True,exist_ok=True)
     data=out.parent/'datasets'/args.case
+    rejected=[]
     for profile in args.profiles:
         csv_path=ROOT/(f'experiments/river-fig11-perfil-{profile}.csv' if args.case=='original' else f'experiments/confirm/perfil-{profile}.csv')
         for label in args.modes:
@@ -93,7 +95,13 @@ def main():
                     with (path/'run.log').open('w') as file:
                         result=subprocess.run(['bash','scripts/launch.sh','experiment',mode,str(csv_path),str(path),'--seed',str(seed),*extra],
                                               cwd=ROOT,stdout=file,stderr=subprocess.STDOUT,timeout=180)
-                    if result.returncode: raise RuntimeError(f'Generation failed: {path}; read run.log')
+                    if result.returncode:
+                        log=(path/'run.log').read_text()
+                        if args.allow_rejected and 'BANK_ADAPTATION_REJECTED' in log:
+                            rejected.append({'path':str(path.relative_to(ROOT)),'reason':log.split('BANK_ADAPTATION_REJECTED')[-1].strip()})
+                            print(f'Incompatible prototype: {path}',flush=True)
+                            continue
+                        raise RuntimeError(f'Generation failed: {path}; read run.log')
                 print(f'Analyse {args.case}/{profile}/{label}/{seed}',flush=True)
                 analyse(path)
     rows=[]
@@ -118,7 +126,7 @@ def main():
         group['field_nonascending']=sum(r.get('field_nonascending',False) for r in selected)
         groups.append(group)
     report={'case':args.case,'stage':'reconstructed field; not hydraulic certification','sections':'2m step, +/-60m; incomplete/ambiguous sections excluded',
-            'groups':groups,'runs':rows}
+            'groups':groups,'runs':rows,'rejected_prototypes':rejected}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     lines=['# Reconstructed-field study','', '| Profile | Mode | n | Nodal incision % | Field incision % | Field p95 | Max barrier | Graph valid | Field nonascending |',
            '|---|---|---:|---:|---:|---:|---:|---:|---:|']

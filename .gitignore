@@ -11,3 +11,4 @@ results/**/*_eden.svg
 
 artifacts/**/*.log
 artifacts/execucao-*/e2/qa*/
+artifacts/execucao-*/e4/qa*/
