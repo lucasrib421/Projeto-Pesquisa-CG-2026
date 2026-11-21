@@ -1,12 +1,28 @@
 """Audit a bank prototype against criteria frozen before the pilot."""
 import argparse
 import bisect
+import hashlib
 from collections import deque
 import json
 import math
 from pathlib import Path
 from field_data import FieldData
 from validate_runs import read_run
+
+
+def verified_analysis(path):
+    result=json.loads((path/'analysis.json').read_text())
+    if not result.get('inputs_sha256'): raise ValueError('Analysis has no input hashes; rerun field-study analysis')
+    for name,digest in result['inputs_sha256'].items():
+        if hashlib.sha256((path/name).read_bytes()).hexdigest()!=digest:
+            raise ValueError(f'Stale analysis: {path}/{name}')
+    return result
+
+
+def comparable_fields(a,b):
+    for key in ['dtype','order','nx','ny','box','source_isoline_range','display_isoline_range','png_flip_y']:
+        if a.meta[key]!=b.meta[key]: raise ValueError(f'Incomparable fields: {key}')
+    if a.land!=b.land: raise ValueError('Incomparable land masks')
 
 
 def field_unreachable(field):
@@ -36,11 +52,17 @@ def main():
     parser.add_argument('baseline',type=Path);parser.add_argument('candidate',type=Path)
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
-    base=json.loads((args.baseline/'analysis.json').read_text())
-    new=json.loads((args.candidate/'analysis.json').read_text())
+    base=verified_analysis(args.baseline)
+    new=verified_analysis(args.candidate)
     info,nodes,edges,_,course=read_run(args.baseline)
     config,changed,new_edges,_,new_course=read_run(args.candidate)
-    assert nodes.keys()==changed.keys() and edges==new_edges and course==new_course
+    if nodes.keys()!=changed.keys() or edges!=new_edges or course!=new_course:
+        raise ValueError('Incomparable graph/course')
+    for key in ['mode','seed','poisson_radius','spread_delay_levels','histogram_keys','histogram_counts']:
+        if info[key]!=config[key]: raise ValueError(f'Incomparable configuration: {key}')
+    for i in nodes:
+        for key in ['x','y','rank','coast','river_index','target_elevation']:
+            if nodes[i].get(key)!=changed[i].get(key): raise ValueError(f'Incomparable node {i}: {key}')
     width=float(config['bank_width'])
     old_h=sorted(r['height'] for r in nodes.values());new_h=sorted(r['height'] for r in changed.values())
     ks=max(abs(bisect.bisect_right(old_h,h)-bisect.bisect_right(new_h,h))/len(nodes) for h in sorted(set(old_h+new_h)))
@@ -54,7 +76,7 @@ def main():
     bed_change=max(abs(nodes[i]['height']-changed[i]['height']) for i in course)
     exterior=max([0,*[abs(nodes[i]['height']-changed[i]['height']) for i in nodes if distance_to_course(nodes[i])>=width+.001]])
     original_field,new_field=FieldData(args.baseline),FieldData(args.candidate)
-    assert original_field.meta['box']==new_field.meta['box'] and original_field.land==new_field.land
+    comparable_fields(original_field,new_field)
     old_unreachable=field_unreachable(original_field);new_unreachable=field_unreachable(new_field)
     checks={
         'bed_preserved':bed_change<=1e-9,'exterior_preserved':exterior<=1e-9,

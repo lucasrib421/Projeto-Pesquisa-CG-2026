@@ -44,7 +44,15 @@
     "field_max_barrier_rise": 0.0075306205779257646,
     "field_nonascending": false,
     "field_bed_error_mean": 0.03428455539668354,
-    "field_rise_tolerance": 1e-06
+    "field_rise_tolerance": 1e-06,
+    "inputs_sha256": {
+      "nodes.csv": "0c8420c9b0250b8db2381ea51d33b532861a9231025d1acaad6028f6675957d7",
+      "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+      "run_info.txt": "bcead7d0aad8274f4965977db67b43098e23e99eb31d468ad8be825d4a0492d9",
+      "field.json": "8badfac2d7788cf8147bac06b92dfafbb1017fc89a4bc51381c5b77c442f17ec",
+      "field.bin": "919e85e6d6c67e11a1b81aec17f7678529be60e2aa85f8f925db65b9dfc6725a",
+      "domain.bin": "ee9b68812540ae6a331a40b962976e4c2c8f848852936ae190c525d0e36e48b2"
+    }
   },
   "candidate": {
     "path": "artifacts/execucao-2026-11-21/datasets/original/baixo/channel-d2-w30/seed-239",
@@ -74,6 +82,14 @@
     "field_max_barrier_rise": 0.005854488067300184,
     "field_nonascending": false,
     "field_bed_error_mean": 0.032957098324927665,
-    "field_rise_tolerance": 1e-06
+    "field_rise_tolerance": 1e-06,
+    "inputs_sha256": {
+      "nodes.csv": "fb857ac863f18f110814287779b0fdb8b5b5692836c54cc34f01dc699a1643ab",
+      "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+      "run_info.txt": "0acbbbcfce109778fc19ae6868d30dbaa7941ff334ce0590aa8295f71897fd42",
+      "field.json": "6ede316d424b52647ae6b4f02232fb8a4f454d56e0bf6234787fed95eb0889be",
+      "field.bin": "2461388ee1205e3ca1a91136c9a1302db7eaf9b9f56188ef673d12c7c9ddf200",
+      "domain.bin": "ee9b68812540ae6a331a40b962976e4c2c8f848852936ae190c525d0e36e48b2"
+    }
   }
 }

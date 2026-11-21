@@ -60,6 +60,8 @@ def analyse(path):
             'nodal_bed_mae':metrics['riverbed_error_mean'],'nodal_incised_pct':metrics['riverbed_incised_both_pct'],
             **shape,
             **{k:v for k,v in inspect_course(path).items() if k!='delivered_ids'}}
+    result['inputs_sha256']={name:hashlib.sha256((path/name).read_bytes()).hexdigest()
+                            for name in ['nodes.csv','edges.csv','run_info.txt','field.json','field.bin','domain.bin']}
     (path/'analysis.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
@@ -85,13 +87,21 @@ def main():
             if hashlib.sha256((ROOT/'experiments/confirm'/name).read_bytes()).hexdigest()!=digest:
                 raise ValueError('Confirmation inputs changed after freeze')
     rejected=[]
+    rows=[]
     for profile in args.profiles:
         csv_path=ROOT/(f'experiments/river-fig11-perfil-{profile}.csv' if args.case=='original' else f'experiments/confirm/perfil-{profile}.csv')
         for label in args.modes:
             for seed in args.seeds:
                 path=data/profile/label/f'seed-{seed}'
+                if not args.generate and args.allow_rejected and (path/'run_status.txt').exists() and (path/'run_status.txt').read_text().strip()=='incompatible':
+                    log=(path/'run.log').read_text()
+                    if 'BANK_ADAPTATION_REJECTED' not in log: raise ValueError(f'Unexplained rejected run: {path}')
+                    rejected.append({'path':str(path.relative_to(ROOT)),'reason':log.split('BANK_ADAPTATION_REJECTED')[-1].strip()})
+                    continue
                 if args.generate:
                     path.mkdir(parents=True,exist_ok=True)
+                    for name in ['analysis.json','cross_sections.csv']:
+                        (path/name).unlink(missing_ok=True)
                     mode='channel' if label.startswith('channel') else label
                     extra=[]
                     if mode=='channel':
@@ -110,11 +120,8 @@ def main():
                             continue
                         raise RuntimeError(f'Generation failed: {path}; read run.log')
                 print(f'Analyse {args.case}/{profile}/{label}/{seed}',flush=True)
-                analyse(path)
-    rows=[]
-    for path in sorted(data.glob('*/*/seed-*/analysis.json')):
-        row=json.loads(path.read_text());row['profile']=path.parents[2].name;row['mode']=path.parents[1].name
-        rows.append(row)
+                row=analyse(path);row['profile']=profile;row['mode']=label
+                rows.append(row)
     # Pairing checks use geometry and target course; widths never alter those.
     for row in rows:
         path=ROOT/row['path'];reference=data/row['profile']/'baseline'/f"seed-{row['seed']}"
@@ -133,7 +140,8 @@ def main():
         group['field_nonascending']=sum(r.get('field_nonascending',False) for r in selected)
         groups.append(group)
     report={'case':args.case,'stage':'reconstructed field; not hydraulic certification','sections':'2m step, +/-60m; incomplete/ambiguous sections excluded',
-            'groups':groups,'runs':rows,'rejected_prototypes':rejected,'confirmation_manifest':confirmation}
+            'groups':groups,'runs':rows,'rejected_prototypes':rejected,'confirmation_manifest':confirmation,
+            'selection':{'case':args.case,'profiles':args.profiles,'modes':args.modes,'seeds':args.seeds}}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
     lines=['# Reconstructed-field study','', '| Profile | Mode | n | Nodal incision % | Field incision % | Field p95 | Max barrier | Graph valid | Field nonascending |',
            '|---|---|---:|---:|---:|---:|---:|---:|---:|']
