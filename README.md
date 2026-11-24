@@ -1,3 +1,5 @@
+> Cópia local de preparação da entrega: base do colega `8de54ec` + mise/execução. Nenhum algoritmo de geração foi alterado nesta branch. Ver [operação](docs/execucao-mise.md). Os resultados adicionais da investigação estão na branch separada `docs/viabilidade-curso-dagua`; não foram produzidos por esta configuração enxuta. As garantias de ranks/grafo descritas abaixo não certificam, por si, drenagem na superfície interpolada.
+
 # Rios com elevação explícita na síntese de terrenos por iso-contornos
 
 Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof. Wagner Ferreira de Barros.

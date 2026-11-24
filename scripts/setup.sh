@@ -5,7 +5,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC_DIR="$REPO_DIR/contours/AppIso/AppIso"
-BUILD_DIR="$REPO_DIR/build"
+BUILD_DIR="$REPO_DIR/${APPISO_BUILD_SUBDIR:-build}"
 APT_PACKAGES="build-essential cmake ninja-build pkg-config libglew-dev qt6-base-dev qt6-base-dev-tools qt6-svg-dev"
 
 echo "=== 1/3 Verificando dependências ==="
@@ -30,7 +30,11 @@ if ! cmake -S "$SRC_DIR" -B "$BUILD_DIR" -G "$GENERATOR" -DCMAKE_BUILD_TYPE=Rele
     echo "  sudo apt install qt6-base-dev qt6-base-dev-tools qt6-svg-dev" >&2
     exit 1
 fi
-cmake --build "$BUILD_DIR" --parallel
+jobs=(--parallel)
+if [[ -n "${CMAKE_BUILD_PARALLEL_LEVEL:-}" ]]; then
+    jobs+=("$CMAKE_BUILD_PARALLEL_LEVEL")
+fi
+cmake --build "$BUILD_DIR" "${jobs[@]}"
 
 echo "=== 3/3 Ligando Data/ e Images/ ao lado do executável ==="
 # O programa carrega imagens de <pasta do executável>/Data e /Images ao iniciar

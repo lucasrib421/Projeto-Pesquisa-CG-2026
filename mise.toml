@@ -1,0 +1,48 @@
+# Qt, OpenGL and the C++ compiler remain supplied by Linux/WSL or Docker.
+[tools]
+python = "3.12.13"
+
+[env]
+QT_HASH_SEED = "0"
+PYTHONDONTWRITEBYTECODE = "1"
+CMAKE_BUILD_PARALLEL_LEVEL = "2"
+
+[tasks.doctor]
+description = "Inspeciona ambiente e backend sem iniciar serviços"
+run = "python3 -B scripts/doctor.py"
+
+[tasks.setup]
+description = "Compila (Docker no macOS, nativo no Linux/WSL)"
+run = "bash scripts/launch.sh setup"
+
+[tasks.gui]
+description = "Abre o editor em sessão gráfica Linux/WSL"
+run = "bash scripts/project.sh gui"
+
+[tasks.experiment]
+description = "Gera um caso: modo CSV saída [opções]"
+run = "bash scripts/launch.sh experiment"
+
+[tasks.fig11]
+description = "Reproduz a Figura 11 nas pastas da bancada"
+run = "bash scripts/launch.sh fig11"
+
+[tasks.river]
+description = "Executa bancada de rios [sementes]; grava em results/"
+run = "bash scripts/launch.sh river"
+
+[tasks.delay]
+description = "Executa varredura de atraso [sementes]; grava em results/"
+run = "bash scripts/launch.sh delay"
+
+[tasks.metrics]
+description = "Recalcula resumos: pasta-do-perfil"
+run = "bash scripts/project.sh metrics"
+
+[tasks.site]
+description = "Regenera HTML a partir dos resumos existentes"
+run = "bash scripts/project.sh site"
+
+[tasks.backend]
+description = "Gerencia Docker Desktop explicitamente: start|status|stop"
+run = "bash scripts/backend.sh"
