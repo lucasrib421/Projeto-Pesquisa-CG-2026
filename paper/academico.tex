@@ -1,0 +1,46 @@
+% Formato acadêmico local adotado após esclarecimento do usuário em 24/11/2026.
+% Não é um template oficial de conferência ou uma declaração de aceite.
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage[margin=1.85cm,columnsep=0.65cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazil]{babel}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage{url}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={$title$},pdfauthor={$for(author)$$author$$sep$; $endfor$}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.2em}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\begin{document}
+\twocolumn[{
+\begin{center}
+{\Large\bfseries $title$\par}
+\vspace{0.8em}
+{\normalsize $for(author)$$author$$sep$ \quad $endfor$\par}
+\vspace{0.3em}
+{\small IFNMG — Projeto de Pesquisa em Computação Gráfica, 2026/2\par}
+{\small $date$\par}
+\end{center}
+\begin{center}\begin{minipage}{0.96\textwidth}
+\small\textbf{Resumo.} $abstract$
+\par\medskip\textbf{Palavras-chave:} síntese de terrenos; iso-contornos; autoria de rios; avaliação geométrica; reprodutibilidade.
+\end{minipage}\end{center}\vspace{1em}
+}]
+$body$
+\bibliographystyle{plainnat}
+\bibliography{referencias}
+\end{document}

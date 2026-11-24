@@ -1,5 +1,7 @@
 # Execução sequencial — 21/11/2026
 
+Atualização posterior: em 24/11 o usuário esclareceu que não há modelo específico; artigo candidato compilado e camada mise isolada estão no [registro de fechamento](../entrega-2026-11-24/README.md). Este documento conserva o estado histórico da execução de 21/11.
+
 E0–E5 foram executadas nesta cópia independente, na branch `docs/viabilidade-curso-dagua`, sem remotos. Nenhum push foi feito e o checkout do colega foi preservado. As etapas, os experimentos e os contêineres de geração foram executados um por vez; a compilação usou no máximo dois processos.
 
 | Etapa | Resultado | Evidência |

@@ -1,5 +1,7 @@
 # Como operar o AppIso e os experimentos
 
+Atualização de 24/11: `mise run artigo` compila o manuscrito acadêmico em `output/pdf/artigo.pdf`, usando Pandoc 3.9.0.2 e Tectonic 0.17.0 disponíveis no host. Não inicia Docker. O mise é o ponto de entrada; esses dois binários externos devem estar instalados para compilar o artigo. A tarefa verifica presença, registra versões e confere a tabela contra os relatórios. O esclarecimento do usuário dispensou modelo específico; o candidato usa formato acadêmico local. `mise run report` continua sendo a geração do relatório técnico histórico, não o artigo. Leia [fechamento](fechamento-2026-11-29.md).
+
 O ponto de entrada desta cópia independente é `mise run <tarefa>`. O [mise.toml](../mise.toml) fixa Python 3.12.13 e chama os scripts existentes. A configuração foi verificada com mise 2026.6.1; a sintaxe segue a [documentação oficial de tarefas](https://mise.jdx.dev/tasks/toml-tasks.html). Os comandos Bash continuam disponíveis como alternativa. Os caminhos relativos são interpretados a partir da raiz do projeto, inclusive ao chamar mise de uma subpasta.
 
 ## Toolchain e comandos padronizados
@@ -105,7 +107,7 @@ bash scripts/project.sh site
 
 ## Execução concluída em 21/11 e novos comandos
 
-O [registro](../artifacts/execucao-2026-11-21/README.md) contém E0–E5 e a preparação E6. O artigo final ainda depende do modelo da disciplina. O protótipo --bank-width é experimental, desligado e não aprovado pelo piloto.
+O [registro](../artifacts/execucao-2026-11-21/README.md) contém E0–E5 e a preparação E6 daquele dia. Em 24/11 o esclarecimento do usuário dispensou modelo específico; o candidato acadêmico foi compilado com `mise run artigo`. O protótipo --bank-width é experimental, desligado e não aprovado pelo piloto.
 
 - `mise run backend start|status|stop`: ação explícita; stop recusa encerrar com contêineres ativos.
 - `mise run reproduce --quick --out artifacts/demo-nova`: compila, roda 40 testes e QA real em destinos novos.

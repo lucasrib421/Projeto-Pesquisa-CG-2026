@@ -1,41 +1,31 @@
-# Pacote técnico para revisão acadêmica
+# Artigo acadêmico para revisão da equipe
 
-**Ainda não é o artigo final da disciplina.** O enunciado exige o modelo LaTeX próprio do professor. Não há `.cls`, `.sty`, `.tex` ou arquivo de modelo no material recebido; o PDF do enunciado não contém URL de download, inclusive nas anotações. A localização do modelo foi solicitada ao usuário. Não foi escolhido outro template em substituição.
+Atualização de 24/11/2026: o usuário esclareceu que não há modelo específico, apenas perfil acadêmico. Essa orientação substitui a espera registrada em 21/11. Foi adotada diagramação local em duas colunas, sem atribuí-la a uma conferência. O PDF candidato tem nove páginas e não foi submetido.
 
-## Material pronto
+## Documento principal
 
-- `conteudo.md`: texto técnico com resultados favoráveis e desfavoráveis, hipóteses e limites.
-- `conteudo.tex`: o mesmo conteúdo como fragmento modular, sem `documentclass` inventado; não é compilável isoladamente.
-- `resultados.tex`: tabela produzida dos JSONs verificados, para inserir/reorganizar no modelo correto.
-- `referencias.bib`: referências primárias e ferramenta de figuras.
-- `figures/`: figuras PNG e PDF vetoriais de dados reais; não são imagens ilustrativas fabricadas.
-- `../output/pdf/relatorio-revisao.pdf`: relatório INTERNO de oito páginas para revisar conteúdo e figuras; não substitui a diagramação obrigatória de 8–12 páginas.
-
-O texto deve passar por revisão da equipe, confirmação de autoria e adaptação à estrutura do modelo oficial antes da entrega ao professor. O material explicita que o artigo original é de terceiros, que o canal manual é contribuição anterior do colega e que o novo protótipo local não foi aprovado pelos critérios do ensaio.
-
-## Reprodução
-
-As tarefas do mise fixam Python e uv. `uv.lock` trava as dependências do relatório em `.venv`, sem modificar o Python global. `mise run report` sincroniza o lock e chama esse Python diretamente: `uv run` apresentou erro com o caractere `:` do caminho deste workspace, embora `uv sync` funcione.
+- `artigo.md`: manuscrito editável, com problema, método, protocolo, resultados, discussão, conclusão e apêndice de reprodução.
+- `artigo.tex`: fonte compilável gerada do manuscrito.
+- `academico.tex`: formato local usado pelo Pandoc.
+- `tabela-principal.tex`: tabela gerada dos JSONs; a rotina recusa divergência dos valores no manuscrito.
+- `tabela-artigo.lua`: substitui a tabela Markdown pela versão larga na saída LaTeX.
+- `referencias.bib` e `figures/`: bibliografia e figuras científicas já verificadas.
+- `../output/pdf/artigo.pdf`: candidato à revisão da equipe, compilado com referências e inspecionado visualmente.
 
 ```bash
-mise run backend start              # macOS; apenas quando for gerar terrenos
-mise run reproduce --quick          # build + testes + integração curta
-mise run reproduce --out artifacts/repro-nova
-mise run report --run-root artifacts/execucao-2026-11-21
+mise run artigo
 ```
 
-`reproduce` é serial e recusa um destino já preenchido. O modo completo usa as entradas de confirmação já congeladas e gera campos, cortes, pilotos e relatório; não chama novamente `prepare-confirmation` para retunar a linha. A tarefa `qa-banks` conclui a auditoria mesmo com aceitação científica negativa, que permanece explícita no JSON.
+A compilação requer Pandoc e Tectonic no host (verificados: 3.9.0.2 e 0.17.0). Não inicia Docker nem gera terrenos. O mise oferece a tarefa e o script registra versões/hashes; esses dois binários não são instalados implicitamente. Para editar diretamente o LaTeX, lembrar que `mise run artigo` o regenera a partir do Markdown. A bibliografia e as figuras são carregadas de caminhos relativos à pasta `paper/`.
 
-`reproduce --dry-run` lista as chamadas sem executar. Em Linux/WSL nativo, instalar dependências conforme o guia de operação e selecionar `APPISO_BACKEND=native`; `backend start` não instala serviços Linux.
+## Revisão que falta
 
-## Pontos para defesa e revisão
+A equipe deve revisar autoria, filiação, pergunta, descrição da implementação e limites das conclusões, além de preparar a disponibilização dos artefatos e o envio. A versão está marcada como candidata; o professor não foi incluído como autor. Nenhuma publicação remota, envio ou cadastro externo foi realizado.
 
-1. A melhoria nodal não garante menor erro no campo: no novo traçado, a média observada da referência foi0,03213, contra0,03525 em D2.
-2. D2 entalha mais e também produz maior variação local que D1. A escolha é um compromisso, não uma vitória em todas as medidas.
-3. A conexão por ranks, o percurso explícito, a superfície e a imagem são objetos diferentes. O campo reconstruído não passou no teste estrito da trajetória.
-4. O piloto W30 ficou mais suave, mas introduziu células sem conexão no teste de grade; por isso não foi aprovado. W60 foi rejeitado por ambiguidade.
-5. A escala vertical do editor não é um MDE geográfico calibrado; não interpretar o desenho azul como água simulada.
+A narrativa principal é a extensão do colega e sua avaliação no grafo e no campo. O protótipo de margens recusado é um resultado secundário. Não afirmar que a referência foi superada, que houve ganho de tempo ou que o curso final é fisicamente drenável.
 
-## Pendência externa
+## Histórico técnico preservado
 
-Fornecer o modelo oficial ou sua URL. Depois será possível integrar o conteúdo, obedecer às instruções de estrutura/citações, compilar o artigo, ajustar suas 8–12 páginas e fazer uma nova QA visual. Cadastro no Cajuí, publicação GitHub e apresentação não foram realizados pelo agente.
+`conteudo.md`, `conteudo.tex`, `resultados.tex` e `../output/pdf/relatorio-revisao.pdf` pertencem ao relatório interno de 21/11. Registram o estado daquele dia, inclusive a antiga espera por modelo; não são o manuscrito vigente. `mise run report` os regenera, juntamente com figuras, a partir dos relatórios experimentais. Não sobrescreve `artigo.md`.
+
+A instrumentação e os 60 casos adicionais pertencem à branch `docs/viabilidade-curso-dagua`. A branch enxuta `entrega/mise-colega` contém o algoritmo do colega com mise/Docker, sem a instrumentação; ela não substitui a versão necessária para reproduzir as medidas do artigo. Ver `../docs/fechamento-2026-11-29.md`.

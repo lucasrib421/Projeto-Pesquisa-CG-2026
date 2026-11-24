@@ -1,6 +1,6 @@
 # Plano de trabalho contínuo — canal e adaptação do terreno
 
-**Estado: execução sequencial autorizada em 21/11/2026; E0–E5 executadas; E4 negativo. E6: pacote interno pronto, artigo final pendente do modelo oficial.**
+**Estado em 24/11: E0–E5 executadas; E4 negativo. E6: artigo candidato de nove páginas compilado e revisado visualmente, pendente da revisão da equipe. Usuário esclareceu que não há modelo específico; congeladas novas alterações de geometria.**
 
 Elaborado em 18/11/2026, a partir do checkpoint `0e1ee93`, dos ADRs 0005/0006 e da revisão consultiva já realizada. Este documento organiza a execução; não autoriza iniciar a implementação durante a solicitação de planejamento.
 
@@ -116,7 +116,7 @@ O receptor é escolhido geometricamente uma vez por realização e reutilizado n
 
 ### E6 — consolidar a entrega acadêmica
 
-**Trabalho:** preparar metodologia, tabela de diferenças em relação aos autores e ao colega, resultados visuais/numéricos, limitações, uso de IA e roteiro curto de demonstração. Organizar entradas, comandos e artefatos que sustentam o texto. Preparar o artigo de 8–12 páginas no modelo LaTeX oficial, com PDF, fontes `.tex`/`.bib` e figuras, conforme o enunciado conhecido; conferir o modelo e os requisitos ao iniciar essa entrega.
+**Trabalho:** preparar metodologia, tabela de diferenças em relação aos autores e ao colega, resultados visuais/numéricos, limitações, uso de IA e roteiro curto de demonstração. Organizar entradas, comandos e artefatos que sustentam o texto. Preparar artigo de 8–12 páginas, com PDF, fontes `.tex`/`.bib` e figuras. A previsão inicial de usar modelo específico foi substituída pelo esclarecimento do usuário em 24/11: adotar perfil acadêmico sem modelo obrigatório específico.
 
 **Critério de conclusão:** uma pessoa consegue reproduzir um caso curto e relacionar cada figura/conclusão aos dados e à revisão do código. A demonstração distingue editor original, experimento do rio e etapas de reconstrução. Não usar edição manual ou erosão PBR como se fossem a mesma versão medida nos CSVs.
 
@@ -162,4 +162,4 @@ O usuário deu o comando de execução integral em 21/11/2026. Não há automaç
 | E3 | Concluída em 21/11 | [40 campos e diagnóstico](artifacts/execucao-2026-11-21/e3/README.md) | Compromisso e critérios E4 registrados |
 | E4 | Executada; candidatos não aprovados | [Piloto e QA](artifacts/execucao-2026-11-21/e4/README.md) | Manter desligado; confirmar D1/D2 |
 | E5 | Concluída em 21/11 | [Confirmação](artifacts/execucao-2026-11-21/e5/README.md) | Tendência replicada; limites preservados |
-| E6 | Pacote interno pronto; artigo final pendente | [Pacote e QA](artifacts/execucao-2026-11-21/e6/README.md) | Integrar o modelo oficial solicitado ao usuário |
+| E6 | Candidato acadêmico de nove páginas pronto em 24/11 | [Redação, camada mise e QA](artifacts/entrega-2026-11-24/README.md) | Revisão da equipe e preparação do envio |

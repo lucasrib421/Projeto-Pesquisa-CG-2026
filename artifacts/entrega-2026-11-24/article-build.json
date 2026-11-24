@@ -1,0 +1,25 @@
+{
+  "status": "candidate for team review; not submitted",
+  "format_decision": "user clarified 24/11/2026: no specific professor template; academic format",
+  "tools": {
+    "pandoc": "pandoc 3.9.0.2",
+    "tectonic": "Tectonic 0.17.0"
+  },
+  "sha256": {
+    "paper/artigo.md": "18c5477c614b92246042a528db53d4da33684e51cae13d374d6d3cdd0a52d08e",
+    "paper/artigo.tex": "89acbd4044ef6d3ae82d29098cc628894fe12575bb69b291b0f8017480fe649c",
+    "paper/academico.tex": "d3d66dbf2c4c430e7e8b260193999d95db26edb2a7fe9978fec015eee0379120",
+    "paper/tabela-principal.tex": "a6d57cde5698f83e8d266f520a58e394b74ca7d541853d268ab7b688dba83402",
+    "paper/referencias.bib": "ccdda5d0c9d3a80fc707534cfe59c89ad5bdc1b7f121447d69a6980944f51f0a",
+    "paper/tabela-artigo.lua": "e96832c924ef931a3d03d9628f915e03edf6e2b7bbcda3b319ce16c1bed5b83a",
+    "scripts/build_article.py": "488bd006e63751c8e38b83eb50c6dcc912af1751987b6562072ee412db0517f9",
+    "output/pdf/artigo.pdf": "9cad3d45ca6eec22499a3518f96629906c605b6d7fd2890a63ccfda3ba065be2",
+    "artifacts/execucao-2026-11-21/e3/report.json": "392d18dc4d568d0a6330e9c77d717b835adb7a5c2692b4522801c38ce81c31c9",
+    "artifacts/execucao-2026-11-21/e5/report.json": "9a1fb4d14023b8de0bd3ad4cf7540ba29b0d2877d7b9c4ac3d984a8be82c7723",
+    "paper/figures/campos-e-guia.pdf": "7d21230a00e01613996677453c56911d0df25340360efef3cc5decfbffc20edf",
+    "paper/figures/compromisso.pdf": "3a15efc643f3905602528f4af86568e446cc02281ea6967408607fbbd34c47e7",
+    "paper/figures/erro-nos-campo.pdf": "47d8c0023c844c44885a6165bbd148d56dee16983d783e96e2c2d27af85c426d",
+    "paper/figures/perfil-transversal.pdf": "bc7070e5c3710e7c71bb9aa1b767d36505d0578a88612a501a20d2aa7f7df2a0",
+    "paper/figures/pipeline.pdf": "8df5de4edbe0a7d09c87ef0ccf022633ef4573c3111d2597237c14addb9fc36a"
+  }
+}

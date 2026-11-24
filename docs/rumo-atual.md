@@ -2,9 +2,15 @@
 
 Revisão local de 18/11/2026. Este documento fixa o foco da investigação nesta cópia; não representa aprovação do professor nem alteração publicada pela equipe.
 
-## Checkpoint atual — execução de 21/11/2026
+## Checkpoint atual — fechamento de 24/11/2026
 
-O usuário autorizou executar o plano inteiro, serialmente. E0–E5 foram executadas: integração e falhas reais, campo numérico/PNG, contrato de curso/foz, 40 casos exploratórios, piloto opcional recusado e 20 casos de confirmação. Há 36 regressões leves e uma reprodução rápida final aprovada. O [registro de execução](../artifacts/execucao-2026-11-21/README.md) concentra evidências e comandos.
+Congeladas novas intervenções de geometria para priorizar a entrega de 29/11. O protótipo de margens permanece recusado, mas instrumentação e correções continuam válidas. O usuário esclareceu que não há modelo específico: foi adotada diagramação acadêmica local, em duas colunas. Artigo compilado com nove páginas e revisão visual, ainda candidato à revisão da equipe. Fontes em [paper/artigo.md](../paper/artigo.md); compilação via `mise run artigo`. A antiga espera pelo modelo não se aplica mais. Não foi dada autorização de publicação.
+
+Criada branch `entrega/mise-colega` sobre `8de54ec`, em worktree independente `../entrega-mise-local`: mise/Docker e ajustes de build, sem mudanças nos geradores. Compilada e conferida em dois casos normais. Essa branch não produz as métricas de superfície; preservar a investigação para reproduzir os dados do artigo. [Fechamento e versões](fechamento-2026-11-29.md), [entregas](../artifacts/entrega-2026-11-24/README.md).
+
+## Histórico — execução de 21/11/2026
+
+O usuário autorizou executar o plano inteiro, serialmente. E0–E5 foram executadas: integração e falhas reais, campo numérico/PNG, contrato de curso/foz, 40 casos exploratórios, piloto opcional recusado e 20 casos de confirmação. A rodada terminou com 40 regressões leves e uma reprodução rápida final aprovada. O [registro de execução](../artifacts/execucao-2026-11-21/README.md) concentra evidências e comandos.
 
 O protótipo E4 é código experimental desligado: W30 preservou leito/exterior e suavizou, mas introduziu1.622 células sem conexão no teste de grade; W60 foi recusado por sobreposição. Não foi incorporado como solução aprovada. D1/D2 reproduziram o compromisso de entalhe/desnível na nova linha; nenhum percurso de campo passou no teste estrito de não ascensão.
 

@@ -15,3 +15,8 @@ artifacts/**/*.log
 artifacts/execucao-*/e2/qa*/
 artifacts/execucao-*/e4/qa*/
 artifacts/execucao-*/final-qa/
+output/pdf/*.aux
+output/pdf/*.bbl
+output/pdf/*.blg
+output/pdf/*.log
+output/pdf/*.out

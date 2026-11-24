@@ -7,7 +7,7 @@ Objetivo: mostrar o mecanismo do colega e os limites verificados, usando arquivo
 3. Mostrar os CSVs, o status e a imagem da mesma execução. Explicar que `complete` certifica integridade da tentativa, não qualidade ou drenagem.
 4. Mostrar `paper/figures/erro-nos-campo.png` e `compromisso.png`: diferenciar erro nodal/campo e entalhe/declive local. Mencionar cinco sementes e um segundo traçado, sem alegar várias localidades.
 5. Mostrar `perfil-transversal.png` e a aceitação negativa do piloto. A redução de desnível não compensou a perda de conectividade de grade.
-6. Encerrar com limites: reconstrução altera o perfil; a trajetória não foi certificada como não ascendente; modelo LaTeX oficial e revisão da equipe ainda são necessários para a entrega acadêmica.
+6. Encerrar com limites: reconstrução altera o perfil; a trajetória não foi certificada como não ascendente. Em 24/11 foi compilado um artigo candidato, ainda sujeito à revisão da equipe; o usuário dispensou modelo específico.
 
 Para GUI interativa em Linux/WSL, usar `mise run gui` ou experimento com `--stay`. O botão Generation usa o V3 original e não reaplica CSV; editar depois invalida a correspondência automática com CSVs antigos. Export PBR aplica erosão; não é apenas outra câmera do caso medido.
 

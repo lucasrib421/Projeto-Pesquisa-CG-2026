@@ -1,2 +1,4 @@
 *.pdf binary
 *.png binary
+# Preserve literal whitespace in the portable Git patch.
+*.patch -whitespace

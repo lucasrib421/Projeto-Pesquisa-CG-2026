@@ -1,0 +1,60 @@
+"""Build the review article from its editable manuscript and verified reports."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main():
+    for tool in ['pandoc', 'tectonic']:
+        if not shutil.which(tool):
+            raise SystemExit(f'Instale {tool} para esta tarefa; leitura do manuscrito não depende dele.')
+    paper = ROOT/'paper'
+    manuscript = paper/'artigo.md'
+    original = json.loads((ROOT/'artifacts/execucao-2026-11-21/e3/report.json').read_text())
+    confirm = json.loads((ROOT/'artifacts/execucao-2026-11-21/e5/report.json').read_text())
+    if len(original['runs']) != 40 or len(confirm['runs']) != 20:
+        raise ValueError('Unexpected experiment selection')
+    labels = {'baseline':'referência', 'channel-d1':'D1', 'channel-d2':'D2'}
+    table = [r'\begin{table*}[t]', r'\centering\small', r'\begin{tabular}{llrrrr}',
+             r'\toprule Caso & Condição & MAE nós & MAE campo & Entalhe (\%) & p95 \\', r'\midrule']
+    for case, report in [('Original', original), ('Novo', confirm)]:
+        for mode in labels:
+            g = next(g for g in report['groups'] if g['profile']=='baixo' and g['mode']==mode)
+            values = [f'{g[key]:.{places}f}'.replace('.', ',') for key, places in
+                      [('nodal_bed_mae',5), ('field_bed_error_mean',5), ('field_incision_pct',2), ('field_gradient_p95',6)]]
+            expected = f"| {case}, {labels[mode]} | " + ' | '.join(values) + ' |'
+            if expected not in manuscript.read_text():
+                raise ValueError(f'Table in manuscript differs from data: {expected}')
+            table.append(f'{case} & {labels[mode]} & ' + ' & '.join(values) + r' \\')
+    table += [r'\bottomrule\end{tabular}',
+              r'\caption{Perfil baixo: médias de cinco execuções por condição. Erros em cota normalizada; p95 em cota normalizada por metro XY. Entalhe: porcentagem média das seções elegíveis, não fração da área da máscara.}',
+              r'\label{tab:principal}\end{table*}']
+    (paper/'tabela-principal.tex').write_text('\n'.join(table)+'\n')
+    subprocess.run(['pandoc','artigo.md','--from=markdown','--to=latex','--standalone',
+                    '--number-sections','--natbib','--template=academico.tex',
+                    '--lua-filter=tabela-artigo.lua','--output=artigo.tex'], cwd=paper, check=True)
+    tex = paper/'artigo.tex'
+    # The multi-panel scientific plots need the full page width for legibility.
+    content = tex.read_text().replace(r'\begin{figure}', r'\begin{figure*}').replace(r'\end{figure}', r'\end{figure*}')
+    tex.write_text(content)
+    output = ROOT/'output/pdf'
+    output.mkdir(parents=True, exist_ok=True)
+    subprocess.run(['tectonic','--keep-logs','--keep-intermediates','--outdir',str(output),'artigo.tex'], cwd=paper, check=True)
+    paths = [manuscript, tex, paper/'academico.tex', paper/'tabela-principal.tex', paper/'referencias.bib',
+             paper/'tabela-artigo.lua', Path(__file__), output/'artigo.pdf',
+             ROOT/'artifacts/execucao-2026-11-21/e3/report.json', ROOT/'artifacts/execucao-2026-11-21/e5/report.json',
+             *sorted((paper/'figures').glob('*.pdf'))]
+    metadata = {'status':'candidate for team review; not submitted',
+                'format_decision':'user clarified 24/11/2026: no specific professor template; academic format',
+                'tools':{t:subprocess.check_output([t,'--version'],text=True).splitlines()[0] for t in ['pandoc','tectonic']},
+                'sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
+    (ROOT/'artifacts/entrega-2026-11-24/article-build.json').write_text(json.dumps(metadata,indent=2,ensure_ascii=False)+'\n')
+    print(output/'artigo.pdf')
+
+
+if __name__ == '__main__':
+    main()

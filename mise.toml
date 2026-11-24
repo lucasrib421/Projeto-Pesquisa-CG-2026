@@ -116,3 +116,7 @@ run = "uv sync --frozen"
 description = "Gera figuras e relatório interno de revisão; não substitui template oficial"
 depends = ["report-setup"]
 run = ".venv/bin/python scripts/build_review_report.py"
+
+[tasks.artigo]
+description = "Compila manuscrito acadêmico para revisão; requer Pandoc e Tectonic"
+run = "python3 -B scripts/build_article.py"

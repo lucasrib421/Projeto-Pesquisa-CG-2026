@@ -1,10 +1,12 @@
 # Rios com elevação explícita na síntese de terrenos por iso-contornos
 
+**Fechamento em 24/11:** [manuscrito para revisão](paper/artigo.md), compilável com `mise run artigo`, e [versões/entregas](artifacts/entrega-2026-11-24/README.md). O usuário esclareceu que não há modelo específico; foi adotado formato acadêmico local. A branch `entrega/mise-colega` preserva os geradores do colega e acrescenta mise/Docker; a instrumentação que sustenta os resultados continua nesta branch de investigação. Sem publicação remota.
+
 **Cópia local independente de investigação, sem remotos Git.** Use `mise tasks ls`, `mise run doctor` e o [guia de operação](docs/operacao.md). A [direção vigente](docs/rumo-atual.md) mantém o canal manual do colega; a [auditoria local](artifacts/auditoria-2026-11-18/README.md) acrescenta verificações e medidas de desnível. As páginas HTML e resultados abaixo preservam a publicação de referência; suas conclusões sobre “sem degrau” devem ser lidas com as ressalvas da auditoria.
 
 [Plano de trabalho contínuo — pronto para revisão, aguardando comando de execução](PLANO_DE_TRABALHO.md).
 
-**Execução de 21/11:** [resultados e QA](artifacts/execucao-2026-11-21/README.md) · [pacote acadêmico para revisão](paper/README.md) · [demonstração](docs/demonstracao.md). E0–E5 executadas; protótipo de margens recusado e desligado. E6 aguarda o modelo oficial para a diagramação final.
+**Execução de 21/11:** [resultados e QA](artifacts/execucao-2026-11-21/README.md) · [pacote acadêmico para revisão](paper/README.md) · [demonstração](docs/demonstracao.md). E0–E5 executadas; protótipo de margens recusado e desligado. A espera por modelo registrada naquele dia foi substituída pela orientação do usuário em 24/11.
 
 Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof. Wagner Ferreira de Barros.
 
