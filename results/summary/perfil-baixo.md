@@ -1,0 +1,65 @@
+# Resumo consolidado: perfil baixo
+
+Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1] (um nível de altura ≈ 0,09). Diferenças pareadas por semente; porcentagens comparadas em pontos percentuais (p.p.). Definições no README (seção "Dicionário de métricas").
+
+## Valores médios
+
+| Variante | Nós sem vizinho mais baixo | Erro no leito | Leito entalhado nos dois lados (%) | Rebaixamento do corredor | Degrau entre as margens | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) |
+|---|---|---|---|---|---|---|---|---|
+| Controle (sem rio) | 0 | 0,198 | 0,9 | 0,000 | 0,000 | 38,0 | 19,7 | 32,7 |
+| Baseline (rio pintado no mapa P) | 0 | 0,041 | 0,0 | 0,161 | -0,085 | 85,0 | 50,4 | 52,8 |
+| Reserve (D = 0) | 0 | 0,023 | 0,4 | 0,160 | -0,068 | 99,8 | 83,6 | 49,2 |
+| Passive | 0 | 0,023 | 3,0 | 0,165 | -0,080 | 99,8 | 85,2 | 48,7 |
+| Canal D = 0,5 | 0 | 0,023 | 18,8 | 0,136 | -0,050 | 99,8 | 84,4 | 43,6 |
+| Canal D = 1 | 0 | 0,023 | 64,6 | 0,113 | -0,067 | 99,8 | 84,0 | 41,4 |
+| Canal D = 2 | 0 | 0,023 | 85,9 | 0,071 | -0,056 | 99,8 | 82,8 | 32,7 |
+| Canal (nunca espalha) | 0 | 0,023 | 85,9 | -0,024 | 0,067 | 99,8 | 82,8 | 12,5 |
+
+## Diferença para o controle (mesmas sementes)
+
+| Variante | Leito entalhado nos dois lados (%) | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) |
+|---|---|---|---|---|
+| Baseline (rio pintado no mapa P) | -0,9 p.p. | +47,1 p.p. | +30,7 p.p. | +20,1 p.p. |
+| Reserve (D = 0) | -0,4 p.p. | +61,8 p.p. | +63,9 p.p. | +16,4 p.p. |
+| Passive | +2,1 p.p. | +61,8 p.p. | +65,6 p.p. | +16,0 p.p. |
+| Canal D = 0,5 | +17,9 p.p. | +61,8 p.p. | +64,7 p.p. | +10,9 p.p. |
+| Canal D = 1 | +63,7 p.p. | +61,8 p.p. | +64,4 p.p. | +8,7 p.p. |
+| Canal D = 2 | +85,0 p.p. | +61,8 p.p. | +63,1 p.p. | -0,1 p.p. |
+| Canal (nunca espalha) | +85,0 p.p. | +61,8 p.p. | +63,1 p.p. | -20,2 p.p. |
+
+## Diferença para a baseline (mesmas sementes)
+
+| Variante | Leito entalhado nos dois lados (%) | Rebaixamento do corredor | Degrau entre as margens | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) |
+|---|---|---|---|---|---|---|
+| Controle (sem rio) | +0,9 p.p. | -0,161 | +0,085 | -47,1 p.p. | -30,7 p.p. | -20,1 p.p. |
+| Reserve (D = 0) | +0,4 p.p. | -0,001 | +0,017 | +14,8 p.p. | +33,2 p.p. | -3,6 p.p. |
+| Passive | +3,0 p.p. | +0,004 | +0,005 | +14,8 p.p. | +34,9 p.p. | -4,1 p.p. |
+| Canal D = 0,5 | +18,8 p.p. | -0,026 | +0,036 | +14,8 p.p. | +34,0 p.p. | -9,2 p.p. |
+| Canal D = 1 | +64,6 p.p. | -0,048 | +0,019 | +14,8 p.p. | +33,7 p.p. | -11,4 p.p. |
+| Canal D = 2 | +85,9 p.p. | -0,090 | +0,029 | +14,8 p.p. | +32,4 p.p. | -20,1 p.p. |
+| Canal (nunca espalha) | +85,9 p.p. | -0,185 | +0,152 | +14,8 p.p. | +32,4 p.p. | -40,3 p.p. |
+
+## Critério de validação (fixado antes de rodar a drenagem)
+
+Passa se as três métricas de drenagem forem, em média, pelo menos iguais às da baseline e as travas forem respeitadas: zero nós sem vizinho mais baixo, erro no leito menor ou igual ao da baseline e leito entalhado maior ou igual ao da baseline.
+
+| Variante | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) | Sementes abaixo da baseline (bacia) | Travas | Veredito |
+|---|---|---|---|---|---|---|
+| Reserve (D = 0) | +14,8 p.p. | +33,2 p.p. | -3,6 p.p. | 4 de 5 | ok | não passa |
+| Passive | +14,8 p.p. | +34,9 p.p. | -4,1 p.p. | 4 de 5 | ok | não passa |
+| Canal D = 0,5 | +14,8 p.p. | +34,0 p.p. | -9,2 p.p. | 4 de 5 | ok | não passa |
+| Canal D = 1 | +14,8 p.p. | +33,7 p.p. | -11,4 p.p. | 5 de 5 | ok | não passa |
+| Canal D = 2 | +14,8 p.p. | +32,4 p.p. | -20,1 p.p. | 5 de 5 | ok | não passa |
+| Canal (nunca espalha) | +14,8 p.p. | +32,4 p.p. | -40,3 p.p. | 5 de 5 | ok | não passa |
+
+## Variação relativa à baseline (para o texto)
+
+| Variante | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) |
+|---|---|---|---|
+| Controle (sem rio) | -55% | -61% | -38% |
+| Reserve (D = 0) | +17% | +66% | -7% |
+| Passive | +17% | +69% | -8% |
+| Canal D = 0,5 | +17% | +68% | -17% |
+| Canal D = 1 | +17% | +67% | -22% |
+| Canal D = 2 | +17% | +64% | -38% |
+| Canal (nunca espalha) | +17% | +64% | -76% |
