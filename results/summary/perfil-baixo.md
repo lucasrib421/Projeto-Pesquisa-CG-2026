@@ -25,6 +25,7 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | D = 2 + pente 60–100 m, +0 caixa | 0 | 0,023 | 3,6 | 0,160 | -0,096 | 99,8 | 75,7 | 62,3 | 0,0 |
 | D = 2 + pente 20–40 m, +2 caixas | 0 | 0,023 | 99,6 | 0,073 | -0,071 | 99,8 | 82,0 | 39,8 | 0,0 |
 | D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | 0 | 0,023 | 80,0 | 0,116 | -0,084 | 99,8 | 79,2 | 53,9 | 0,0 |
+| D = 2 + pente duplo fechado na foz, corredores a cada 25 m | 0 | 0,023 | 36,7 | 0,138 | -0,090 | 99,8 | 82,8 | 60,2 | 0,0 |
 
 ## Diferença para o controle (mesmas sementes)
 
@@ -48,6 +49,7 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | D = 2 + pente 60–100 m, +0 caixa | +2,8 p.p. | +61,8 p.p. | +56,0 p.p. | +29,5 p.p. | +0,0 p.p. |
 | D = 2 + pente 20–40 m, +2 caixas | +98,7 p.p. | +61,8 p.p. | +62,3 p.p. | +7,0 p.p. | +0,0 p.p. |
 | D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +79,1 p.p. | +61,8 p.p. | +59,5 p.p. | +21,2 p.p. | +0,0 p.p. |
+| D = 2 + pente duplo fechado na foz, corredores a cada 25 m | +35,8 p.p. | +61,8 p.p. | +63,1 p.p. | +27,5 p.p. | +0,0 p.p. |
 
 ## Diferença para a baseline (mesmas sementes)
 
@@ -71,6 +73,7 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | D = 2 + pente 60–100 m, +0 caixa | +3,6 p.p. | -0,001 | -0,011 | +14,8 p.p. | +25,3 p.p. | +9,5 p.p. | +0,0 p.p. |
 | D = 2 + pente 20–40 m, +2 caixas | +99,6 p.p. | -0,089 | +0,014 | +14,8 p.p. | +31,6 p.p. | -13,1 p.p. | +0,0 p.p. |
 | D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +80,0 p.p. | -0,045 | +0,001 | +14,8 p.p. | +28,8 p.p. | +1,1 p.p. | +0,0 p.p. |
+| D = 2 + pente duplo fechado na foz, corredores a cada 25 m | +36,7 p.p. | -0,023 | -0,005 | +14,8 p.p. | +32,4 p.p. | +7,4 p.p. | +0,0 p.p. |
 
 ## Critério de validação (fixado antes de rodar a drenagem)
 
@@ -97,6 +100,7 @@ Critério revisado (vale a partir do experimento 5, docs/experimentos-drenagem.m
 | D = 2 + pente 60–100 m, +0 caixa | +14,8 p.p. | +25,3 p.p. | +9,5 p.p. | 1 de 5 | ok | passa | não passa |
 | D = 2 + pente 20–40 m, +2 caixas | +14,8 p.p. | +31,6 p.p. | -13,1 p.p. | 5 de 5 | ok | não passa | não passa |
 | D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +14,8 p.p. | +28,8 p.p. | +1,1 p.p. | 1 de 5 | ok | passa | passa |
+| D = 2 + pente duplo fechado na foz, corredores a cada 25 m | +14,8 p.p. | +32,4 p.p. | +7,4 p.p. | 0 de 5 | ok | passa | não passa |
 
 ## Variação relativa à baseline (para o texto)
 
@@ -120,3 +124,4 @@ Critério revisado (vale a partir do experimento 5, docs/experimentos-drenagem.m
 | D = 2 + pente 60–100 m, +0 caixa | +17% | +50% | +18% |
 | D = 2 + pente 20–40 m, +2 caixas | +17% | +63% | -25% |
 | D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +17% | +57% | +2% |
+| D = 2 + pente duplo fechado na foz, corredores a cada 25 m | +17% | +64% | +14% |

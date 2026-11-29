@@ -14,6 +14,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | `a7fa20d` |
 | 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | `846120e` |
 | 8 | A aprovação do pente duplo se repete? | Pente duplo nos 5 rios e no segundo traçado | 30 | **Não.** Passa em 0 de 6. A bacia fica de 1,0 a 4,8 p.p. abaixo da referência; todo o resto passa. Fica perto da referência com entalhe de 60 a 70%. | `6b6df17` | `c79ca01` |
+| 9 | Fechar a faixa externa na foz e pôr corredores a cada 25 m melhora? | Barragem na ponta da foz e corredores a cada 25 m, nos 7 traçados | 40 | **Não melhorou.** Passa em 2 de 7. A bacia sobe onde havia perda pela foz (+2,4 p.p. na média), mas o entalhe cai para 34–53%. | `5368b28` | ver abaixo |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -48,8 +49,10 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 - Uma máscara, um histograma e 5 sementes. A bacia de uma variante pode variar de 2 a 8 p.p. entre sementes.
 - O critério revisado foi decidido depois do experimento 4, quando a fraqueza da trava original apareceu. Ele vale só do experimento 5 em diante.
 
+6. **Fechar a faixa na foz recupera água, e mais corredores custam entalhe** (experimento 9). A troca reaparece dentro do próprio pente: cada corredor que leva água ao rio é também um corte na parede que faz o entalhe.
+
 **Em aberto:**
-- Fechar a faixa externa do pente duplo nas pontas e ligá-la ao rio com mais corredores, para reduzir a perda pelo córrego paralelo (visto no experimento 8).
+- Fechar a faixa na foz mantendo os corredores a cada 50 m: separa os dois efeitos do experimento 9.
 - O anel elevado que a faixa interna forma em volta da nascente (visto no experimento 7).
 - Sensibilidade do pente +2 ao espaçamento dos corredores e à altura da faixa.
 - Medir a drenagem no terreno interpolado (exportado pela instrumentação do colega).
@@ -740,6 +743,41 @@ Rodada: os 7 traçados de uma vez (original, segundo e os 5 rios), perfil baixo,
 - **Critério revisado:** passa em **2 a 4 dos 7** traçados (original e segundo prováveis; rio-2 e rio-4 incertos; rios 1, 3 e 5 não).
 - **"Melhorou" em relação ao pente duplo:** passar em pelo menos 3 dos 7 traçados (o pente duplo passou em 1), **e** bacia média nos 7 traçados pelo menos 2 p.p. acima da do pente duplo, com zero poças e entalhe acima da trava em todos. Se não melhorar, o próximo passo combinado é a opção 2: medir a drenagem no terreno interpolado.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 40 execuções, código do commit `a65e096`. Antes de rodar, a regressão completa confirmou que, sem os campos novos, tudo fica idêntico (285 de 285). Nenhum erro, nenhuma ativação forçada e nenhum nó não alcançado. Comandos:
+```bash
+VARIANTS='pente-duplo-fechado:20,40,2,25+60,100,0,25,60,2' bash scripts/experiment-band.sh
+CONDITIONS=pente-duplo-fechado bash scripts/experiment-rivers.sh
+CONDITIONS=pente-duplo-fechado bash scripts/experiment-confirm.sh
+```
+
+| Traçado | Ref.: bacia | Trava | Pente duplo: entalhe / bacia | **Fechado: entalhe / bacia** | Bacia: fechado − duplo | Passa (fechado)? |
+|---|---|---|---|---|---|---|
+| original | 52,8 | 42,9 | 80,0 / 53,9 | 36,7 / 60,2 | +6,3 | não (entalhe abaixo da trava) |
+| segundo | 60,6 | 42,5 | 64,3 / 59,6 | 48,5 / 63,8 | +4,2 | **sim** |
+| rio-1 | 67,4 | 14,0 | 63,2 / 62,6 | 35,5 / 63,4 | +0,9 | não (bacia −3,9) |
+| rio-2 | 52,1 | 32,2 | 69,8 / 48,1 | 34,3 / 53,5 | +5,4 | **sim** |
+| rio-3 | 53,5 | 26,3 | 60,2 / 48,9 | 34,8 / 48,4 | −0,5 | não (bacia −5,1) |
+| rio-4 | 54,1 | 31,2 | 70,0 / 53,2 | 52,8 / 52,8 | −0,4 | não (bacia −1,4) |
+| rio-5 | 71,7 | 20,5 | 67,6 / 68,2 | 36,8 / 69,0 | +0,9 | não (bacia −2,7) |
+
+- Passa em **2 de 7** traçados (o pente duplo passava em 1). Bacia média nos 7: **58,7%**, contra 56,3% do pente duplo (+2,4 p.p.). Zero poças em todos.
+- Perfil terreno do original: entalhe 42,5% e bacia 57,0%, contra 64,9% e 43,5% do pente duplo e bacia de 52,8% da referência.
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Zero poças | ✅ |
+| Ganho de bacia onde a perda pela foz era grande: original +3 a +10, segundo +3 a +8, rio-2 +2 a +6, rio-4 +1 a +3 | original +6,3 ✅; segundo +4,2 ✅; rio-2 +5,4 ✅; rio-4 −0,4 ❌ |
+| Rios 1, 3 e 5: de −2 a +2 p.p. | +0,9 / −0,5 / +0,9 ✅ |
+| Entalhe de 45 a 80%, acima da trava em todos | ❌ de 34 a 53%; abaixo da trava no original (36,7 contra 42,9) |
+| Passa em 2 a 4 dos 7 | 2 ✅ (mas não os previstos: o original falhou pelo entalhe; o rio-2 passou) |
+
+- **Melhorou? Não**, pela definição registrada antes de rodar. Passa em 2 traçados (o mínimo era 3), e o entalhe fica abaixo da trava no original. Só a condição da bacia média (+2,4 p.p., mínimo +2) foi cumprida.
+- **O que funcionou:** o diagnóstico estava certo. Fechar a faixa junto à costa recuperou a água perdida pela foz exatamente onde ela se perdia (original, segundo e rio-2).
+- **O que custou:** os corredores a cada 25 m cortam as paredes da faixa interna duas vezes mais. O entalhe caiu de 60–80% para 34–53%, muito mais do que eu previa. A troca entre entalhe e captação apareceu de novo, agora dentro do próprio pente.
+- **Conferência nas imagens** (original, semente 239): o vale largo continua, mas as paredes viram blocos separados pelos corredores. Perto da foz, a água do leste agora entra no rio em vez de seguir para a costa. O anel elevado em volta da nascente continua.
+
+Conforme combinado, como não melhorou, o próximo passo é a **opção 2: medir a drenagem no terreno interpolado**.

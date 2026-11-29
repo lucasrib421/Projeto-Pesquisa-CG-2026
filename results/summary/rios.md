@@ -16,7 +16,7 @@ Pente +2 domina D = 2 em 5 de 5 rios; pente B capta pelo menos como a referênci
 
 Trava revisada = metade do entalhe de D = 2 no mesmo traçado. Passa: três medidas de drenagem ≥ referência, zero poças, erro no leito ≤ referência e entalhe ≥ trava.
 
-| Traçado | Ref.: bacia | Trava de entalhe | Pente duplo: entalhe / bacia | Bacia − ref. (p.p.) | Poças | Passa no critério revisado? |
+| Traçado | Ref.: bacia | Trava de entalhe | Entalhe / bacia | Bacia − ref. (p.p.) | Poças | Passa no critério revisado? |
 |---|---|---|---|---|---|---|
 | original | 52,8 | 42,9 | 80,0 / 53,9 | +1,1 | 0 | sim |
 | segundo traçado | 60,6 | 42,5 | 64,3 / 59,6 | -1,0 | 0 | não |
@@ -26,4 +26,20 @@ Trava revisada = metade do entalhe de D = 2 no mesmo traçado. Passa: três medi
 | rio-4 | 54,1 | 31,2 | 70,0 / 53,2 | -1,0 | 0 | não |
 | rio-5 | 71,7 | 20,5 | 67,6 / 68,2 | -3,5 | 0 | não |
 
-Pente duplo passa no critério revisado em 1 de 7 traçados.
+Passa no critério revisado em 1 de 7 traçados; bacia média nos traçados: 56,3%.
+
+## Pente duplo fechado nos traçados (experimento 9, perfil baixo)
+
+Trava revisada = metade do entalhe de D = 2 no mesmo traçado. Passa: três medidas de drenagem ≥ referência, zero poças, erro no leito ≤ referência e entalhe ≥ trava.
+
+| Traçado | Ref.: bacia | Trava de entalhe | Entalhe / bacia | Bacia − ref. (p.p.) | Poças | Passa no critério revisado? |
+|---|---|---|---|---|---|---|
+| original | 52,8 | 42,9 | 36,7 / 60,2 | +7,4 | 0 | não |
+| segundo traçado | 60,6 | 42,5 | 48,5 / 63,8 | +3,2 | 0 | sim |
+| rio-1 | 67,4 | 14,0 | 35,5 / 63,4 | -3,9 | 0 | não |
+| rio-2 | 52,1 | 32,2 | 34,3 / 53,5 | +1,3 | 0 | sim |
+| rio-3 | 53,5 | 26,3 | 34,8 / 48,4 | -5,1 | 0 | não |
+| rio-4 | 54,1 | 31,2 | 52,8 / 52,8 | -1,4 | 0 | não |
+| rio-5 | 71,7 | 20,5 | 36,8 / 69,0 | -2,7 | 0 | não |
+
+Passa no critério revisado em 2 de 7 traçados; bacia média nos traçados: 58,7%.
