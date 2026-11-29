@@ -11,7 +11,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 3 | E com corredores ligando a faixa ao leito? | Pente: corredores a cada 50 m, alvo crescente do leito para fora | 20 | Zero poças. Pente A: 30,9% de entalhe e 47,0% de bacia. Pente B: 3,6% e 62,3% (passa no critério original, sem entalhe). | `969e212` | `4574acb` |
 | 4 | A captação do pente B se repete em outro rio? | Segundo traçado do colega, com o mapa P próprio | 20 | Sim, no nível da referência: 63,2% contra 60,6%; D = 2 reproduz o entalhe de 85,0% do colega. | `24cf09d` | `64f39dc` |
 | 5 | Faixa 2 níveis acima recupera o entalhe? | Pente A com faixa +2 caixas | 10 | Entalhe 99,6% e bacia 39,8%: **melhor que D = 2 nas duas medidas**. Não passa (bacia abaixo da referência). | `48d14d4` | `5dcc26d` |
-| 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | (em andamento) | ver commit dos rios | — |
+| 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | ver abaixo |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -470,6 +470,40 @@ O caminho no grafo resolve os dois problemas, porque fica sempre sobre a terra. 
 - **Incerteza declarada:** o rio 2 corre paralelo e perto da costa, onde o terreno natural é baixo, e pode se comportar de forma diferente. Os rios 1 e 5 são bem mais longos que os outros: o mesmo perfil, espalhado por um comprimento maior, dá um leito mais suave.
 - (Previsões registradas no commit `a81840d`, antes da primeira rodada; mantidas sem alteração após a correção dos rios.)
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 125 execuções com `APPISO_BUILD_SUBDIR=build-experimentos bash scripts/experiment-rivers.sh`, com os rios do commit `456e190`. Nenhum erro e nenhuma ativação forçada. Nos pentes, de 0 a 7 nós da faixa por execução não foram alcançados pela busca (registrados). Tabelas: `results/summary/rios.md` (visão geral) e `results/summary/perfil-rio-<k>-experiment-rivers.md` (cada rio).
+
+| Rio | Ref.: bacia | D = 2: entalhe / bacia | Pente +2: entalhe / bacia | Pente +2 domina D = 2? | Pente B: entalhe / bacia | Pente B ≥ ref.? | Poças |
+|---|---|---|---|---|---|---|---|
+| rio-1 | 67,4 | 28,0 / 47,3 | 89,4 / 48,3 | sim | 0,8 / 67,3 | não (−0,1) | 0 |
+| rio-2 | 52,1 | 64,4 / 30,0 | 97,4 / 31,9 | sim | 0,0 / 57,5 | sim (+5,4) | 0 |
+| rio-3 | 53,5 | 52,6 / 25,1 | 90,0 / 28,5 | sim | 2,9 / 50,3 | não (−3,2) | 0 |
+| rio-4 | 54,1 | 62,3 / 28,5 | 97,0 / 30,3 | sim | 0,0 / 60,9 | sim (+6,8) | 0 |
+| rio-5 | 71,7 | 41,1 / 47,7 | 90,3 / 51,6 | sim | 0,9 / 70,4 | não (−1,3) | 0 |
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Zero poças nos dois pentes, em todos os rios | 0 ✅ |
+| D = 2: entalhe ≥ 60% em todos os rios | ❌ só em 2 de 5 (rio-1: 28,0%; rio-3: 52,6%; rio-5: 41,1%) |
+| D = 2: bacia abaixo da referência em todos os rios | 5 de 5 ✅ |
+| Pente +2 domina D = 2 em ≥ 4 de 5 rios | **5 de 5** ✅ |
+| Pente B: bacia ≥ referência em ≥ 3 de 5 rios | ❌ 2 de 5 (nos outros, de −3,2 a −0,1 p.p.) |
+| Pente B: entalhe < 20% em todos | ✅ (0,0 a 2,9%) |
+| Critério revisado: nenhuma condição passa em ≥ 4 de 5 rios | ✅ (nenhuma passa em nenhum rio) |
+
+- **Resultado bom (generalização): sim.** Zero poças e o pente +2 dominando D = 2 em 5 de 5 rios.
+- **Ressalva importante:** a dominância vem quase toda do **entalhe** (+33 a +61 p.p.). O ganho de bacia sobre D = 2 é pequeno, de +1,0 a +3,9 p.p.; no traçado original era +7,1. Semente a semente, o pente +2 capta mais que D = 2 em 3 ou 4 das 5 sementes, não em todas.
+
+**O que os rios novos mostram:**
+1. **O entalhe de D = 2 depende do rio; o do pente +2 não.**
+   - D = 2 vai de 28% a 64%. Ele é mais baixo nos rios longos (1 e 5), onde o mesmo perfil fica espalhado e o leito pedido não fica um nível inteiro abaixo das margens naturais em boa parte do percurso.
+   - O pente +2 fica entre 89% e 97% em todos os rios, porque **impõe** as margens 2 níveis acima do leito em vez de depender do terreno natural, como no experimento 5.
+2. **A captação do pente B fica no nível da referência**, sem ser superior: de −3,2 a +6,8 p.p., em média +1,5 p.p. É o mesmo quadro do segundo traçado (+2,6). O +9,5 do traçado original foi o caso mais favorável.
+3. **A troca continua.** Nenhuma condição tem entalhe relevante e bacia no nível da referência ao mesmo tempo, em nenhum dos 7 traçados testados (original, segundo e os 5 novos).
+
+**Conferência nas imagens** (rio-1, semente 239, `drainage.svg`):
+- **D = 2:** o leito quase não aparece. A água do sul desce para o rio, e a faixa entre o rio e a baía escoa direto para o mar.
+- **Pente +2:** canal escuro e nítido, com paredes claras dos dois lados ao longo de todo o rio; os afluentes do sul descem para ele.
