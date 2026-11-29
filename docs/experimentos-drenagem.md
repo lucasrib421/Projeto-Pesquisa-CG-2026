@@ -15,6 +15,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | `846120e` |
 | 8 | A aprovação do pente duplo se repete? | Pente duplo nos 5 rios e no segundo traçado | 30 | **Não.** Passa em 0 de 6. A bacia fica de 1,0 a 4,8 p.p. abaixo da referência; todo o resto passa. Fica perto da referência com entalhe de 60 a 70%. | `6b6df17` | `c79ca01` |
 | 9 | Fechar a faixa externa na foz e pôr corredores a cada 25 m melhora? | Barragem na ponta da foz e corredores a cada 25 m, nos 7 traçados | 40 | **Não melhorou.** Passa em 2 de 7. A bacia sobe onde havia perda pela foz (+2,4 p.p. na média), mas o entalhe cai para 34–53%. | `5368b28` | `b643752` |
+| 10 | As conclusões valem no terreno interpolado? | Drenagem no campo 512 × 512, com depressões preenchidas (como em SIG), em 240 execuções | — | **Sim para referência, D = 2 e pente +2** (correlação 0,99 com o grafo). **Não para as variantes com faixa baixa:** a captação do pente B cai cerca de 42 p.p. e a do pente duplo cerca de 13. Os corredores com 1 nó de largura não sobrevivem à interpolação. | `9dbea0e` | ver abaixo |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -40,7 +41,7 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
    - É a variante que chega mais perto das duas coisas ao mesmo tempo: entalhe de 60 a 80% com captação perto da referência. Mas **não há uma variante que passe de forma robusta**.
 
 **Limites (valem para todos os experimentos):**
-- Toda a drenagem é medida no grafo (12 níveis), não no terreno interpolado.
+- Nos experimentos 1 a 9, a drenagem é medida no grafo (12 níveis). O experimento 10 mede no terreno interpolado e mostra que isso só é seguro para variantes sem faixa baixa.
 - Os rios novos são sintéticos: todos terminam no mesmo ponto do interior e usam o mesmo perfil. Os comprimentos variam de 365 a 699 m, contra 613 m do original.
 - Parâmetros fixados por escolha nossa, sem estudo de sensibilidade:
   - largura das faixas (20–40 e 60–100 m);
@@ -50,12 +51,16 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 - O critério revisado foi decidido depois do experimento 4, quando a fraqueza da trava original apareceu. Ele vale só do experimento 5 em diante.
 
 6. **Fechar a faixa na foz recupera água, e mais corredores custam entalhe** (experimento 9). A troca reaparece dentro do próprio pente: cada corredor que leva água ao rio é também um corte na parede que faz o entalhe.
+7. **No terreno interpolado, só as conclusões sem faixa baixa se mantêm** (experimento 10).
+   - Referência, controle, D = 2 e pente +2 dão quase os mesmos números no grafo e no campo (correlação 0,99).
+   - A captação do pente B e parte da do pente duplo eram um efeito do grafo. Os corredores com 1 nó de largura somem na interpolação, e a faixa baixa vira o vale. A medida no campo precisa entrar no critério antes de aceitar uma variante.
 
 **Em aberto:**
 - Fechar a faixa na foz mantendo os corredores a cada 50 m: separa os dois efeitos do experimento 9.
 - O anel elevado que a faixa interna forma em volta da nascente (visto no experimento 7).
 - Sensibilidade do pente +2 ao espaçamento dos corredores e à altura da faixa.
-- Medir a drenagem no terreno interpolado (exportado pela instrumentação do colega).
+- Corredores e faixas largos o bastante para sobreviver à interpolação, avaliados também no campo (experimento 10).
+- Tratamento de áreas planas no campo diferente do priority-flood com ε (por exemplo, Garbrecht e Martz, 1997).
 
 ## Como reproduzir
 
@@ -115,6 +120,7 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
 | 6 | `scripts/experiment-rivers.sh` (confere os hashes de `experiments/rivers/`). Os rios vêm de `scripts/make_rivers.py`, que recusa sobrescrever rios já congelados. | `results/experiment-rivers/perfil-rio-<1..5>/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0`, `pente-20-40-n2` |
 | 7 | `scripts/experiment-band.sh` (`VARIANTS='pente-duplo:20,40,2,50+60,100,0,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-duplo` |
 | 8 | `CONDITIONS=pente-duplo bash scripts/experiment-rivers.sh` e `CONDITIONS=pente-duplo bash scripts/experiment-confirm.sh` | `results/experiment-rivers/perfil-rio-<1..5>/` e `results/experiment-confirm/perfil-baixo/` | `pente-duplo` |
+| 10 | `python3 scripts/export_fields.py -j 4` exporta o campo que faltar, nas 240 execuções medidas. Num clone novo são todas, porque `field.bin` não vai para o git; antes de copiar o campo, ele confere que os nós saem idênticos. Depois, `python3 scripts/field_drainage.py`. Mapa de uma execução: `python3 scripts/field_drainage.py <pasta> --svg`, que gera `drainage-field.svg`. | `results/summary/drenagem-campo.{csv,md}` | — |
 | 9 | `VARIANTS='pente-duplo-fechado:20,40,2,25+60,100,0,25,60,2' bash scripts/experiment-band.sh`, mais `CONDITIONS=pente-duplo-fechado` nos dois scripts de traçados | as pastas dos experimentos 7 e 8 | `pente-duplo-fechado` |
 
 **Opção do AppIso usada nos experimentos 2 a 8:** `--seed-band interno,externo,deslocamento[,espaçamento]`, só no modo `channel`.
@@ -820,6 +826,70 @@ Script: `scripts/field_drainage.py`.
 3. **Valores absolutos:** a bacia no campo difere da do grafo em **até 15 p.p.** na maioria dos pares. O rio no campo é uma faixa estreita de cerca de 12 m, e o D8 pode correr ao lado dela sem tocá-la, o que tende a reduzir a bacia.
 4. **Conclusão:** se (a) a (d) valerem, as conclusões dos experimentos 1 a 9 valem também no terreno que se vê. Se alguma falhar, registrar qual e em que traçados.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de medir)
+**Execução:**
+- Campos das 15 execuções antigas do traçado original exportados com `python3 scripts/export_fields.py` (controle, referência e D = 2). Os nós saíram idênticos aos publicados em todas, antes de copiar o campo.
+- Medição de 240 execuções com `python3 scripts/field_drainage.py`, que gera `results/summary/drenagem-campo.csv` e `.md`.
+- **Correção de implementação feita durante o teste, antes da rodada completa:** pontos de terra junto ao mar sem vizinho mais baixo passam a escoar para o mar. O campo interpolado sobre o mar nem sempre é baixo, e esses pontos são as saídas de onde o preenchimento começa. Na execução de teste isso não mudou nenhum valor, e na rodada completa ficaram 0 pontos sem destino.
+
+**Bacia no campo / bacia no grafo** (% do terreno, média das 5 sementes):
+
+| Traçado | Controle | Referência | D = 2 | Pente B | Pente +2 | Pente duplo | Duplo fechado |
+|---|---|---|---|---|---|---|---|
+| original | 26,1 / 32,7 | 53,9 / 52,8 | 32,5 / 32,7 | 15,1 / 62,3 | 37,8 / 39,8 | 42,0 / 53,9 | 57,2 / 60,2 |
+| segundo | 24,6 / 31,1 | 57,3 / 60,6 | 35,7 / 37,0 | 13,6 / 63,2 | — | 48,7 / 59,6 | 59,3 / 63,8 |
+| rio-1 | 37,2 / 39,1 | 63,1 / 67,4 | 44,5 / 47,3 | 25,2 / 67,3 | 45,3 / 48,3 | 46,4 / 62,6 | 59,5 / 63,4 |
+| rio-2 | 19,3 / 16,2 | 51,7 / 52,1 | 29,8 / 30,0 | 22,8 / 57,5 | 29,4 / 31,9 | 41,4 / 48,1 | 50,6 / 53,5 |
+| rio-3 | 6,0 / 6,9 | 51,4 / 53,5 | 23,7 / 25,1 | 16,7 / 50,3 | 26,6 / 28,5 | 28,3 / 48,9 | 34,3 / 48,4 |
+| rio-4 | 9,1 / 11,6 | 53,9 / 54,1 | 26,8 / 28,5 | 33,1 / 60,9 | 28,1 / 30,3 | 36,8 / 53,2 | 48,5 / 52,8 |
+| rio-5 | 34,9 / 36,1 | 67,5 / 71,7 | 43,2 / 47,7 | 13,5 / 70,4 | 48,8 / 51,6 | 61,3 / 68,2 | 64,7 / 69,0 |
+
+Diferença campo − grafo, média por condição:
+
+| Condição | Média | Faixa |
+|---|---|---|
+| Controle | −2,4 | −16,2 a +9,1 |
+| Referência | −1,9 | −16,1 a +9,8 |
+| D = 2 | −1,7 | −9,2 a +6,2 |
+| Pente +2 | −2,4 | −6,0 a +1,3 |
+| Duplo fechado | −5,3 | −48,6 a +0,2 |
+| Pente duplo | −12,8 | −45,5 a +5,8 |
+| **Pente B** | **−41,7** | **−67,9 a −3,6** |
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| 1. Terra em depressões antes do preenchimento: 5 a 30% | ❌ de 0,4 a 4,4%. Menos de 1% em controle, referência, D = 2 e pente +2; de 1 a 4% nas variantes com faixa baixa. |
+| 2a. D = 2 abaixo da referência em ≥ 6 de 7 | 7 de 7 ✅ |
+| 2b. Pente +2 acima de D = 2 em ≥ 4 de 6 | 5 de 6 ✅ |
+| 2c. Pente duplo mais perto da referência que D = 2 em ≥ 6 de 7 | 7 de 7 ✅ |
+| 2d. Correlação grafo × campo ≥ 0,70 | ❌ 0,59 sobre os 48 pares |
+| 3. Diferença de até 15 p.p. na maioria dos pares | 38 de 48 ✅ |
+
+**Análise exploratória (feita depois de medir):** a correlação baixa vem toda das variantes com faixa baixa.
+- Só com controle, referência, D = 2 e pente +2 (27 pares), a correlação é **0,99**.
+- Sem o pente B (41 pares), é 0,95.
+
+**Conferência nas imagens** (semente 239, traçado original, `drainage-field.svg` = rede de escoamento no campo):
+- **Referência:** padrão natural, com afluentes descendo até o vale ao longo do traçado, como no grafo.
+- **Pente B:** a faixa baixa, com 40 m de largura, vira o **vale de verdade** no campo. Dois canais largos, um de cada lado, recolhem toda a água e a levam ao mar junto à foz. O rio no meio quase não recebe nada.
+- **Pente duplo:** do lado leste, a faixa externa vira um canal paralelo que leva a água até a costa junto à foz, sem passar pelo rio.
+- Nas duas variantes aparecem linhas retas longas. São áreas planas (a faixa tem uma altura só), onde o preenchimento com ε dirige a água em linha reta: é um artefato conhecido do tratamento de áreas planas.
+
+**O que isso mostra:**
+1. **Para referência, controle, D = 2 e pente +2, as conclusões do grafo valem no terreno que se vê:** os números ficam a cerca de 2 p.p. e a ordem entre as condições é a mesma.
+2. **A captação do pente B e parte da do pente duplo são um efeito do grafo** que não sobrevive à interpolação.
+   - No grafo, os corredores com 1 nó de largura (cerca de 12 m) ligam a faixa ao leito. Na interpolação por isolinhas, estruturas tão estreitas quase somem, enquanto a faixa larga vira um vale.
+   - O mesmo vale para o leito: um canal com 1 nó de largura é fraco no campo. Por isso a "bacia do rio" depende de o relevo ao redor descer para ele, e não só de o grafo ligá-lo.
+3. **O pente duplo fechado resiste melhor:** −5,3 p.p. em média, porque a barragem e os corredores mais densos levam a água ao leito. No campo, ele capta mais que a referência no original (57,2 contra 53,9) e no segundo traçado (59,3 contra 57,3). Mesmo assim, ele não passa no critério revisado por causa do entalhe nos nós.
+4. **"Rio na rede de canais" não serve no campo como foi definido:** de 0 a 14%, contra 50 a 90% no grafo. O rio no campo é uma faixa de cerca de 12 m, mas só a linha central acumula água. Fica registrado como limitação da adaptação dessa medida.
+
+**Limitações deste experimento:**
+- O resultado das variantes com áreas planas depende do tratamento escolhido para elas: priority-flood com ε, que dirige a água pela ordem de preenchimento. Um tratamento de áreas planas como o de Garbrecht e Martz (1997) poderia mudar esses números.
+- O rio no campo foi definido como uma faixa de 6 m em volta da linha do leito. Uma faixa mais larga captaria mais.
+
+**Próximos passos possíveis:**
+- Exigir que as estruturas semeadas sejam largas o bastante para sobreviver à interpolação: corredores com mais de um nó, ou medir também no campo antes de aceitar uma variante.
+- Usar a drenagem no campo como critério principal.

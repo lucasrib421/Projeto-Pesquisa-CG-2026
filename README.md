@@ -54,6 +54,8 @@ scripts/
   experiment-rivers.sh   experimento 6: as variantes nos 5 rios; rivers_summary.py faz a visão geral
   repro-experimentos.sh  confere (verificar) ou refaz (completo) os experimentos de drenagem
   verify_runs.py         refaz todas as execuções dos experimentos de drenagem numa pasta temporária e compara nó a nó
+  export_fields.py       acrescenta o terreno interpolado (field.bin) a execuções antigas, conferindo os nós antes
+  field_drainage.py      experimento 10: drenagem no terreno interpolado (preenchimento de depressões, D8)
   incision_depth.py, incision_ceiling.py  mecanismo da saturação do entalhe (experimento 1)
   (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
 paper/           artigo: manuscrito (artigo.md), fonte LaTeX (artigo.tex), figuras, bibliografia;
@@ -293,6 +295,7 @@ Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não faze
 | 7 | Pente duplo (faixa alta perto do leito + faixa baixa longe) | Primeira variante a passar no critério revisado no perfil baixo: entalhe 80,0% e bacia 53,9% (referência 52,8%); folga pequena, não passa no perfil terreno |
 | 8 | Pente duplo nos 5 rios e no segundo traçado | Não se generaliza: passa em 0 de 6; a bacia fica de 1,0 a 4,8 p.p. abaixo da referência, com entalhe de 60 a 70% |
 | 9 | Pente duplo fechado na foz, corredores a cada 25 m | Não melhorou: passa em 2 de 7; recupera a água perdida pela foz (+2,4 p.p. de bacia na média), mas o entalhe cai para 34–53% |
+| 10 | Drenagem no terreno interpolado (depressões preenchidas, como em SIG) | Vale para referência, D = 2 e pente +2 (correlação 0,99 com o grafo). Não vale para as faixas baixas: corredores de 1 nó somem na interpolação, e a captação do pente B cai cerca de 42 p.p. |
 
 ```bash
 APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band
