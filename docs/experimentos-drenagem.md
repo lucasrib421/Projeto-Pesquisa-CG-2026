@@ -228,4 +228,32 @@ Todas as previsões se confirmaram.
 - **A + pente:** os afluentes do leste agora atravessam a faixa e chegam ao rio. Sem corredores, eles terminavam nas poças.
 - **B + pente:** a faixa em U recolhe as encostas, e a água desce pelos corredores até o leito. Os "dentes" do pente aparecem como linhas de escoamento. O interior da faixa fica baixo e plano, por isso não há entalhe.
 
-**Leitura do mecanismo:** a hipótese do experimento 2 ganha força. A bacia de D = 2 é pequena porque nada liga o relevo ao redor ao leito. Ligações com alvos crescentes do leito para fora fazem a água chegar ao rio. O entalhe, porém, depende de as margens ficarem bem acima do leito, e nas duas variantes as margens ficam perto do nível do leito: no limiar (A) ou na mesma caixa (B).
+**Leitura do mecanismo (exp. 3):** a hipótese do experimento 2 ganha força. A bacia de D = 2 é pequena porque nada liga o relevo ao redor ao leito. Ligações com alvos crescentes do leito para fora fazem a água chegar ao rio. O entalhe, porém, depende de as margens ficarem bem acima do leito, e nas duas variantes as margens ficam perto do nível do leito: no limiar (A) ou na mesma caixa (B).
+
+## Experimento 4: confirmação do pente B no segundo traçado
+
+### Desenho (fixado antes de rodar)
+
+Pergunta: a captação do `pente-60-100-n0` acima da referência se repete em outro rio?
+
+- **Entradas:** o segundo traçado do estudo do colega (`experiments/confirm/perfil-baixo.csv`, o mesmo rio deslocado lateralmente em até 40 m) e o mapa P dele (`experiments/confirm/proba.png`). Os dois arquivos foram conferidos contra os hashes do `manifest.json` antes de rodar: iguais.
+- **Condições:**
+  - controle (P uniforme);
+  - referência (`baseline` com `--probability-map experiments/confirm/proba.png`);
+  - canal D = 2;
+  - `pente-60-100-n0` (`--seed-band 60,100,0,50`, D = 2).
+  - Perfil baixo, sementes 239–243: 20 execuções.
+- **Mesmo código e mesmos parâmetros do experimento 3**, sem nenhum ajuste.
+- **Saída:** `results/experiment-confirm/perfil-baixo/`. Tabela com `python3 scripts/summary.py baixo experiment-confirm`, que usa a referência do próprio segundo traçado.
+
+### Previsões e definição de "resultado bom" (antes de rodar)
+
+- **Poças:** zero no pente, por construção.
+- **Bacia:** o pente fica acima da referência, como no traçado original (62,3 contra 52,8). Previsão: diferença média **positiva**, com o pente acima da referência em **pelo menos 3 das 5 sementes**.
+- **Entalhe do pente:** baixo, **0 a 15%**. D = 2 entalha bem (70 a 90%), como no estudo do colega para este traçado (85,0% nos nós).
+- **Bacia de D = 2:** bem abaixo da referência, de novo.
+- **Resultado bom (decide se seguimos para o experimento 5, pente com faixa 2 níveis acima):** zero poças **e** bacia média do pente maior ou igual à da referência do segundo traçado. Se a bacia ficar abaixo, a captação do experimento 3 não se confirmou e o próximo passo é discutido antes de qualquer variante nova.
+
+### Resultados
+
+(preenchido depois de rodar)
