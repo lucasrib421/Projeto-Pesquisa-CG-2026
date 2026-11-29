@@ -1,11 +1,11 @@
 # Fechamento de 24/11/2026
 
-Decisão: congelar novas alterações geométricas e priorizar a entrega de 29/11. O protótipo de margens continua recusado e desligado; instrumentação e correções continuam disponíveis para sustentar os resultados. [Rumo e cronograma](../../docs/fechamento-2026-11-29.md).
+Decisão: congelar novas alterações geométricas e priorizar a entrega de 29/11. O protótipo de margens continua recusado e desligado; instrumentação e correções continuam disponíveis para sustentar os resultados. [Rumo e cronograma](https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/docs/viabilidade-curso-dagua/docs/fechamento-2026-11-29.md).
 
 ## Entregas concretas
 
 1. **Manuscrito acadêmico de nove páginas**, em duas colunas, compilado de LaTeX com figuras, tabela, referências e apêndice de reprodução. Editável em `paper/artigo.md`; fonte gerada em `paper/artigo.tex`; PDF em `output/pdf/artigo.pdf`, relativos à raiz do projeto. Comando `mise run artigo`. É candidato à revisão da equipe, sem envio/publicação.
-2. **Camada mise isolada** na branch `entrega/mise-colega`, commit `cf8cd6b`, baseada em `8de54ec`, worktree `../entrega-mise-local`. Nenhum gerador C++ alterado; apenas build/interface Qt, scripts e documentação operacionais. [Patch e integração futura](../../delivery/README.md).
+2. **Camada mise isolada** na branch `entrega/mise-colega`, commit `cf8cd6b`, baseada em `8de54ec`, worktree `../entrega-mise-local`. Nenhum gerador C++ alterado; apenas build/interface Qt, scripts e documentação operacionais. [Patch e integração futura](https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/docs/viabilidade-curso-dagua/delivery/README.md).
 3. **QA curta da camada operacional**: compilação completa e dois casos seriais, referência e D2, perfil baixo/semente239. Ranks, cotas e topologia coincidiram com os resultados publicados. Coordenadas tiveram diferença máxima de 0,0001 unidade XY contra os arquivos históricos e foram idênticas entre o novo par. [Registro](qa-mise.json).
 
 ## Esclarecimento de formato

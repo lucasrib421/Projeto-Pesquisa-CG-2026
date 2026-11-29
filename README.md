@@ -12,15 +12,17 @@ Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof
 
 B. Huftier, H. Schott, E. Galin, O. Argudo, A. Peytavie, E. Guérin. *Terrain Synthesis and Authoring based on Iso-Contours*. Computer Graphics Forum 45(2), 2026. DOI: [10.1111/cgf.70389](https://doi.org/10.1111/cgf.70389). Código original: [Arches-Team/Contours](https://github.com/Arches-Team/Contours).
 
-O método gera terrenos como conjuntos aninhados de curvas de nível. Um crescimento *Open Eden Growth* sobre uma rede de triângulos avança da borda para o interior, e a ordem de chegada de cada ponto define sua altura. Por construção, o terreno não tem bacias endorreicas.
+O método gera terrenos como conjuntos aninhados de curvas de nível. Um crescimento *Open Eden Growth* sobre uma rede de triângulos avança da borda para o interior, e a ordem de chegada de cada ponto define sua altura. Por construção, todo ponto do grafo tem um vizinho mais baixo, então o grafo não tem bacias endorreicas. O terreno interpolado a partir das curvas de nível não herda essa garantia por completo (ver [Estudo no terreno reconstruído](#estudo-no-terreno-reconstruído)).
 
 ## Proposta
 
 Na seção 6.6, os autores apontam que gerar rios com largura e inclinação variáveis continua sendo um desafio: hoje o rio só pode ser sugerido pelo mapa de probabilidade P ou por várias regiões desenhadas à mão. A proposta da equipe é permitir que o usuário desenhe o rio com a **elevação do leito explícita**. Os pontos do grafo sobre o rio passam a ser sementes extras do crescimento, ativadas quando ele atinge a elevação prescrita.
 
 - **Baseline:** o método original, com o rio definido pelo mapa P (Figura 11 do artigo).
-- **Métricas medidas:** erro de elevação no leito, nós sem vizinho mais baixo (garantia de não haver bacias endorreicas), forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens), drenagem (caminho da água, rede de canais, bacia do rio, área drenada e ordem de Strahler) e tempo de geração. Cada uma está definida no [dicionário de métricas](#dicionário-de-métricas).
+- **Métricas medidas:** erro de elevação no leito, nós sem vizinho mais baixo (garantia, no grafo, de não haver bacias endorreicas), forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens), drenagem (caminho da água, rede de canais, bacia do rio, área drenada e ordem de Strahler) e tempo de geração. Cada uma está definida no [dicionário de métricas](#dicionário-de-métricas).
 - **Validação:** um critério de "bom resultado" fixado antes de rodar, com base na drenagem e comparado com a baseline (seção [Validação por drenagem](#validação-por-drenagem)).
+- **Terreno reconstruído:** as mesmas propriedades medidas também no terreno final interpolado, com um segundo traçado de confirmação (seção [Estudo no terreno reconstruído](#estudo-no-terreno-reconstruído)).
+- **Artigo:** manuscrito em [paper/artigo.md](paper/artigo.md) (PDF candidato em `output/pdf/artigo.pdf`).
 
 ## Estrutura do repositório
 
@@ -40,8 +42,18 @@ scripts/
   site_page.py   gera index.html, a página de resultados (GitHub Pages)
   article_assets.py  gera números, tabelas e figuras do artigo (artigo/gerado/)
   analysis.sh    refaz toda a análise a partir de results/ (chamado no fim dos experimentos)
-artigo/          artigo em LaTeX: referencias.bib e gerado/ (arquivos gerados pelos scripts)
-experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis)
+  validate_runs.py  confere a integridade de cada execução (usado também pelo metrics.py)
+  field_data.py  lê e confere o terreno reconstruído exportado (field.bin/field.json)
+  course_check.py  verifica o curso até a foz no grafo e no terreno reconstruído
+  field_study.py   bancada no terreno reconstruído: cortes transversais, erro no campo
+  build_article.py compila paper/artigo.md (Pandoc + Tectonic)
+  launch.sh, project.sh  entrada única para compilar, gerar e analisar (usada pelos scripts acima)
+  (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
+paper/           artigo: manuscrito (artigo.md), fonte LaTeX, figuras, bibliografia
+artigo/          peças em LaTeX geradas por article_assets.py (drenagem) para inserir no artigo
+artifacts/       relatórios do estudo no terreno reconstruído (E0–E6), auditoria e estudo das margens
+experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis; confirm/: 2.º traçado)
+tests/           regressões leves (python3 -m unittest discover -s tests)
 results/         resultados dos experimentos
 build/           saída da compilação (não versionada)
 ```
@@ -147,7 +159,7 @@ Resultados completos em `results/experiment-river/perfil-<alto|baixo|terreno>/su
 | terreno | channel | 0 | 0,024 | 37,7 | −0,040 | +0,068 |
 
 O que os resultados mostram até aqui:
-- Nenhum modo cria nós sem vizinho mais baixo: a garantia do artigo (sem bacias endorreicas) se mantém com o rio explícito.
+- Nenhum modo cria nós sem vizinho mais baixo: no grafo, a garantia do artigo (sem bacias endorreicas) se mantém com o rio explícito. No terreno interpolado ela não vale por completo (ver [Estudo no terreno reconstruído](#estudo-no-terreno-reconstruído)).
 - A proposta controla a altura do leito: o erro fica no piso de quantização (o menor possível com 12 alturas). O erro da baseline em relação aos perfis é de 0,04 a 0,10.
 - Há dois efeitos distintos, e cada variante produz um:
   - **Corredor rebaixado** (`reserve`, `passive`, e também a `baseline`): o rio vira semente, o crescimento se espalha a partir dele e as margens recebem as senhas seguintes. O terreno desce numa faixa de ~60 a 100 m (até +0,16 com o perfil baixo, igual à baseline), mas o leito fica na mesma altura das margens: um lóbulo largo, sem a forma de vale (leito entalhado ~0%, inclusive na baseline).
@@ -189,7 +201,7 @@ O que a varredura mostra:
 
 ## Validação por drenagem
 
-A forma do vale não diz se o terreno funciona como um rio. Para isso, a drenagem segue a água: cada nó fora da costa manda a água para o vizinho de **menor senha**. Como a altura cresce com a senha, esse vizinho é também o mais baixo; entre vizinhos da mesma altura (o terreno só tem 12), vence o que o crescimento alcançou antes, isto é, o lado de onde o terreno vem subindo (papel parecido com o do tratamento de áreas planas nas ferramentas de geoprocessamento). Pela garantia do artigo, o caminho sempre desce e termina na costa, sem poças nem ciclos.
+A forma do vale não diz se o terreno funciona como um rio. Para isso, a drenagem segue a água: cada nó fora da costa manda a água para o vizinho de **menor senha**. Como a altura cresce com a senha, esse vizinho é também o mais baixo; entre vizinhos da mesma altura (o terreno só tem 12), vence o que o crescimento alcançou antes, isto é, o lado de onde o terreno vem subindo (papel parecido com o do tratamento de áreas planas nas ferramentas de geoprocessamento). Pela garantia do artigo, no grafo o caminho sempre desce e termina na costa, sem poças nem ciclos.
 
 ```bash
 bash scripts/analysis.sh    # ~15 s; os scripts dos experimentos já rodam isto no final
@@ -220,9 +232,47 @@ O que isso mostra: há uma **troca entre forma e captação** (figura em `result
 Cuidados com estas métricas:
 - No nosso método, os nós do rio recebem senhas baixas que sobem da foz para a nascente, então a água do leito desce pela própria fila do rio: o caminho sobre o rio (~100%) é quase garantido por construção. A bacia e a rede de canais dependem do terreno gerado em volta e são as que testam alguma coisa.
 - "Água chega à foz", área drenada e Strahler na foz são frágeis: toda a água do leito sai por um único caminho final, então cada execução vira um "sim ou não" que depende da tolerância de 30 m (na baseline, semente 239, a água desce pelo rio inteiro e desemboca ~70 m ao lado da foz desenhada). Aparecem nas tabelas, mas não entram no critério.
-- A drenagem é medida no grafo (12 alturas), não no terreno interpolado.
+- A drenagem é medida no grafo (12 alturas), não no terreno interpolado. No terreno interpolado, o percurso do rio não desce sem subir em nenhuma execução (seção seguinte); medir a drenagem também lá é um próximo passo.
+
+## Estudo no terreno reconstruído
+
+Trazido da branch `docs/viabilidade-curso-dagua` (autoria preservada nos commits). As métricas acima usam as alturas dos nós do grafo. O programa, porém, entrega um terreno interpolado a partir das curvas de nível. Este estudo exporta esse terreno final e mede nele as mesmas propriedades.
+
+- **Exportação do terreno:** cada execução grava também `field.bin` (512 × 512 alturas, as mesmas do `terrain.png`), `field.json` (caixa, escala, orientação, hash) e `domain.bin` (máscara de terra). Uma rampa conhecida confere eixos e escala.
+- **Guardas:** se o crescimento não terminar, a execução falha antes de exportar; a ordem de chegada é validada; arquivos de uma tentativa antiga não passam por novos.
+- **Cortes transversais:** seções perpendiculares ao rio a cada 2 m, até 60 m de cada lado; entalhe no campo e p95 da variação transversal (cota normalizada por metro).
+- **Segundo traçado** (`experiments/confirm/`): o mesmo rio deslocado lateralmente em até 40 m, com mapa P próprio, congelado (hashes no manifesto) antes de gerar.
+- **Piloto de suavização das margens:** recusado pelos critérios fixados antes (criou 1.622 células sem descida até a costa). Fica desligado.
+
+Perfil baixo, média das sementes 239 a 243 (`artifacts/execucao-2026-11-21/e3` e `e5`):
+
+| Traçado | Condição | Erro nos nós | Erro no terreno | Entalhe nos nós (%) | Entalhe no terreno (%) | p95 transversal |
+|---|---|---|---|---|---|---|
+| Original | Baseline | 0,04055 | 0,03938 | 0,0 | 0,00 | 0,002765 |
+| Original | Canal D = 1 | 0,02304 | 0,03144 | 64,6 | 14,37 | 0,005232 |
+| Original | Canal D = 2 | 0,02304 | 0,03423 | 85,9 | 76,60 | 0,009144 |
+| Segundo | Baseline | 0,04605 | 0,03213 | 0,0 | 0,00 | 0,001232 |
+| Segundo | Canal D = 1 | 0,02405 | 0,03229 | 65,1 | 18,63 | 0,005305 |
+| Segundo | Canal D = 2 | 0,02405 | 0,03525 | 85,0 | 80,44 | 0,009122 |
+
+O que mostra:
+- O ganho no erro do leito nos nós não chega ao terreno final. No segundo traçado, o erro no terreno de D = 2 fica maior que o da baseline.
+- O entalhe de D = 2 se mantém no terreno e se repete no segundo traçado, acompanhado de margens mais íngremes (p95 de 3 a 7 vezes o da baseline).
+- Nenhuma execução, nem a baseline, tem o percurso do rio descendo sem subir em nenhum trecho do terreno interpolado. Isso trata do percurso indicado; não prova que o terreno inteiro seja fechado.
+
+Conferido nesta integração (WSL, Ryzen 7 5700X): o programa com a instrumentação reproduz as execuções publicadas (baseline e D = 2, perfil baixo, semente 239) com nós, posições, ordem de chegada e alturas idênticos nos 2.986 nós, e passa a gravar o terreno. Os 40 testes leves passam e `analysis.sh` aceita todas as execuções pelo validador novo, sem mudar nenhum número.
+
+```bash
+python3 -m unittest discover -s tests                      # regressões leves, sem Qt
+APPISO_BUILD_SUBDIR=build-integracao bash scripts/setup.sh  # compila sem tocar em build/
+python3 scripts/field_study.py --help                       # bancada no terreno reconstruído
+```
+
+A operação com `mise` (`mise.toml`) é opcional: cada tarefa chama um script de `scripts/`, que também pode ser rodado direto. Os campos gerados (`field.bin`) não são versionados. Ficaram só na branch de origem: planos, decisões (ADRs), registros de processo, o patch de entrega e o relatório interno de 21/11.
 
 ## Arquivos do artigo
+
+O manuscrito é [paper/artigo.md](paper/artigo.md); `python3 scripts/build_article.py` gera `paper/artigo.tex` e o PDF (precisa de Pandoc e Tectonic). As peças abaixo, sobre a drenagem, estão prontas para entrar nele.
 
 Os números, tabelas e figuras do artigo são gerados a partir dos resultados (pelo `scripts/analysis.sh`, ou só esta parte com `python3 scripts/article_assets.py`), para que o texto não tenha números digitados à mão.
 
@@ -242,7 +292,10 @@ Como ler as comparações: porcentagens são comparadas em **pontos percentuais*
 
 | Métrica | O que mede, na prática | Unidade | Como ler | Papel |
 |---|---|---|---|---|
-| Nós sem vizinho mais baixo | Pontos de onde a água não teria para onde escorrer (poças, ou bacias endorreicas) | contagem | Deve ser 0 (garantia do artigo) | Trava |
+| Nós sem vizinho mais baixo | Pontos do grafo de onde a água não teria para onde escorrer (poças, ou bacias endorreicas) | contagem | Deve ser 0 (garantia do artigo, no grafo; não cobre o terreno interpolado) | Trava |
+| Erro no terreno | Erro no leito medido no terreno interpolado, nas mesmas posições | altura | Menor é melhor; pode diferir do erro nos nós | Descritiva |
+| Entalhe no terreno | Leito entalhado medido em cortes perpendiculares ao rio no terreno interpolado | % das seções válidas | Maior = mais forma de vale no terreno final | Descritiva |
+| p95 transversal | Variação de altura entre amostras vizinhas nos cortes (percentil 95) | altura por metro | Maior = margens mais íngremes | Descritiva |
 | Erro no leito | Diferença entre a altura que o usuário pediu e a gerada, nos pontos do rio | altura | Menor é melhor; nunca fica abaixo do piso | Trava (≤ baseline) |
 | Piso de quantização | Menor erro possível, porque o terreno só tem 12 alturas | altura | Referência para o erro | Referência |
 | Leito entalhado nos dois lados | Parte do rio que fica pelo menos um nível abaixo da margem esquerda **e** da direita (médias a 20–60 m, cada lado separado) | % dos pontos do rio | Maior = mais forma de vale; terreno natural ≈ 1% | Trava (≥ baseline) e descritiva |
@@ -288,6 +341,7 @@ git diff original -- contours/
 | Caminhos `../images/` → `../Images/` | 26 caminhos em minúsculas que falhavam no Linux (a imagem carregava vazia, sem erro) |
 | Modo em lote `--figure 11 --out <pasta>` | Gera uma única figura do artigo e fecha (`main.cpp`); sem a opção, comportamento original |
 | Rios com elevação explícita (proposta) | Arquivos novos `river-generation.h/.cpp` (subclasse de `IsoVectoGenerationV1`, sem alterar o original) e `river-experiment.cpp`; opções `--experiment` (`baseline`, `control`, `reserve`, `passive`, `channel`), `--river`, `--seed`, `--spread-delay`, `--stay` |
+| Instrumentação (branch `docs/viabilidade-curso-dagua`) | `field-export.cpp` (terreno numérico), `rank-validation.h`, `growth-regression.cpp` (crescimento bloqueado), guardas em `river-experiment.cpp`/`main.cpp` e protótipo `bank-adaptation.h` (desligado por padrão); as execuções sem as opções novas ficam idênticas às publicadas |
 
 ## Problemas conhecidos
 
@@ -309,6 +363,8 @@ git diff original -- contours/
 | Claude Code | Variantes `control`, `channel` e espalhamento atrasado; métricas de forma do vale; análise dos resultados; material de estudo e relatório da implementação para o NotebookLM | Testes de sanidade byte a byte (`--spread-delay 0` idêntico à `reserve`; sem atraso idêntico ao `channel`); comparação das métricas com as imagens pela equipe, que identificou métricas enganosas depois corrigidas |
 | Claude Code | Script de drenagem (`drainage.py`), tabela consolidada e figura da troca (`summary.py`), dicionário de métricas e análise dos resultados | Critério de validação e métricas escolhidos pela equipe antes de rodar; mapas de drenagem conferidos contra as imagens do terreno (controle × baseline × canal) |
 | Claude Code | Arquivo de bibliografia e script dos arquivos do artigo (`article_assets.py`: números, tabelas e figuras em LaTeX) | Referências tiradas da lista do artigo base e conferidas no Crossref (DOI, volume, páginas); números do artigo conferidos contra o README e a tabela consolidada |
+| Codex (OpenAI) | Na branch `docs/viabilidade-curso-dagua`: instrumentação (guardas, exportação do terreno, diagnósticos), bancadas, análise dos dados e redação do artigo candidato | Verificadores e testes da própria branch; nesta integração, reprodução idêntica das execuções publicadas e 40 testes executados |
+| Claude Code | Integração das duas frentes nesta branch (seleção das partes, junção do README e do `.gitignore`) | Compilação, comparação nó a nó com as execuções publicadas, testes e `analysis.sh` sem mudança de números |
 | NotebookLM (Google) | Organização e estudo do artigo | Conferência com o texto do artigo |
 
 As decisões de projeto (escolha do problema, proposta, métricas) foram tomadas pela equipe.

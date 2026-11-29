@@ -1,6 +1,6 @@
 # Como operar o AppIso e os experimentos
 
-Atualização de 24/11: `mise run artigo` compila o manuscrito acadêmico em `output/pdf/artigo.pdf`, usando Pandoc 3.9.0.2 e Tectonic 0.17.0 disponíveis no host. Não inicia Docker. O mise é o ponto de entrada; esses dois binários externos devem estar instalados para compilar o artigo. A tarefa verifica presença, registra versões e confere a tabela contra os relatórios. O esclarecimento do usuário dispensou modelo específico; o candidato usa formato acadêmico local. `mise run report` continua sendo a geração do relatório técnico histórico, não o artigo. Leia [fechamento](fechamento-2026-11-29.md).
+Atualização de 24/11: `mise run artigo` compila o manuscrito acadêmico em `output/pdf/artigo.pdf`, usando Pandoc 3.9.0.2 e Tectonic 0.17.0 disponíveis no host. Não inicia Docker. O mise é o ponto de entrada; esses dois binários externos devem estar instalados para compilar o artigo. A tarefa verifica presença, registra versões e confere a tabela contra os relatórios. O esclarecimento do usuário dispensou modelo específico; o candidato usa formato acadêmico local. `mise run report` continua sendo a geração do relatório técnico histórico, não o artigo. Leia [fechamento](https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/docs/viabilidade-curso-dagua/docs/fechamento-2026-11-29.md).
 
 O ponto de entrada desta cópia independente é `mise run <tarefa>`. O [mise.toml](../mise.toml) fixa Python 3.12.13 e chama os scripts existentes. A configuração foi verificada com mise 2026.6.1; a sintaxe segue a [documentação oficial de tarefas](https://mise.jdx.dev/tasks/toml-tasks.html). Os comandos Bash continuam disponíveis como alternativa. Os caminhos relativos são interpretados a partir da raiz do projeto, inclusive ao chamar mise de uma subpasta.
 
@@ -34,7 +34,7 @@ No C++ local, o experimento verifica ranks antes de convertê-los em cotas. `run
 
 `bank-slopes` mede `abs(Δcota)/distância XY` nas arestas entre leito e vizinhos fora do rio. Informa mediana, p95 interpolado, máximo e a aresta extrema por execução. As arestas podem ser oblíquas ao rio; isso ainda não é um perfil transversal perpendicular nem uma medida do campo reconstruído. As unidades são cotas normalizadas por unidade XY, não ângulos físicos. Os dados publicados permitem medir esse compromisso sem gerar terreno novamente. Consulte [a auditoria local](../artifacts/auditoria-2026-11-18/README.md).
 
-`study-banks --out DIR` compara referência, controle e todos os atrasos publicados dos perfis baixo/terreno, nas cinco sementes. Confere compatibilidade dos pares, calcula medidas de leito/entalhe/variação local e grava README/JSON somente sob `artifacts/`. Não altera os casos ou resumos de referência. Consulte [o estudo](../artifacts/estudo-margens-2026-11-18/README.md) e o [plano de adaptação](adaptacao-margens.md).
+`study-banks --out DIR` compara referência, controle e todos os atrasos publicados dos perfis baixo/terreno, nas cinco sementes. Confere compatibilidade dos pares, calcula medidas de leito/entalhe/variação local e grava README/JSON somente sob `artifacts/`. Não altera os casos ou resumos de referência. Consulte [o estudo](../artifacts/estudo-margens-2026-11-18/README.md) e o [plano de adaptação](https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/docs/viabilidade-curso-dagua/docs/adaptacao-margens.md).
 
 | Uso | Onde rodar | Comandos |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ No C++ local, o experimento verifica ranks antes de convertê-los em cotas. `run
 
 ## Interface e modo em lote
 
-Consulte [interface e saídas](interface-e-saidas.md) para as ações práticas e as diferenças entre editor original e bancada do rio. O botão `Generation` usa V3 e não reaplica o CSV, mesmo em uma janela aberta com `--stay`. O [ADR 0005](adr/0005-consolidar-canal-e-prioridades.md) define a prioridade de validar imagens e suas transformações; a checagem atual exige PNG decodificável e SVG válido da mesma tentativa; `complete` não certifica qualidade ou drenagem.
+Consulte [interface e saídas](https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/docs/viabilidade-curso-dagua/docs/interface-e-saidas.md) para as ações práticas e as diferenças entre editor original e bancada do rio. O botão `Generation` usa V3 e não reaplica o CSV, mesmo em uma janela aberta com `--stay`. O [ADR 0005](https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/docs/viabilidade-curso-dagua/docs/adr/0005-consolidar-canal-e-prioridades.md) define a prioridade de validar imagens e suas transformações; a checagem atual exige PNG decodificável e SVG válido da mesma tentativa; `complete` não certifica qualidade ou drenagem.
 
 O AppIso usa o mesmo executável nos dois modos. Sem argumentos de experimento, ele abre o editor Qt. Use esse modo para explorar máscaras, histogramas, isolinhas e a visualização 3D. O [tutorial do AppIso](../contours/TUTORIAL.md) descreve os controles. O comando `experiment` aceita `--stay` para manter a janela aberta depois de gerar um caso.
 
@@ -89,7 +89,7 @@ bash scripts/project.sh delay
 - `river` compara a referência, o controle e as variantes da proposta com três perfis de cotas nas sementes 239–243. Escreve em `results/experiment-river/`. Para selecionar casos, use `PROFILES`, `MODES` e os números de semente como argumentos.
 - `delay` compara `control` e os atrasos nos perfis baixo e terreno, nas mesmas sementes. Escreve em `results/experiment-delay/`. Para selecionar casos, use `PROFILES`, `DELAYS` e as sementes. Por exemplo, `PROFILES=baixo DELAYS=2 bash scripts/project.sh docker delay 239` roda o controle e o canal com atraso 2.
 
-As entradas fixas da bancada são a máscara da Figura 11, o histograma de 12 níveis e cerca de 3 mil pontos. O arquivo `x,y,elevation` define o traçado e as cotas-alvo normalizadas, da foz à nascente. O gerador exporta isolinhas, imagens, `nodes.csv`, `edges.csv` e `run_info.txt`. As baterias também salvam `run.log`, resumos e páginas de comparação. Veja os [resultados e as definições das métricas](curso-dagua.md).
+As entradas fixas da bancada são a máscara da Figura 11, o histograma de 12 níveis e cerca de 3 mil pontos. O arquivo `x,y,elevation` define o traçado e as cotas-alvo normalizadas, da foz à nascente. O gerador exporta isolinhas, imagens, `nodes.csv`, `edges.csv` e `run_info.txt`. As baterias também salvam `run.log`, resumos e páginas de comparação. Veja os [resultados e as definições das métricas](https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/docs/viabilidade-curso-dagua/docs/curso-dagua.md).
 
 As baterias reescrevem a pasta dos casos selecionados. O resumo lê todos os casos presentes em cada perfil. Para uma rodada independente, use `experiment` com saída própria ou rode a bateria em uma cópia com a pasta de resultados vazia.
 
