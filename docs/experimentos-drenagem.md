@@ -893,3 +893,68 @@ Diferença campo − grafo, média por condição:
 **Próximos passos possíveis:**
 - Exigir que as estruturas semeadas sejam largas o bastante para sobreviver à interpolação: corredores com mais de um nó, ou medir também no campo antes de aceitar uma variante.
 - Usar a drenagem no campo como critério principal.
+
+## Experimento 11: critério no terreno e reavaliação das variantes já rodadas
+
+### Critério no terreno (decidido em 29/11/2026; vale daqui em diante e é aplicado às variantes já rodadas)
+
+Uma condição **passa no critério no terreno** de um traçado se, na média das sementes 239–243:
+1. **bacia do rio no campo ≥ a da referência no campo**;
+2. **caminho da água sobre o traçado no campo ≥ o da referência no campo**;
+3. **entalhe nos nós ≥ metade do de D = 2** no mesmo traçado, e ≥ o da referência (trava revisada);
+4. **zero poças no grafo** (garantia do método);
+5. **erro no leito (nós) ≤ o da referência**.
+
+A medida "rio na rede de canais" sai do critério no terreno: o experimento 10 mostrou que, adaptada como foi, ela não funciona no campo. O entalhe continua sendo medido nos nós; uma medida de entalhe no campo, em cortes transversais como a do colega, fica para depois.
+
+**Transparência:** este critério foi definido **depois** de ver a bacia no campo das condições principais (experimento 10). Para elas, a reavaliação não é um teste novo, só uma reorganização. Os testes de verdade, com previsão registrada, são as variantes ainda não medidas no campo (abaixo) e o experimento 12.
+
+### Desenho
+
+Reavaliar no terreno **todas as variantes do perfil baixo**, nos traçados em que foram rodadas. São as 7 condições do experimento 10 nos 7 traçados, mais as variantes do traçado original ainda não medidas no campo:
+- D = 0 (`reserve`), `passive` e o canal sem liberação (`channel`);
+- D = 0,25 / 0,5 / 0,75 / 1 / 1,5 / 3 / 4;
+- faixas soltas A e B (experimento 2);
+- pente A (experimento 3).
+
+As execuções antigas que não têm campo são exportadas com `export_fields.py`, que confere os nós antes. Script do critério: `scripts/criterion_field.py`, que gera `results/summary/criterio-campo.md`. O perfil terreno fica fora: o critério oficial é avaliado no perfil baixo.
+
+### Previsões para as variantes ainda não medidas no campo (antes de medir)
+
+- **Curva do atraso (D = 0 a 4, "nunca"):** a bacia no campo fica a até 5 p.p. da do grafo em cada atraso. Essas variantes não têm faixa, e o experimento 10 mostrou que D = 2 bate com o grafo.
+- **`passive` e D = 0:** idem, a até 5 p.p.
+- **Faixas soltas A e B:** no grafo, elas tinham poças. No campo, com as depressões preenchidas, a água que parava nas poças passa a escoar. Mesmo assim, a faixa larga vira vale, como no pente B. Previsão: faixa A de 15 a 40%, faixa B de 5 a 25%, abaixo da referência.
+- **Pente A** (corredores de 1 nó): a bacia no campo cai de 5 a 25 p.p. em relação ao grafo (47,0%).
+- **Veredito:** nenhuma variante passa no critério no terreno em mais de 2 dos 7 traçados. O pente duplo fechado deve passar no segundo traçado, onde tem bacia 59,3 contra 57,3 e entalhe 48,5 acima da trava de 42,5, e falhar no original pelo entalhe.
+
+## Experimento 12: pente com corredores largos
+
+### Desenho (fixado antes de implementar e rodar)
+
+O experimento 10 mostrou que corredores de 1 nó (cerca de 12 m) somem na interpolação. Aqui os corredores ficam **largos**: meia-largura de **20 m**, ou seja, cerca de 40 m de largura (3 nós), a cada **100 m** ao longo do rio. O espaçamento maior compensa a largura, para não cortar demais as paredes.
+
+Duas variantes, nos 7 traçados (perfil baixo, sementes 239–243, D = 2): 2 × 7 × 5 = 70 execuções.
+- **`pente-largo-B`:** faixa externa a 60–100 m, na caixa do leito, com os corredores largos. Testa se a captação do pente B pode ser real no terreno.
+- **`pente-duplo-largo`:**
+  - faixa interna a 20–40 m, 2 caixas acima do leito, sem corredores próprios;
+  - faixa externa a 60–100 m, na caixa do leito, com os corredores largos e a barragem na foz do experimento 9 (a menos de 60 m da costa, 2 caixas acima).
+
+Linha de comando: a opção ganha um sétimo valor, a meia-largura dos corredores em metros. Sem ele, a meia-largura continua igual a 1 raio da discretização, como antes; isso será conferido com `verify_runs.py`.
+- `pente-largo-B`: `--seed-band 60,100,0,100,0,0,20`
+- `pente-duplo-largo`: `--seed-band 20,40,2 --seed-band 60,100,0,100,60,2,20`
+
+**Critério principal:** o critério no terreno do experimento 11. O critério no grafo também é registrado.
+
+### Previsões e definição de "resultado bom" (antes de implementar e rodar)
+
+- **Poças:** zero.
+- **`pente-largo-B`:**
+  - bacia no campo bem acima da do pente B no campo (cerca de 13–33%), entre **35 e 60%**;
+  - perda campo − grafo **menor que 20 p.p.** em média (o pente B perdia 42);
+  - entalhe abaixo de 20%: **não passa**, pela trava de entalhe.
+- **`pente-duplo-largo`:**
+  - entalhe de **40 a 80%**, porque os corredores largos cortam a parede interna a cada 100 m;
+  - bacia no campo de **45 a 65%**;
+  - perda campo − grafo menor que 10 p.p. em média;
+  - passa no critério no terreno em **1 a 4 dos 7** traçados.
+- **Resultado bom:** `pente-duplo-largo` passar no critério no terreno em **pelo menos 4 dos 7** traçados. Seria a primeira variante a passar de forma robusta, e no terreno que se vê.
