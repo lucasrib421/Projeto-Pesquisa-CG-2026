@@ -47,6 +47,7 @@ for river in "${RIVERS[@]}"; do
                 pente-60-100-n0) run "$river" pente-60-100-n0 "$seed" --experiment channel --spread-delay 2 --seed-band 60,100,0,50 ;;
                 pente-20-40-n2)  run "$river" pente-20-40-n2 "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,50 ;;
                 pente-duplo)     run "$river" pente-duplo "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,50 --seed-band 60,100,0,50 ;;
+                pente-duplo-fechado) run "$river" pente-duplo-fechado "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,25 --seed-band 60,100,0,25,60,2 ;;
                 *) echo "Condição desconhecida: $c" >&2; exit 2 ;;
             esac
         done

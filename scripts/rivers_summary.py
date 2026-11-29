@@ -19,35 +19,40 @@ br = lambda v: f'{v:.1f}'.replace('.', ',')
 
 
 def duplo_table(river_files):
-    """Experimentos 7 e 8: o pente duplo em todos os traçados (original, segundo e os 5 rios), perfil baixo."""
+    """Experimentos 7 a 9: pente duplo e pente duplo fechado em todos os traçados (original, segundo e 5 rios), perfil baixo."""
     sources = [('original', SUMMARY / 'perfil-baixo.csv'), ('segundo traçado', SUMMARY / 'perfil-baixo-experiment-confirm.csv')]
     sources += [(f.name.split('-experiment')[0].replace('perfil-', ''), f) for f in river_files]
-    out = ['\n## Pente duplo nos traçados (experimentos 7 e 8, perfil baixo)\n',
-           'Trava revisada = metade do entalhe de D = 2 no mesmo traçado. Passa: três medidas de drenagem ≥ referência, '
-           'zero poças, erro no leito ≤ referência e entalhe ≥ trava.\n',
-           '| Traçado | Ref.: bacia | Trava de entalhe | Pente duplo: entalhe / bacia | Bacia − ref. (p.p.) | Poças | Passa no critério revisado? |',
-           '|---|---|---|---|---|---|---|']
-    n = passed = 0
-    for name, f in sources:
-        if not f.exists():
-            continue
-        rows = {r['variant']: r for r in csv.DictReader(open(f, encoding='utf-8'))}
-        if 'pente-duplo' not in rows:
-            continue
-        v = lambda m, k: float(rows[m][k])
-        lock = v('channel-d2', 'riverbed_incised_both_pct') / 2
-        ok = (all(v('pente-duplo', k) >= v('baseline', k) for k in CRIT) and v('pente-duplo', 'nodes_without_lower_neighbour') == 0
-              and v('pente-duplo', 'riverbed_error_mean') <= v('baseline', 'riverbed_error_mean')
-              and v('pente-duplo', 'riverbed_incised_both_pct') >= max(lock, v('baseline', 'riverbed_incised_both_pct')))
-        n += 1
-        passed += ok
-        diff = v('pente-duplo', 'river_basin_pct') - v('baseline', 'river_basin_pct')
-        out.append(f"| {name} | {br(v('baseline', 'river_basin_pct'))} | {br(lock)} | "
-                   f"{br(v('pente-duplo', 'riverbed_incised_both_pct'))} / {br(v('pente-duplo', 'river_basin_pct'))} | "
-                   f"{diff:+.1f}".replace('.', ',') + f" | {v('pente-duplo', 'nodes_without_lower_neighbour'):.0f} | {'sim' if ok else 'não'} |")
-    if n == 0:
-        return []
-    out.append(f'\nPente duplo passa no critério revisado em {passed} de {n} traçados.')
+    out = []
+    for variant, title in (('pente-duplo', 'Pente duplo nos traçados (experimentos 7 e 8, perfil baixo)'),
+                           ('pente-duplo-fechado', 'Pente duplo fechado nos traçados (experimento 9, perfil baixo)')):
+        part = [f'\n## {title}\n',
+                'Trava revisada = metade do entalhe de D = 2 no mesmo traçado. Passa: três medidas de drenagem ≥ referência, '
+                'zero poças, erro no leito ≤ referência e entalhe ≥ trava.\n',
+                '| Traçado | Ref.: bacia | Trava de entalhe | Entalhe / bacia | Bacia − ref. (p.p.) | Poças | Passa no critério revisado? |',
+                '|---|---|---|---|---|---|---|']
+        n = passed = 0
+        basins = []
+        for name, f in sources:
+            if not f.exists():
+                continue
+            rows = {r['variant']: r for r in csv.DictReader(open(f, encoding='utf-8'))}
+            if variant not in rows:
+                continue
+            v = lambda m, k: float(rows[m][k])
+            lock = v('channel-d2', 'riverbed_incised_both_pct') / 2
+            ok = (all(v(variant, k) >= v('baseline', k) for k in CRIT) and v(variant, 'nodes_without_lower_neighbour') == 0
+                  and v(variant, 'riverbed_error_mean') <= v('baseline', 'riverbed_error_mean')
+                  and v(variant, 'riverbed_incised_both_pct') >= max(lock, v('baseline', 'riverbed_incised_both_pct')))
+            n += 1
+            passed += ok
+            basins.append(v(variant, 'river_basin_pct'))
+            diff = v(variant, 'river_basin_pct') - v('baseline', 'river_basin_pct')
+            part.append(f"| {name} | {br(v('baseline', 'river_basin_pct'))} | {br(lock)} | "
+                        f"{br(v(variant, 'riverbed_incised_both_pct'))} / {br(v(variant, 'river_basin_pct'))} | "
+                        f"{diff:+.1f}".replace('.', ',') + f" | {v(variant, 'nodes_without_lower_neighbour'):.0f} | {'sim' if ok else 'não'} |")
+        if n:
+            part.append(f'\nPassa no critério revisado em {passed} de {n} traçados; bacia média nos traçados: {br(sum(basins) / n)}%.')
+            out += part
     return out
 
 

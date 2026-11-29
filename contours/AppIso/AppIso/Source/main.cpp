@@ -83,19 +83,25 @@ int main(int argc, char *argv[])
 	{
 		const QStringList parts = spec.split(',');
 		SeedBand b;
-		bool ok1 = false, ok2 = false, ok3 = false, ok4 = true;
-		if (parts.size() == 3 || parts.size() == 4)
+		bool ok1 = false, ok2 = false, ok3 = false, ok4 = true, ok5 = true, ok6 = true;
+		if (parts.size() == 3 || parts.size() == 4 || parts.size() == 6)
 		{
 			b.inner = parts[0].toDouble(&ok1);
 			b.outer = parts[1].toDouble(&ok2);
 			b.offset = parts[2].toInt(&ok3);
-			if (parts.size() == 4)
+			if (parts.size() >= 4)
 				b.spacing = parts[3].toDouble(&ok4);
+			if (parts.size() == 6)
+			{
+				b.coastClearance = parts[4].toDouble(&ok5);
+				b.coastOffset = parts[5].toInt(&ok6);
+			}
 		}
-		if (!(ok1 && ok2 && ok3 && ok4) || !std::isfinite(b.inner) || !std::isfinite(b.outer) || !std::isfinite(b.spacing)
-			|| b.inner < 0 || b.outer <= b.inner || b.outer > 500 || b.offset < 0 || b.spacing < 0)
+		if (!(ok1 && ok2 && ok3 && ok4 && ok5 && ok6) || !std::isfinite(b.inner) || !std::isfinite(b.outer) || !std::isfinite(b.spacing)
+			|| !std::isfinite(b.coastClearance) || b.inner < 0 || b.outer <= b.inner || b.outer > 500 || b.offset < 0
+			|| b.spacing < 0 || b.coastClearance < 0 || b.coastOffset < 0)
 		{
-			qCritical() << "Invalid --seed-band (expected inner,outer,offset[,spacing] with 0 <= inner < outer):" << spec;
+			qCritical() << "Invalid --seed-band (expected inner,outer,offset[,spacing[,coast-distance,coast-offset]]):" << spec;
 			return 2;
 		}
 		bands.append(b);

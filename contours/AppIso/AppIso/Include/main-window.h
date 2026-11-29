@@ -16,6 +16,8 @@ struct SeedBand
 	double inner = 0, outer = 0;
 	int offset = 0;
 	double spacing = 0;
+	double coastClearance = 0; // experiment 9: band nodes closer than this to the coast use coastOffset instead
+	int coastOffset = 0;
 };
 
 class MainWindow : public QMainWindow {

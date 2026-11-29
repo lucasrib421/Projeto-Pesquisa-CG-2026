@@ -157,7 +157,12 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	const SeedBand first = useBand ? bands[0] : SeedBand{};
 	QStringList bandSpecs;
 	for (const SeedBand& b : bands)
-		bandSpecs << QString("%1,%2,%3,%4").arg(b.inner).arg(b.outer).arg(b.offset).arg(b.spacing);
+	{
+		QString s = QString("%1,%2,%3,%4").arg(b.inner).arg(b.outer).arg(b.offset).arg(b.spacing);
+		if (b.coastClearance > 0)
+			s += QString(",%1,%2").arg(b.coastClearance).arg(b.coastOffset);
+		bandSpecs << s;
+	}
 	if (useBand && mode != "channel")
 	{
 		qCritical() << "[River] --seed-band is only available with --experiment channel";
@@ -311,6 +316,10 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 
 		QVector<int> desired(n, -1);   // desired target rank of a candidate, -1 if not a candidate
 		QVector<int> kind(n, 0);
+		QVector<int> coastNodes;       // only used by bands with a coast clearance (experiment 9)
+		for (int i = 0; i < n; ++i)
+			if (g.IsBorder(i))
+				coastNodes.append(i);
 		for (int i = 0; i < n; ++i)
 		{
 			if (g.IsBorder(i) || riverIds.contains(i))
@@ -358,7 +367,17 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 			{
 				if (best >= b.inner && best < b.outer)
 				{
-					desired[i] = binStart[std::min(bedBin + b.offset, h.GetSize() - 1)];
+					// Experiment 9: near the coast the band can be raised (a dam at the mouth end)
+					int offset = b.offset;
+					if (b.coastClearance > 0)
+					{
+						double dCoast = Math::Infinity;
+						for (int c : coastNodes)
+							dCoast = std::min(dCoast, Norm(p - g.Position(c)));
+						if (dCoast < b.coastClearance)
+							offset = b.coastOffset;
+					}
+					desired[i] = binStart[std::min(bedBin + offset, h.GetSize() - 1)];
 					kind[i] = 1;
 					break;
 				}

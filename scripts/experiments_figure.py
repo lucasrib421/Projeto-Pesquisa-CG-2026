@@ -27,7 +27,8 @@ CURVE_LABEL = {'reserve': 'D0', 'channel-d1': 'D1', 'channel-d2': 'D2', 'channel
 POINTS = [('baseline', 'Referência', '#c62828', 'o'), ('control', 'Controle', '#757575', 'o'),
           ('faixa-20-40-n1', 'Faixa A (poças)', '#ef6c00', 'x'), ('faixa-60-100-n0', 'Faixa B (poças)', '#ef6c00', 'x'),
           ('pente-20-40-n1', 'Pente A', '#2e7d32', 's'), ('pente-60-100-n0', 'Pente B', '#2e7d32', 's'),
-          ('pente-20-40-n2', 'Pente +2', '#2e7d32', 's'), ('pente-duplo', 'Pente duplo', '#6a1b9a', 's')]
+          ('pente-20-40-n2', 'Pente +2', '#2e7d32', 's'), ('pente-duplo', 'Pente duplo', '#6a1b9a', 's'),
+          ('pente-duplo-fechado', 'Duplo fechado', '#ad1457', 's')]
 
 
 def tradeoff():
