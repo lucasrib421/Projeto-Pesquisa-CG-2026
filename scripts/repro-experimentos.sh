@@ -5,7 +5,7 @@
 #       Gera de novo, em uma pasta temporária, uma execução de cada variante nova (semente 239) e compara
 #       nodes.csv, nó a nó, com o que está em results/. Não altera results/. (~1 min)
 #   bash scripts/repro-experimentos.sh completo
-#       Refaz todas as 245 execuções dos experimentos 1 a 6 em results/ (sobrescreve; ~35 min) e a análise.
+#       Refaz todas as 255 execuções dos experimentos 1 a 7 em results/ (sobrescreve; ~35 min) e a análise.
 #
 # Precisa do AppIso compilado a partir do código atual (com --seed-band). Por padrão usa build-experimentos/:
 #   APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh
@@ -34,6 +34,8 @@ completo)
     VARIANTS='pente-20-40-n2:20,40,2,50' bash "$REPO_DIR/scripts/experiment-band.sh"
     echo "=== Experimento 6: cinco rios gerados por regra (experiments/rivers, congelados)"
     bash "$REPO_DIR/scripts/experiment-rivers.sh"
+    echo "=== Experimento 7: pente duplo"
+    VARIANTS='pente-duplo:20,40,2,50+60,100,0,50' bash "$REPO_DIR/scripts/experiment-band.sh"
     ;;
 verificar)
     TMP="$(mktemp -d)"
@@ -53,6 +55,7 @@ verificar)
       "exp6 rio-1 ref.|experiment-rivers/perfil-rio-1/baseline|--experiment baseline --probability-map ../../../experiments/rivers/rio-1-proba.png --river ../../../experiments/rivers/rio-1.csv"
       "exp6 rio-3 pente+2|experiment-rivers/perfil-rio-3/pente-20-40-n2|--experiment channel --spread-delay 2 --seed-band 20,40,2,50 --river ../../../experiments/rivers/rio-3.csv"
       "exp6 rio-5 pente B|experiment-rivers/perfil-rio-5/pente-60-100-n0|--experiment channel --spread-delay 2 --seed-band 60,100,0,50 --river ../../../experiments/rivers/rio-5.csv"
+      "exp7 pente duplo|experiment-band/perfil-baixo/pente-duplo|--experiment channel --spread-delay 2 --seed-band 20,40,2,50 --seed-band 60,100,0,50 --river $R1"
     )
     fail=0
     for c in "${CASES[@]}"; do

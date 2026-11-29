@@ -289,6 +289,7 @@ Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não faze
 | 4 | Pente B no segundo traçado | Captação no nível da referência (63,2% contra 60,6%) |
 | 5 | Pente com faixa 2 níveis acima | Entalhe 99,6% e bacia 39,8%: melhor que D = 2 (85,9% e 32,7%) nas duas medidas |
 | 6 | 5 rios gerados por regra (`make_rivers.py`) | Pente +2 domina D = 2 em 5 de 5 rios (sobretudo pelo entalhe); pente B capta no nível da referência; nenhuma condição passa no critério revisado |
+| 7 | Pente duplo (faixa alta perto do leito + faixa baixa longe) | Primeira variante a passar no critério revisado no perfil baixo: entalhe 80,0% e bacia 53,9% (referência 52,8%); folga pequena, não passa no perfil terreno |
 
 ```bash
 APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band

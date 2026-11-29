@@ -11,8 +11,8 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 3 | E com corredores ligando a faixa ao leito? | Pente: corredores a cada 50 m, alvo crescente do leito para fora | 20 | Zero poças. Pente A: 30,9% de entalhe e 47,0% de bacia. Pente B: 3,6% e 62,3% (passa no critério original, sem entalhe). | `969e212` | `4574acb` |
 | 4 | A captação do pente B se repete em outro rio? | Segundo traçado do colega, com o mapa P próprio | 20 | Sim, no nível da referência: 63,2% contra 60,6%; D = 2 reproduz o entalhe de 85,0% do colega. | `24cf09d` | `64f39dc` |
 | 5 | Faixa 2 níveis acima recupera o entalhe? | Pente A com faixa +2 caixas | 10 | Entalhe 99,6% e bacia 39,8%: **melhor que D = 2 nas duas medidas**. Não passa (bacia abaixo da referência). | `48d14d4` | `5dcc26d` |
-| 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | ver abaixo |
 | 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | `a7fa20d` |
+| 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | `846120e` |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -20,7 +20,7 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 
 ![Troca entre entalhe e captação, perfil baixo, traçado original](../results/summary/troca-experimentos.svg)
 
-*Figura: perfil baixo, traçado original, média de 5 sementes; barras de desvio padrão. A linha azul é a curva do atraso (experimento 1). O retângulo verde é a região que passaria no critério revisado, e nenhuma variante chega a ela. Gerada por `scripts/experiments_figure.py`.*
+*Figura: perfil baixo, traçado original, média de 5 sementes; barras de desvio padrão. A linha azul é a curva do atraso (experimento 1). O retângulo verde é a região que passaria no critério revisado. Só o pente duplo (experimento 7) chega a ela, na borda. Gerada por `scripts/experiments_figure.py`.*
 
 ![Traçados testados](../results/summary/tracados.svg)
 
@@ -32,7 +32,7 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 2. **Semente solta quebra a garantia do artigo-base** (experimento 2). Um nó ativado só pelo contador, sem vizinho já definido, vira poça. A garantia de não haver bacias endorreicas só vale se toda semente estiver ligada a algo mais baixo, como o leito, que é uma corrente que começa na costa.
 3. **Ligar o relevo ao leito resolve a captação** (experimentos 3 e 4). Corredores com alvos crescentes do leito para fora levam a água até o rio, sem poças. O pente B capta no nível da referência: 62,3% no traçado original, 63,2% contra 60,6% no segundo traçado e, nos 5 rios, de −3,2 a +6,8 p.p. Mas ele não entalha.
 4. **Margens impostas resolvem o entalhe** (experimentos 5 e 6). Com a faixa 2 níveis acima do leito, o pente +2 entalha de 89 a 100% nos 6 traçados em que foi testado (o original e os 5 rios, perfil baixo; não foi rodado no segundo traçado), independentemente do terreno natural. Ele capta mais que D = 2 em todos eles, mas pouco: de +1 a +7 p.p. No perfil terreno do traçado original, o entalhe foi de 74,9%.
-5. **Nenhuma variante tem as duas coisas.** Em nenhum dos traçados testados alguma variante passa no critério revisado (entalhe ≥ metade do de D = 2 **e** bacia ≥ referência).
+5. **Até o experimento 6, nenhuma variante tinha as duas coisas.** O **pente duplo** (experimento 7) junta as duas soluções: faixa alta perto do leito para o entalhe e faixa baixa longe para a captação. Ele passa no critério revisado no perfil baixo do traçado original, com folga pequena (+1,1 p.p. na bacia). Não passa no perfil terreno e ainda não foi testado nos outros rios.
 
 **Limites (valem para todos os experimentos):**
 - Toda a drenagem é medida no grafo (12 níveis), não no terreno interpolado.
@@ -45,7 +45,8 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 - O critério revisado foi decidido depois do experimento 4, quando a fraqueza da trava original apareceu. Ele vale só do experimento 5 em diante.
 
 **Em aberto:**
-- Juntar as duas faixas (pente duplo): margens altas perto do leito e uma faixa baixa e larga mais longe. É o experimento 7.
+- Pente duplo nos 5 rios (e no segundo traçado), para ver se a aprovação do experimento 7 se repete.
+- O anel elevado que a faixa interna forma em volta da nascente (visto no experimento 7).
 - Sensibilidade do pente +2 ao espaçamento dos corredores e à altura da faixa.
 - Medir a drenagem no terreno interpolado (exportado pela instrumentação do colega).
 
@@ -61,8 +62,8 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
    ```bash
    bash scripts/repro-experimentos.sh verificar
    ```
-   Resultado esperado: `idêntico` nas 11 linhas (8 dos experimentos 1 a 5 e 3 do experimento 6) e "Reprodução conferida". Conferido em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. A semente 239 de D = 1,5 do experimento 1 tinha sido gerada com o executável anterior (`build/`), e o executável novo a reproduz idêntica.
-3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 245 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 35 min. ❓ O tempo total não foi medido de uma vez.
+   Resultado esperado: `idêntico` nas 12 linhas (8 dos experimentos 1 a 5, 3 do experimento 6 e 1 do experimento 7) e "Reprodução conferida". Conferido em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. A semente 239 de D = 1,5 do experimento 1 tinha sido gerada com o executável anterior (`build/`), e o executável novo a reproduz idêntica.
+3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 255 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 35 min. ❓ O tempo total não foi medido de uma vez.
    ```bash
    bash scripts/repro-experimentos.sh completo
    ```
@@ -86,6 +87,7 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
 | 4 | `scripts/experiment-confirm.sh` (confere os hashes de `experiments/confirm/`) | `results/experiment-confirm/perfil-baixo/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0` |
 | 5 | `scripts/experiment-band.sh` (`VARIANTS='pente-20-40-n2:20,40,2,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-20-40-n2` |
 | 6 | `scripts/experiment-rivers.sh` (confere os hashes de `experiments/rivers/`). Os rios vêm de `scripts/make_rivers.py`, que recusa sobrescrever rios já congelados. | `results/experiment-rivers/perfil-rio-<1..5>/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0`, `pente-20-40-n2` |
+| 7 | `scripts/experiment-band.sh` (`VARIANTS='pente-duplo:20,40,2,50+60,100,0,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-duplo` |
 
 **Opção do AppIso usada nos experimentos 2 a 5:** `--seed-band interno,externo,deslocamento[,espaçamento]`, só no modo `channel`.
 - Os três primeiros valores definem uma faixa de nós entre `interno` e `externo` metros do traçado, com alvo igual à caixa do leito mais `deslocamento` caixas.
