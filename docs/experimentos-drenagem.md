@@ -254,6 +254,39 @@ Pergunta: a captação do `pente-60-100-n0` acima da referência se repete em ou
 - **Bacia de D = 2:** bem abaixo da referência, de novo.
 - **Resultado bom (decide se seguimos para o experimento 5, pente com faixa 2 níveis acima):** zero poças **e** bacia média do pente maior ou igual à da referência do segundo traçado. Se a bacia ficar abaixo, a captação do experimento 3 não se confirmou e o próximo passo é discutido antes de qualquer variante nova.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 20 execuções com `APPISO_BUILD_SUBDIR=build-experimentos bash scripts/experiment-confirm.sh`. O script confere os hashes dos insumos antes de rodar. Nenhuma ativação forçada. No pente, de 1 a 4 nós da faixa por execução não foram alcançados pela busca (registrados). Tabela completa: `results/summary/perfil-baixo-experiment-confirm.md`.
+
+| Condição (segundo traçado) | Entalhe (%) | Bacia (%) | Caminho (%) | Rede (%) | Poças |
+|---|---|---|---|---|---|
+| Controle | 0,4 | 31,1 | 39,6 | 22,0 | 0 |
+| Referência (mapa P próprio) | 0,0 | 60,6 | 91,0 | 63,4 | 0 |
+| Canal D = 2 | 85,0 | 37,0 | 100,0 | 84,0 | 0 |
+| Pente B | 7,3 | 63,2 | 100,0 | 75,4 | 0 |
+
+Bacia por semente (239 → 243):
+
+| Condição | 239 | 240 | 241 | 242 | 243 |
+|---|---|---|---|---|---|
+| Referência | 61,4 | 54,6 | 73,2 | 56,5 | 57,3 |
+| Pente B | 59,5 | 73,9 | 61,1 | 62,3 | 59,3 |
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Zero poças | 0 ✅ |
+| Bacia do pente acima da referência na média | +2,6 p.p. (63,2 contra 60,6) ✅ |
+| Pente acima da referência em ≥ 3 de 5 sementes | 3 de 5 ✅ (abaixo em 239 e 241) |
+| Entalhe do pente entre 0 e 15% | 7,3% ✅ |
+| D = 2 entalha de 70 a 90% | 85,0% ✅. É igual ao valor do estudo do colega para este traçado (85,0%): reprodução independente, em outra máquina. |
+| Bacia de D = 2 bem abaixo da referência | 37,0% contra 60,6% ✅ |
+
+- **Resultado bom: sim.** Zero poças e bacia média do pente acima da referência. Pelo critério de drenagem do artigo, o pente B também **passa** no segundo traçado (+9,0 / +12,0 / +2,6 p.p.).
+- **Ressalva:** a vantagem diminuiu, de +9,5 p.p. no traçado original para +2,6 p.p., e em 2 das 5 sementes o pente ficou abaixo. A captação do pente fica **no nível da referência**, não claramente acima dela.
+- O entalhe continua praticamente ausente. Passar no critério vem de novo da trava fraca de entalhe.
+
+**Conferência nas imagens** (semente 239, `drainage.svg`):
+- Referência: um vale guiado pelo mapa P recolhe os afluentes ao longo do traçado.
+- Pente B: um vale baixo e mais largo em volta do rio, com afluentes dos dois lados chegando ao leito.
