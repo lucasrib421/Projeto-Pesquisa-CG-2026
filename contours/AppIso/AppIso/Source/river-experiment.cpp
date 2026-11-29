@@ -159,8 +159,10 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	for (const SeedBand& b : bands)
 	{
 		QString s = QString("%1,%2,%3,%4").arg(b.inner).arg(b.outer).arg(b.offset).arg(b.spacing);
-		if (b.coastClearance > 0)
+		if (b.coastClearance > 0 || b.corridorHalfWidth > 0)
 			s += QString(",%1,%2").arg(b.coastClearance).arg(b.coastOffset);
+		if (b.corridorHalfWidth > 0)
+			s += QString(",%1").arg(b.corridorHalfWidth);
 		bandSpecs << s;
 	}
 	if (useBand && mode != "channel")
@@ -350,7 +352,8 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 				if (b.spacing <= 0 || best >= b.inner)
 					continue;
 				double m = std::fmod(arc, b.spacing);
-				if (std::min(m, b.spacing - m) <= g.Radius())
+				const double halfWidth = b.corridorHalfWidth > 0 ? b.corridorHalfWidth : g.Radius();
+				if (std::min(m, b.spacing - m) <= halfWidth)
 				{
 					int extra = b.inner > 0 ? int(std::floor(b.offset * best / b.inner)) : 0;
 					int t = binStart[std::min(bedBin + extra, h.GetSize() - 1)];

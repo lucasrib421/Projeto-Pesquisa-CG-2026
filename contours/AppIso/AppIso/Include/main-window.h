@@ -18,6 +18,7 @@ struct SeedBand
 	double spacing = 0;
 	double coastClearance = 0; // experiment 9: band nodes closer than this to the coast use coastOffset instead
 	int coastOffset = 0;
+	double corridorHalfWidth = 0; // experiment 12: corridor half-width in meters (0 = one Poisson radius, as before)
 };
 
 class MainWindow : public QMainWindow {

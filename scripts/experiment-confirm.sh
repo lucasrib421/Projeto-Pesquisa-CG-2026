@@ -45,6 +45,8 @@ for seed in "${SEEDS[@]}"; do
             pente-60-100-n0) run pente-60-100-n0 "$seed" --experiment channel --spread-delay 2 --seed-band 60,100,0,50 ;;
             pente-duplo)     run pente-duplo "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,50 --seed-band 60,100,0,50 ;;
             pente-duplo-fechado) run pente-duplo-fechado "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,25 --seed-band 60,100,0,25,60,2 ;;
+            pente-largo-B)   run pente-largo-B "$seed" --experiment channel --spread-delay 2 --seed-band 60,100,0,100,0,0,20 ;;
+            pente-duplo-largo) run pente-duplo-largo "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2 --seed-band 60,100,0,100,60,2,20 ;;
             *) echo "Condição desconhecida: $c" >&2; exit 2 ;;
         esac
     done
