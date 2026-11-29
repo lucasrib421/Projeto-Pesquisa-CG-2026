@@ -48,6 +48,7 @@ scripts/
   field_study.py   bancada no terreno reconstruído: cortes transversais, erro no campo
   build_article.py compila paper/artigo.md (Pandoc + Tectonic)
   article_assets_v2.py, build_article_v2.py  peças (paper/gerado-v2/) e compilação do artigo v2 (paper/artigo-v2.md)
+  results_page_v2.py     página com os principais resultados do artigo v2 (output/resultados-v2.html, arquivo único)
   launch.sh, project.sh  entrada única para compilar, gerar e analisar (usada pelos scripts acima)
   experiment-band.sh     experimentos 2, 3, 5, 7, 9 e 12 de drenagem: faixas e pentes (--seed-band)
   experiment-confirm.sh  experimentos 4, 8, 9 e 12 no segundo traçado, com a própria referência
@@ -63,7 +64,8 @@ scripts/
   (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
 paper/           artigo: manuscrito (artigo.md), fonte LaTeX (artigo.tex), figuras, bibliografia;
                  gerado/ = peças da drenagem; modelo-oficial/ = modelo da disciplina, como recebido
-output/pdf/      PDF compilado do artigo
+output/pdf/      PDFs compilados (artigo.pdf = v1; artigo-v2.pdf = v2)
+output/resultados-v2.html  principais resultados do v2 em uma página (abre direto no navegador)
 artifacts/       relatórios do estudo no terreno reconstruído (E0–E6), auditoria e estudo das margens
 experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis; confirm/: 2.º traçado)
 tests/           regressões leves (python3 -m unittest discover -s tests)
@@ -437,7 +439,7 @@ git diff original -- contours/
 | Claude Code | Integração das duas frentes nesta branch (seleção das partes, junção do README e do `.gitignore`) | Compilação, comparação nó a nó com as execuções publicadas, testes e `analysis.sh` sem mudança de números |
 | Claude Code | Rascunho da seção de drenagem no artigo (método, resultados, discussão), passagem do artigo para o modelo oficial da disciplina (reorganização nas seções do modelo, resumo em inglês, equações, listagens, trabalhos relacionados) e adaptação do `build_article.py` ao `latexmk` | Números do texto vêm de macros geradas dos resultados; PDF compilado e conferido página a página; texto a revisar pela equipe |
 | Claude Code | Experimentos de drenagem (branch `experimentos-drenagem`): propostas de desenho, opção `--seed-band` em C++, scripts de execução, análise e reprodução, testes em `tests/` (`test_field_drainage.py`, `test_seed_bands.py`, `test_make_rivers.py`), tarefas no `mise.toml` e o registro em `docs/experimentos-drenagem.md` | Escolha de cada experimento e do critério revisado pela equipe; previsões commitadas antes de rodar; regressão nó a nó sem a opção; mapas de drenagem conferidos contra as imagens; reprodução verificada (`repro-experimentos.sh verificar`) |
-| Claude Code | Rascunho do artigo v2 (`paper/artigo-v2.md`) e scripts das peças e da compilação (`article_assets_v2.py`, `build_article_v2.py`) | Números, tabelas e figuras gerados dos resultados e conferidos contra `docs/experimentos-drenagem.md` e `criterio-campo.md`; referência nova conferida no Crossref; PDF conferido página a página; texto a revisar pela equipe |
+| Claude Code | Rascunho do artigo v2 (`paper/artigo-v2.md`), scripts das peças e da compilação (`article_assets_v2.py`, `build_article_v2.py`) e página dos principais resultados (`results_page_v2.py`) | Números, tabelas e figuras gerados dos resultados e conferidos contra `docs/experimentos-drenagem.md` e `criterio-campo.md`; referência nova conferida no Crossref; PDF conferido página a página; texto a revisar pela equipe |
 | NotebookLM (Google) | Organização e estudo do artigo | Conferência com o texto do artigo |
 
 As decisões de projeto (escolha do problema, proposta, métricas) foram tomadas pela equipe.
