@@ -13,7 +13,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 5 | Faixa 2 níveis acima recupera o entalhe? | Pente A com faixa +2 caixas | 10 | Entalhe 99,6% e bacia 39,8%: **melhor que D = 2 nas duas medidas**. Não passa (bacia abaixo da referência). | `48d14d4` | `5dcc26d` |
 | 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | `a7fa20d` |
 | 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | `846120e` |
-| 8 | A aprovação do pente duplo se repete? | Pente duplo nos 5 rios e no segundo traçado | 30 | **Não.** Passa em 0 de 6. A bacia fica de 1,0 a 4,8 p.p. abaixo da referência; todo o resto passa. Fica perto da referência com entalhe de 60 a 70%. | `6b6df17` | ver abaixo |
+| 8 | A aprovação do pente duplo se repete? | Pente duplo nos 5 rios e no segundo traçado | 30 | **Não.** Passa em 0 de 6. A bacia fica de 1,0 a 4,8 p.p. abaixo da referência; todo o resto passa. Fica perto da referência com entalhe de 60 a 70%. | `6b6df17` | `c79ca01` |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -66,8 +66,8 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
    ```bash
    bash scripts/repro-experimentos.sh verificar
    ```
-   Resultado esperado: `idêntico` nas 12 linhas (8 dos experimentos 1 a 5, 3 do experimento 6 e 1 do experimento 7) e "Reprodução conferida". Conferido em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. A semente 239 de D = 1,5 do experimento 1 tinha sido gerada com o executável anterior (`build/`), e o executável novo a reproduz idêntica.
-3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 255 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 35 min. ❓ O tempo total não foi medido de uma vez.
+   Resultado esperado: `idêntico` nas 13 linhas (8 dos experimentos 1 a 5, 3 do experimento 6, 1 do 7 e 1 do 8) e "Reprodução conferida". Conferido em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. A semente 239 de D = 1,5 do experimento 1 tinha sido gerada com o executável anterior (`build/`), e o executável novo a reproduz idêntica.
+3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 285 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 40 min. ❓ O tempo total não foi medido de uma vez.
    ```bash
    bash scripts/repro-experimentos.sh completo
    ```
@@ -92,6 +92,7 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
 | 5 | `scripts/experiment-band.sh` (`VARIANTS='pente-20-40-n2:20,40,2,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-20-40-n2` |
 | 6 | `scripts/experiment-rivers.sh` (confere os hashes de `experiments/rivers/`). Os rios vêm de `scripts/make_rivers.py`, que recusa sobrescrever rios já congelados. | `results/experiment-rivers/perfil-rio-<1..5>/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0`, `pente-20-40-n2` |
 | 7 | `scripts/experiment-band.sh` (`VARIANTS='pente-duplo:20,40,2,50+60,100,0,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-duplo` |
+| 8 | `CONDITIONS=pente-duplo bash scripts/experiment-rivers.sh` e `CONDITIONS=pente-duplo bash scripts/experiment-confirm.sh` | `results/experiment-rivers/perfil-rio-<1..5>/` e `results/experiment-confirm/perfil-baixo/` | `pente-duplo` |
 
 **Opção do AppIso usada nos experimentos 2 a 5:** `--seed-band interno,externo,deslocamento[,espaçamento]`, só no modo `channel`.
 - Os três primeiros valores definem uma faixa de nós entre `interno` e `externo` metros do traçado, com alvo igual à caixa do leito mais `deslocamento` caixas.
