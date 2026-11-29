@@ -22,7 +22,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PROFILE = sys.argv[1] if len(sys.argv) > 1 else 'baixo'
 ROOTS = [REPO / 'results' / 'experiment-river' / f'perfil-{PROFILE}',
-         REPO / 'results' / 'experiment-delay' / f'perfil-{PROFILE}']
+         REPO / 'results' / 'experiment-delay' / f'perfil-{PROFILE}',
+         REPO / 'results' / 'experiment-band' / f'perfil-{PROFILE}']  # experimento 2 (margem semeada)
 BASELINE_ROOT = REPO / 'results' / 'experiment-river' / 'perfil-baixo'  # baseline independe do perfil
 OUT = REPO / 'results' / 'summary'
 
@@ -32,7 +33,8 @@ VARIANTS = [('control', 'Controle (sem rio)'), ('baseline', 'Baseline (rio pinta
             ('reserve', 'Reserve (D = 0)'), ('passive', 'Passive'), ('channel-d0.25', 'Canal D = 0,25'),
             ('channel-d0.5', 'Canal D = 0,5'), ('channel-d0.75', 'Canal D = 0,75'), ('channel-d1', 'Canal D = 1'),
             ('channel-d1.5', 'Canal D = 1,5'), ('channel-d2', 'Canal D = 2'), ('channel-d3', 'Canal D = 3'),
-            ('channel-d4', 'Canal D = 4'), ('channel', 'Canal (nunca espalha)')]
+            ('channel-d4', 'Canal D = 4'), ('channel', 'Canal (nunca espalha)'),
+            ('faixa-20-40-n1', 'D = 2 + faixa 20–40 m, +1 caixa'), ('faixa-60-100-n0', 'D = 2 + faixa 60–100 m, +0 caixa')]
 # As variantes do experimento 1 (D = 0,25; 0,75; 1,5; 3; 4) só aparecem quando existem em results/.
 
 # (chave, nome, tipo). tipo 'pct' = porcentagem (diferenças em p.p.); 'h' = altura normalizada; 'n' = contagem

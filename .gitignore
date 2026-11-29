@@ -25,3 +25,6 @@ output/pdf/*.fls
 output/pdf/*.fdb_latexmk
 output/pdf/*.bcf
 output/pdf/*.run.xml
+build-experimentos/
+results/**/field.bin
+results/**/domain.bin

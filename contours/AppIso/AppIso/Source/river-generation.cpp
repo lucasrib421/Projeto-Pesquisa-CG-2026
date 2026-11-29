@@ -78,14 +78,15 @@ void IsoVectoGenerationRiver::PreProcessRiver()
 		qWarning() << "[River] There is no border in the zone, this is not possible to grow.";
 }
 
-void IsoVectoGenerationRiver::ActivateSeed(int node, bool forced)
+void IsoVectoGenerationRiver::ActivateSeed(int node, bool forced, bool immediate)
 {
 	if (R[node] == INITIAL_VALUE || R[node] == RESERVED_VALUE)
 	{
 		R[node] = GetNextHeight();
 		// In channel mode the river seeds the growth of its banks only after spreadDelay ranks
-		// (never if -1), unless it is forced to unblock an empty front
-		if (mode != Mode::Channel || forced || spreadDelay == 0)
+		// (never if -1), unless it is forced to unblock an empty front. Bank-band seeds
+		// (immediate) always join the front at once.
+		if (mode != Mode::Channel || forced || spreadDelay == 0 || immediate)
 			borders.insert(node);
 		else if (spreadDelay > 0)
 			delayed.append({ nbAssigned + spreadDelay, node });
@@ -124,7 +125,7 @@ void IsoVectoGenerationRiver::ActivateSeedsOnTarget()
 {
 	while (nextSeed < seeds.size() && seeds[nextSeed].targetRank <= nbAssigned)
 	{
-		ActivateSeed(seeds[nextSeed].node, false);
+		ActivateSeed(seeds[nextSeed].node, false, seeds[nextSeed].immediate);
 		++nextSeed;
 	}
 }
@@ -134,7 +135,7 @@ bool IsoVectoGenerationRiver::ForceNextSeed()
 	if (nextSeed >= seeds.size())
 		return false;
 
-	ActivateSeed(seeds[nextSeed].node, true);
+	ActivateSeed(seeds[nextSeed].node, true, seeds[nextSeed].immediate);
 	++nextSeed;
 	return true;
 }

@@ -11,7 +11,7 @@ S="$REPO_DIR/scripts"
 RIVER_CSV="$REPO_DIR/experiments/river-fig11-perfil-alto.csv"  # traçado desenhado nas páginas
 
 profiles=()
-for exp in experiment-river experiment-delay; do
+for exp in experiment-river experiment-delay experiment-band; do
     root="$REPO_DIR/results/$exp"
     [ -d "$root" ] || continue
     for dir in "$root"/perfil-*/; do

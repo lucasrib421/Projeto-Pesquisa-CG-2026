@@ -31,6 +31,7 @@ public:
 	{
 		int node;
 		int targetRank;
+		bool immediate = false; // joins the growth front as soon as it is activated, even in Channel mode (bank band)
 	};
 
 	struct Stats
@@ -52,7 +53,7 @@ public:
 
 protected:
 	void PreProcessRiver();
-	void ActivateSeed(int node, bool forced);
+	void ActivateSeed(int node, bool forced, bool immediate = false);
 	void ActivateSeedsOnTarget();
 	void ReleaseDelayed();
 	bool ReleaseNextDelayed();

@@ -150,8 +150,15 @@ namespace
  *        (one level = number of nodes / number of histogram bins ranks); negative = never
  */
 bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
-	double spreadDelayLevels, const QString& probabilityFile, bool repairProfile, double bankWidth)
+	double spreadDelayLevels, const QString& probabilityFile, bool repairProfile, double bankWidth,
+	double bandInner, double bandOuter, int bandOffsetBins)
 {
+	const bool useBand = bandOuter > bandInner;
+	if (useBand && mode != "channel")
+	{
+		qCritical() << "[River] --seed-band is only available with --experiment channel";
+		return false;
+	}
 	if (!QDir().mkpath(prefix))
 	{
 		qCritical() << "[River] Cannot create output directory" << prefix;
@@ -278,6 +285,43 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	for (const RiverNode& rn : riverNodes)
 		seeds.append({ rn.node, binStart[nearestBin(rn.elevation)] });
 
+	// Bank band (experiment 2): nodes off the coast and off the riverbed whose distance to the drawn
+	// polyline is in [bandInner, bandOuter). Target: histogram bin of the nearest point of the polyline
+	// plus bandOffsetBins. Reserved like the riverbed, but they join the growth front as soon as they
+	// are activated, so the surrounding terrain grows from them.
+	QSet<int> bandNodes;
+	if (useBand)
+	{
+		QSet<int> riverIds;
+		for (const RiverNode& rn : riverNodes)
+			riverIds.insert(rn.node);
+		for (int i = 0; i < n; ++i)
+		{
+			if (g.IsBorder(i) || riverIds.contains(i))
+				continue;
+			Vector2 p = g.Position(i);
+			double best = Math::Infinity, elevation = 0;
+			for (int k = 0; k + 1 < river.size(); ++k)
+			{
+				Vector2 a = river[k].p, b = river[k + 1].p, ab = b - a;
+				double len2 = SquaredNorm(ab);
+				double t = len2 > 0 ? Math::Clamp(((p - a) * ab) / len2, 0.0, 1.0) : 0.0;
+				double d = Norm(p - (a + t * ab));
+				if (d < best)
+				{
+					best = d;
+					elevation = river[k].elevation + t * (river[k + 1].elevation - river[k].elevation);
+				}
+			}
+			if (best >= bandInner && best < bandOuter)
+			{
+				int bin = std::min(nearestBin(elevation) + bandOffsetBins, h.GetSize() - 1);
+				seeds.append({ i, binStart[bin], true });
+				bandNodes.insert(i);
+			}
+		}
+	}
+
 	// Growth
 	timer.restart();
 	IsoVectoGenerationRiver gen(g, m_generation_noise, genMode, seeds, seed);
@@ -374,14 +418,18 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	if (nodesFile.open(QIODevice::WriteOnly | QIODevice::Text))
 	{
 		QTextStream out(&nodesFile);
-		out << "id,x,y,p,coast,river_index,target_elevation,rank,height,height_original\n";
+		out << "id,x,y,p,coast,river_index,target_elevation,rank,height,height_original"
+			<< (useBand ? ",band\n" : "\n");
 		for (int i = 0; i < n; ++i)
 		{
 			Vector2 p = g.Position(i);
 			out << i << ',' << p[0] << ',' << p[1] << ',' << m_generation_graph_proba[i] << ','
 				<< (g.IsBorder(i) ? 1 : 0) << ',' << riverIndex.value(i, -1) << ','
 				<< (riverIndex.contains(i) ? QString::number(riverElevation[i]) : QString()) << ','
-				<< m_generation_graph_result[i] << ',' << m_generation_graph_heights[i] << ',' << originalHeights[i] << '\n';
+				<< m_generation_graph_result[i] << ',' << m_generation_graph_heights[i] << ',' << originalHeights[i];
+			if (useBand)
+				out << ',' << (bandNodes.contains(i) ? 1 : 0);
+			out << '\n';
 		}
 	}
 	else
@@ -433,6 +481,10 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 			<< "seed=" << seed << '\n'
 			<< "spread_delay_levels=" << spreadDelayLevels << '\n'
 			<< "spread_delay_ranks=" << spreadDelayRanks << '\n'
+			<< "band_inner_m=" << bandInner << '\n'
+			<< "band_outer_m=" << bandOuter << '\n'
+			<< "band_offset_bins=" << bandOffsetBins << '\n'
+			<< "band_nodes=" << bandNodes.size() << '\n'
 			<< "river_file=" << riverFile << '\n'
 			<< "nodes=" << n << '\n'
 			<< "poisson_radius=" << g.Radius() << '\n'

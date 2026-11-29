@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Experimento 2: canal D = 2 com faixa de margem semeada (--seed-band), perfis baixo e terreno.
+#   faixa-20-40-n1:  faixa a 20-40 m do traçado, uma caixa do histograma acima do leito
+#   faixa-60-100-n0: faixa a 60-100 m do traçado, na caixa do leito
+# A comparação direta é com channel-d2 e o controle de results/experiment-delay (mesmas sementes).
+# Saída em results/experiment-band/perfil-<perfil>/<variante>/seed-<n>/; no final roda scripts/analysis.sh.
+# Precisa do AppIso compilado com a opção --seed-band (código atual; ver APPISO_BUILD_SUBDIR em run.sh).
+# Uso: bash scripts/experiment-band.sh [sementes...]   (padrão: 239 240 241 242 243)
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ $# -gt 0 ]; then SEEDS=("$@"); else SEEDS=(239 240 241 242 243); fi
+PROFILES=(${PROFILES:-baixo terreno})
+VARIANTS=("faixa-20-40-n1:20,40,1" "faixa-60-100-n0:60,100,0")
+
+for profile in "${PROFILES[@]}"; do
+    for seed in "${SEEDS[@]}"; do
+        echo "=== perfil $profile, semente $seed"
+        for v in "${VARIANTS[@]}"; do
+            label=${v%%:*} band=${v#*:}
+            dir="$REPO_DIR/results/experiment-band/perfil-$profile/$label/seed-$seed"
+            mkdir -p "$dir"
+            # Caminhos relativos à pasta de trabalho do run.sh (contours/AppIso/AppIso)
+            if ! bash "$REPO_DIR/scripts/run.sh" --experiment channel --spread-delay 2 --seed-band "$band" \
+                    --river "../../../experiments/river-fig11-perfil-$profile.csv" --seed "$seed" \
+                    --out "../../../results/experiment-band/perfil-$profile/$label/seed-$seed/" > "$dir/run.log" 2>&1; then
+                echo "ERRO na execução. Log: $dir/run.log" >&2
+                exit 1
+            fi
+        done
+    done
+done
+
+bash "$REPO_DIR/scripts/analysis.sh"
