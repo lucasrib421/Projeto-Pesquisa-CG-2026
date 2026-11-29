@@ -927,6 +927,55 @@ As execuções antigas que não têm campo são exportadas com `export_fields.py
 - **Pente A** (corredores de 1 nó): a bacia no campo cai de 5 a 25 p.p. em relação ao grafo (47,0%).
 - **Veredito:** nenhuma variante passa no critério no terreno em mais de 2 dos 7 traçados. O pente duplo fechado deve passar no segundo traçado, onde tem bacia 59,3 contra 57,3 e entalhe 48,5 acima da trava de 42,5, e falhar no original pelo entalhe.
 
+### Resultados do experimento 11 (29/11/2026)
+
+**Execução:**
+- 50 execuções antigas do traçado original ganharam o campo com `python3 scripts/export_fields.py -j 5`. Todas saíram com nós idênticos aos publicados antes da cópia: D = 0,25 a 4, sem liberação, `reserve` e `passive`.
+- Medição: `python3 scripts/field_drainage.py`.
+- Critério: `python3 scripts/criterion_field.py`, que gera `results/summary/criterio-campo.md`.
+
+**Traçado original, perfil baixo** (bacia no campo, com a do grafo entre parênteses):
+
+| Condição | Bacia no campo (grafo) | Bacia − ref. | Entalhe nos nós | Falha em |
+|---|---|---|---|---|
+| Referência | 53,9 (52,8) | — | 0,0 | — |
+| D = 0 (reserve) | 47,8 (49,2) | −6,2 | 0,4 | bacia, entalhe |
+| Passive | 46,9 (48,7) | −7,1 | 3,0 | bacia, entalhe |
+| D = 0,25 | 43,7 (45,3) | −10,3 | 8,0 | bacia, entalhe |
+| D = 0,5 | 42,3 (43,6) | −11,6 | 18,8 | bacia, caminho, entalhe |
+| D = 0,75 | 40,4 (42,2) | −13,5 | 47,5 | bacia |
+| D = 1 | 39,7 (41,4) | −14,2 | 64,6 | bacia, caminho |
+| D = 1,5 | 34,5 (35,6) | −19,4 | 78,4 | bacia, caminho |
+| D = 2 | 32,5 (32,7) | −21,4 | 85,9 | bacia, caminho |
+| D = 3 | 27,8 (28,9) | −26,1 | 85,9 | bacia, caminho |
+| D = 4 | 24,5 (26,5) | −29,5 | 85,5 | bacia, caminho |
+| Sem liberação | 11,6 (12,5) | −42,4 | 85,9 | bacia, caminho |
+| Faixa A (exp. 2) | 45,0 (21,8) | −9,0 | 26,3 | bacia, entalhe, poças |
+| Faixa B (exp. 2) | 4,1 (4,6) | −49,8 | 40,3 | bacia, caminho, entalhe, poças |
+| Pente A | 44,9 (47,0) | −9,0 | 30,9 | bacia, entalhe |
+| Pente B | 15,1 (62,3) | −38,8 | 3,6 | bacia, caminho, entalhe |
+| Pente +2 | 37,8 (39,8) | −16,1 | 99,6 | bacia |
+| Pente duplo | 42,0 (53,9) | −12,0 | 80,0 | bacia |
+| Duplo fechado | 57,2 (60,2) | +3,3 | 36,7 | entalhe |
+
+**Em quantos traçados cada condição passa no critério no terreno** (as tabelas de todos os traçados estão em `criterio-campo.md`): **nenhuma** passa em nenhum traçado, exceto o **pente duplo fechado, que passa no segundo traçado** (1 de 7). Nos outros traçados, ele falha pela bacia (rios 1, 2, 3, 4 e 5) ou pelo entalhe (original).
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Curva do atraso, D = 0 e passive: campo a até 5 p.p. do grafo | ✅ todas de −0,2 a −2,0 p.p. |
+| Faixa A no campo de 15 a 40% | ❌ 45,0%. Sem as poças, a água que parava nelas escoa, e parte chega ao rio. |
+| Faixa B no campo de 5 a 25% | ❌ por pouco: 4,1% |
+| Pente A: campo de 5 a 25 p.p. abaixo do grafo | ❌ só −2,1 p.p. A faixa do pente A fica colada ao leito (20–40 m), um degrau acima dele, e no campo forma a encosta do vale em vez de um vale separado. |
+| Nenhuma variante passa em mais de 2 dos 7 traçados | ✅ no máximo 1 |
+| Duplo fechado passa no segundo e falha no original pelo entalhe | ✅ |
+
+**Leitura:**
+- No terreno, **só as faixas baixas e largas mudam de figura**: pente B, pente duplo e a faixa B. Tudo o que não cria um vale paralelo ao rio dá quase o mesmo número no grafo e no campo.
+- Pelo critério no terreno, a troca é a mesma do grafo. As variantes que entalham (D ≥ 0,75, pentes +2 e duplo) captam de 12 a 30 p.p. menos que a referência. As que captam bem (D = 0, passive, duplo fechado no original) quase não entalham.
+- O único "passa" é o pente duplo fechado no segundo traçado, com folga de +2,1 p.p. na bacia.
+
 ## Experimento 12: pente com corredores largos
 
 ### Desenho (fixado antes de implementar e rodar)

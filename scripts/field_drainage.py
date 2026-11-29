@@ -166,11 +166,19 @@ def write_svg(run_dir, f, rec, acc, land, poly, thr):
         f'<polyline points="{trace}" fill="none" stroke="#d32f2f" stroke-width="2" stroke-dasharray="6 4"/></svg>', encoding='utf-8')
 
 
-TRACES = [('original', {'control': 'experiment-river/perfil-baixo/control', 'baseline': 'experiment-river/perfil-baixo/baseline',
-                        'channel-d2': 'experiment-delay/perfil-baixo/channel-d2'}, 'experiment-band/perfil-baixo'),
+_ORIG = {'control': 'experiment-river/perfil-baixo/control', 'baseline': 'experiment-river/perfil-baixo/baseline',
+         'reserve': 'experiment-river/perfil-baixo/reserve', 'passive': 'experiment-river/perfil-baixo/passive',
+         'channel': 'experiment-river/perfil-baixo/channel'}
+_ORIG.update({f'channel-d{d}': f'experiment-delay/perfil-baixo/channel-d{d}' for d in ('0.25', '0.5', '0.75', '1', '1.5', '2', '3', '4')})
+TRACES = [('original', _ORIG, 'experiment-band/perfil-baixo'),
           ('segundo', {}, 'experiment-confirm/perfil-baixo')] + \
          [(f'rio-{k}', {}, f'experiment-rivers/perfil-rio-{k}') for k in range(1, 6)]
-CONDITIONS = ['control', 'baseline', 'channel-d2', 'pente-60-100-n0', 'pente-20-40-n2', 'pente-duplo', 'pente-duplo-fechado']
+# Experimento 10: as 7 primeiras. Experimento 11: todas as variantes do perfil baixo. Experimento 12: pentes largos.
+CONDITIONS = ['control', 'baseline', 'channel-d2', 'pente-60-100-n0', 'pente-20-40-n2', 'pente-duplo', 'pente-duplo-fechado',
+              'reserve', 'passive', 'channel', 'channel-d0.25', 'channel-d0.5', 'channel-d0.75', 'channel-d1', 'channel-d1.5',
+              'channel-d3', 'channel-d4', 'faixa-20-40-n1', 'faixa-60-100-n0', 'pente-20-40-n1',
+              'pente-largo-B', 'pente-duplo-largo']
+EXP10 = CONDITIONS[:7]
 
 
 def run_dirs():
@@ -218,7 +226,9 @@ def write_md(rows):
     mean = lambda tr, c, k: statistics.mean(r[k] for r in rows if r['trace'] == tr and r['condition'] == c) \
         if any(r['trace'] == tr and r['condition'] == c for r in rows) else None
     traces = list(dict.fromkeys(r['trace'] for r in rows))
-    conds = [c for c in CONDITIONS if any(r['condition'] == c for r in rows)]
+    # Tabelas e previsões do experimento 10: só as 7 condições dele (as demais vão para scripts/criterion_field.py)
+    rows = [r for r in rows if r['condition'] in EXP10]
+    conds = [c for c in EXP10 if any(r['condition'] == c for r in rows)]
     names = {'control': 'Controle', 'baseline': 'Referência', 'channel-d2': 'D = 2', 'pente-60-100-n0': 'Pente B',
              'pente-20-40-n2': 'Pente +2', 'pente-duplo': 'Pente duplo', 'pente-duplo-fechado': 'Duplo fechado'}
     md = ['# Drenagem no campo interpolado (experimento 10)\n',
