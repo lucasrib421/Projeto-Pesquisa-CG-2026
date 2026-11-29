@@ -40,7 +40,7 @@ scripts/
   drainage.py    drenagem de cada execução (para onde a água escorre) e mapa drainage.svg
   summary.py     tabela consolidada (forma + drenagem), critério de validação e figura da troca
   site_page.py   gera index.html, a página de resultados (GitHub Pages)
-  article_assets.py  gera números, tabelas e figuras do artigo (artigo/gerado/)
+  article_assets.py  gera números, tabelas e figuras da drenagem para o artigo (paper/gerado/)
   analysis.sh    refaz toda a análise a partir de results/ (chamado no fim dos experimentos)
   validate_runs.py  confere a integridade de cada execução (usado também pelo metrics.py)
   field_data.py  lê e confere o terreno reconstruído exportado (field.bin/field.json)
@@ -49,8 +49,8 @@ scripts/
   build_article.py compila paper/artigo.md (Pandoc + Tectonic)
   launch.sh, project.sh  entrada única para compilar, gerar e analisar (usada pelos scripts acima)
   (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
-paper/           artigo: manuscrito (artigo.md), fonte LaTeX, figuras, bibliografia
-artigo/          peças em LaTeX geradas por article_assets.py (drenagem) para inserir no artigo
+paper/           artigo: manuscrito (artigo.md), fonte LaTeX, figuras, bibliografia; gerado/ = peças da drenagem
+output/pdf/      PDF compilado do artigo
 artifacts/       relatórios do estudo no terreno reconstruído (E0–E6), auditoria e estudo das margens
 experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis; confirm/: 2.º traçado)
 tests/           regressões leves (python3 -m unittest discover -s tests)
@@ -272,19 +272,26 @@ A operação com `mise` (`mise.toml`) é opcional: cada tarefa chama um script d
 
 ## Arquivos do artigo
 
-O manuscrito é [paper/artigo.md](paper/artigo.md); `python3 scripts/build_article.py` gera `paper/artigo.tex` e o PDF (precisa de Pandoc e Tectonic). As peças abaixo, sobre a drenagem, estão prontas para entrar nele.
+O manuscrito é [paper/artigo.md](paper/artigo.md). Para compilar:
 
-Os números, tabelas e figuras do artigo são gerados a partir dos resultados (pelo `scripts/analysis.sh`, ou só esta parte com `python3 scripts/article_assets.py`), para que o texto não tenha números digitados à mão.
+```bash
+bash scripts/analysis.sh            # refaz as peças da drenagem em paper/gerado/
+python3 scripts/build_article.py    # artigo.md -> paper/artigo.tex -> output/pdf/artigo.pdf
+```
 
-| Arquivo em `artigo/gerado/` | Conteúdo |
+O `build_article.py` precisa do Pandoc e de um compilador de LaTeX: Tectonic, se instalado, ou `latexmk` com o TeX Live. As figuras que vêm de imagens no Markdown ocupam as duas colunas; as escritas em LaTeX no manuscrito (com opção de posição, como `[tb]`) ficam como estão. A bibliografia está em `paper/referencias.bib`, com metadados conferidos no Crossref.
+
+A seção de drenagem do artigo usa peças geradas a partir dos resultados (pelo `analysis.sh`, ou só esta parte com `python3 scripts/article_assets.py`), para que o texto não tenha números digitados à mão. Os nomes seguem o artigo: a baseline é a "referência", D0 é o `reserve` e "sem liberação" é o `channel`. O `passive` não é descrito no artigo e fica fora destas peças.
+
+| Arquivo em `paper/gerado/` | Conteúdo |
 |---|---|
-| `numeros.tex` | Macros com os números citados no texto (ex.: `\BaciaDdois` = 32,7) |
-| `tab-resultados.tex` | Tabela principal (perfil baixo): forma do vale e drenagem por variante |
-| `tab-criterio.tex` | Critério de validação: diferença para a baseline e veredito |
+| `numeros.tex` | Macros com os números citados no texto (ex.: `\BaciaDdois` = 32,7), carregadas pelo `academico.tex` |
+| `tab-criterio.tex` | Critério de validação: diferença para a referência e se passa (Tabela 2) |
 | `fig-troca.tex` | Figura da troca entre leito entalhado e bacia do rio (TikZ) |
 | `fig-drenagem-<variante>.tex` | Terreno com a rede de drenagem e o rio desenhado (TikZ sobre `terreno-<variante>.png`), semente 239 |
+| `tab-resultados.tex` | Tabela de apoio, forma do vale e drenagem por condição (não usada no texto atual) |
 
-No documento: `\usepackage{booktabs,graphicx,tikz}` e `\input{gerado/numeros}`. As figuras usam `\figw` (largura) e `\geradodir` (pasta dos PNG), que podem ser redefinidos antes de cada `\input`. A bibliografia está em `artigo/referencias.bib`, com metadados conferidos no Crossref.
+As figuras usam `\figw` (largura) e `\geradodir` (pasta dos PNG), que podem ser redefinidos antes de cada `\input`.
 
 ## Dicionário de métricas
 
@@ -365,6 +372,7 @@ git diff original -- contours/
 | Claude Code | Arquivo de bibliografia e script dos arquivos do artigo (`article_assets.py`: números, tabelas e figuras em LaTeX) | Referências tiradas da lista do artigo base e conferidas no Crossref (DOI, volume, páginas); números do artigo conferidos contra o README e a tabela consolidada |
 | Codex (OpenAI) | Na branch `docs/viabilidade-curso-dagua`: instrumentação (guardas, exportação do terreno, diagnósticos), bancadas, análise dos dados e redação do artigo candidato | Verificadores e testes da própria branch; nesta integração, reprodução idêntica das execuções publicadas e 40 testes executados |
 | Claude Code | Integração das duas frentes nesta branch (seleção das partes, junção do README e do `.gitignore`) | Compilação, comparação nó a nó com as execuções publicadas, testes e `analysis.sh` sem mudança de números |
+| Claude Code | Rascunho da seção de drenagem no artigo (método, resultados, discussão) e adaptação do `build_article.py` ao `latexmk` | Números do texto vêm de macros geradas dos resultados; PDF compilado e conferido página a página; texto a revisar pela equipe |
 | NotebookLM (Google) | Organização e estudo do artigo | Conferência com o texto do artigo |
 
 As decisões de projeto (escolha do problema, proposta, métricas) foram tomadas pela equipe.

@@ -1,6 +1,7 @@
 % Gerado por scripts/article_assets.py a partir de results/. Não editar à mão.
 \providecommand{\figw}{\linewidth}
-\begin{tikzpicture}[x=0.0085\figw, y=0.0085\figw, font=\footnotesize]
+\pgfmathsetlengthmacro{\trocaunid}{0.0085*\figw}
+\begin{tikzpicture}[x=\trocaunid, y=\trocaunid, font=\footnotesize]
 \draw[gray!30] (0,0) grid[xstep=20, ystep=10] (100,70);
 \draw (0,0) rectangle (100,70);
 \node[below] at (0,0) {0};
@@ -24,23 +25,20 @@
 \node[gray, anchor=south west, inner sep=2pt] at (1.86,32.75) {Controle};
 \draw[red!75!black] (0.00,52.83) -- (0.00,52.83) (0.00,48.06) -- (0.00,57.59);
 \fill[red!75!black] (0.00,52.83) circle (1.2);
-\node[red!75!black, anchor=south west, inner sep=2pt] at (1.00,52.83) {Baseline};
+\node[red!75!black, anchor=south west, inner sep=2pt] at (1.00,52.83) {Referência};
 \draw[blue!70!black] (-0.54,49.19) -- (1.41,49.19) (0.43,45.09) -- (0.43,53.30);
 \fill[blue!70!black] (0.43,49.19) circle (1.2);
-\node[blue!70!black, anchor=north west, inner sep=2pt] at (1.43,49.19) {Reserve ($D=0$)};
-\draw[blue!70!black] (-0.29,48.71) -- (6.25,48.71) (2.98,46.93) -- (2.98,50.49);
-\fill[blue!70!black] (2.98,48.71) circle (1.2);
-\node[blue!70!black, anchor=south west, inner sep=2pt] at (3.98,48.71) {Passive};
+\node[blue!70!black, anchor=north west, inner sep=2pt] at (1.43,49.19) {D0};
 \draw[blue!70!black] (16.10,43.63) -- (21.42,43.63) (18.76,41.52) -- (18.76,45.74);
 \fill[blue!70!black] (18.76,43.63) circle (1.2);
-\node[blue!70!black, anchor=south west, inner sep=2pt] at (19.76,43.63) {Canal $D=0{,}5$};
+\node[blue!70!black, anchor=north west, inner sep=2pt] at (19.76,43.63) {D0,5};
 \draw[blue!70!black] (54.94,41.40) -- (74.24,41.40) (64.59,40.16) -- (64.59,42.64);
 \fill[blue!70!black] (64.59,41.40) circle (1.2);
-\node[blue!70!black, anchor=south west, inner sep=2pt] at (65.59,41.40) {Canal $D=1$};
+\node[blue!70!black, anchor=south west, inner sep=2pt] at (65.59,41.40) {D1};
 \draw[blue!70!black] (82.98,32.68) -- (88.73,32.68) (85.85,30.43) -- (85.85,34.93);
 \fill[blue!70!black] (85.85,32.68) circle (1.2);
-\node[blue!70!black, anchor=south west, inner sep=2pt] at (86.85,32.68) {Canal $D=2$};
+\node[blue!70!black, anchor=south west, inner sep=2pt] at (86.85,32.68) {D2};
 \draw[blue!70!black] (82.98,12.50) -- (88.73,12.50) (85.85,11.04) -- (85.85,13.96);
 \fill[blue!70!black] (85.85,12.50) circle (1.2);
-\node[blue!70!black, anchor=south west, inner sep=2pt] at (86.85,12.50) {Canal (nunca)};
+\node[blue!70!black, anchor=south east, inner sep=2pt] at (84.85,12.50) {Sem liberação};
 \end{tikzpicture}

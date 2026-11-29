@@ -7,7 +7,7 @@ author:
 date: "24 de novembro de 2026 — versão para revisão da equipe"
 bibliography: referencias.bib
 abstract: |
-  A síntese de terrenos por iso-contornos oferece controle artístico por curvas, histograma de elevações e mapas de probabilidade, mas não impõe diretamente o perfil longitudinal de um rio. Investigamos uma extensão do AppIso que projeta um percurso com cotas prescritas no grafo e atrasa a propagação do crescimento a partir do leito. Avaliamos separadamente as alturas nodais e o campo reconstruído, usando erro de cota, entalhe bilateral, variação transversal e conexão à saída. Foram executados 60 casos comparativos em cinco sementes, dois perfis exploratórios e um segundo traçado congelado antes da confirmação. Nesse segundo traçado, o erro nodal médio caiu de 0,04605 na referência para 0,02405 no canal D2; entretanto, o erro no campo foi 0,03213 e 0,03525, respectivamente. Aumentar o atraso de D1 para D2 ampliou o entalhe, acompanhado de maior variação transversal. Nenhum percurso reconstruído satisfez a verificação estrita de não ascensão. Um piloto de suavização reduziu variações locais, mas introduziu células sem conexão não ascendente à costa e foi recusado. Os resultados mostram benefícios de controle nodal e limites da transferência dessas propriedades à superfície final, sem demonstrar superioridade geral ou validade hidráulica.
+  A síntese de terrenos por iso-contornos oferece controle artístico por curvas, histograma de elevações e mapas de probabilidade, mas não impõe diretamente o perfil longitudinal de um rio. Investigamos uma extensão do AppIso que projeta um percurso com cotas prescritas no grafo e atrasa a propagação do crescimento a partir do leito. Avaliamos separadamente as alturas nodais e o campo reconstruído, usando erro de cota, entalhe bilateral, variação transversal e conexão à saída. Foram executados 60 casos comparativos em cinco sementes, dois perfis exploratórios e um segundo traçado congelado antes da confirmação. Nesse segundo traçado, o erro nodal médio caiu de 0,04605 na referência para 0,02405 no canal D2; entretanto, o erro no campo foi 0,03213 e 0,03525, respectivamente. Aumentar o atraso de D1 para D2 ampliou o entalhe, acompanhado de maior variação transversal. Nenhum percurso reconstruído satisfez a verificação estrita de não ascensão. Seguindo o escoamento no grafo, D2 conduz a água ao longo do traçado, mas a parte do terreno que drena para o rio cai de \BaciaBaseline{}% na referência para \BaciaDdois{}%; nenhuma condição satisfez o critério de drenagem fixado antes da execução, e o atraso troca captação por entalhe. Um piloto de suavização reduziu variações locais, mas introduziu células sem conexão não ascendente à costa e foi recusado. Os resultados mostram benefícios de controle nodal e limites da transferência dessas propriedades à superfície final, sem demonstrar superioridade geral ou validade hidráulica.
 ---
 
 # Introdução
@@ -18,7 +18,7 @@ Huftier et al. [-@huftier2026] propõem a geração e edição de terrenos basea
 
 A implementação inicial da equipe acrescenta ao AppIso um percurso em CSV com cotas-alvo e uma política de propagação atrasada. Continuamos essa implementação preservando o método de síntese e investigando sua saída. A questão é: **como a prescrição do leito e o atraso de propagação afetam a fidelidade das cotas e a forma do canal, e quanto desse controle se conserva na superfície reconstruída?**
 
-Nossa contribuição compreende a avaliação dessa extensão em condições pareadas, a instrumentação que permite medir o mesmo campo numérico usado na imagem e a análise de uma intervenção local nas margens. A intervenção foi recusada pelos critérios adotados; esse resultado delimita a dificuldade do problema. O escopo é um curso prescrito em um domínio de síntese. Não desenvolvemos uma rede de afluentes, uma delimitação completa de bacia hidrográfica ou um simulador de escoamento.
+Nossa contribuição compreende a avaliação dessa extensão em condições pareadas, a instrumentação que permite medir o mesmo campo numérico usado na imagem, uma validação por drenagem no grafo com critério de bom resultado fixado antes da execução e a análise de uma intervenção local nas margens. Tanto o critério de drenagem quanto a intervenção deixaram de ser satisfeitos; esses resultados delimitam a dificuldade do problema. O escopo é um curso prescrito em um domínio de síntese. Não desenvolvemos uma rede de afluentes nem um simulador de escoamento: a drenagem medida segue apenas a direção de descida entre nós do grafo.
 
 # Trabalho de referência e oportunidade de extensão
 
@@ -82,6 +82,14 @@ No grafo, verificamos continuidade e ausência de subida em direção à saída.
 
 Como diagnóstico complementar do piloto de margens, verificamos conexão não ascendente em grade de oito vizinhos até células terrestres adjacentes à máscara de mar. Esse teste não calcula vazão, direção física do fluxo ou evolução erosiva. Tampouco demonstra uma propriedade contínua para qualquer resolução. Sua função é detectar perda de conectividade na representação efetivamente exportada.
 
+## Drenagem no grafo e critério de bom resultado
+
+Erro de cota e entalhe descrevem a forma do leito, mas não dizem se ele recolhe a água do relevo ao redor. Para isso, seguimos o escoamento no grafo das execuções da bancada publicada, no perfil baixo e nas sementes \Sementes{}. Cada nó fora da costa envia sua água ao vizinho de menor rank. Como a cota cresce com o rank, esse vizinho é também o mais baixo; entre vizinhos de mesma cota, situação frequente com doze classes, prevalece o alcançado antes pelo crescimento, papel semelhante ao da atribuição de direção em áreas planas de modelos digitais de elevação [@garbrecht1997]. A acumulação de um nó é o número de nós cuja água passa por ele, como na extração de redes de drenagem a partir de modelos de elevação [@ocallaghan1984]. Pela construção do método-base, todo nó interior tem um vizinho de rank menor; assim, cada percurso termina na costa, sem ciclos. Essa garantia pertence ao grafo e, como mostram os resultados no campo, não se transfere integralmente à superfície reconstruída.
+
+Três medidas compõem o critério. O caminho sobre o traçado é a fração do percurso da água, de cada nó do leito até a costa, que permanece a até 20 m da linha prescrita. O leito na rede de canais é a fração dos nós do leito com acumulação de pelo menos 30 nós, cerca de 1% do grafo. A bacia do rio é a fração dos nós de terra cuja água passa por algum nó do leito antes de chegar à costa. Medidas de chegada à foz foram registradas, mas não entram no critério: toda a água do leito sai por um único percurso final, e o resultado de cada execução passa a depender da tolerância escolhida.
+
+O critério foi fixado antes de calcular a drenagem das condições com canal. Uma condição o satisfaz se, em média nas cinco sementes, as três medidas forem pelo menos iguais às da referência, com três travas: nenhum nó interior sem vizinho de rank menor, erro nodal do leito não maior que o da referência e entalhe nodal não menor que o da referência. Além de D1 e D2, avaliamos as demais condições da varredura de atraso: D0, em que o leito passa a propagar assim que recebe sua cota, D0,5 e a ausência de liberação, em que o leito nunca propaga. Como a mesma semente produz o mesmo grafo em todas as condições, as diferenças são calculadas por semente e expressas em pontos percentuais.
+
 # Resultados
 
 ## Controle das cotas e forma do canal
@@ -121,6 +129,49 @@ Nenhum grupo apresentou percurso aprovado pelo teste estrito no campo. A falta d
 
 ![Campos em escala comum e localização do percurso. A linha azul é um guia de autoria e medição, não água simulada. O terceiro painel mostra o piloto recusado.](figures/campos-e-guia.pdf){width=98%}
 
+## Drenagem no grafo e critério de bom resultado
+
+A Figura \ref{fig:drenagem} compara os percursos da água na semente 239. No controle, a rede de drenagem atravessa o traçado sem segui-lo. Na referência, o vale sugerido pelo mapa P recolhe a água das encostas e a conduz ao longo do traçado. Em D2, a água que chega ao leito desce pela própria linha prescrita, mas parte das encostas a leste drena para a costa sem passar por ela.
+
+```{=latex}
+\begin{figure*}[t]
+\centering
+\def\figw{0.305\textwidth}%
+\begin{tabular}{@{}c@{\hspace{0.015\textwidth}}c@{\hspace{0.015\textwidth}}c@{}}
+\input{gerado/fig-drenagem-control} & \input{gerado/fig-drenagem-baseline} & \input{gerado/fig-drenagem-ddois} \\
+\small Controle & \small Referência & \small D2
+\end{tabular}
+\caption{Drenagem no grafo, perfil baixo, semente 239. Linhas azuis: direção de descida entre nós, mais espessas conforme o logaritmo da acumulação (apenas nós com acumulação de pelo menos 5). Tracejado vermelho: traçado prescrito. Fundo: campo reconstruído de cada execução, com normalização própria.}
+\label{fig:drenagem}
+\end{figure*}
+```
+
+Em média, D2 manteve o percurso da água sobre o traçado em \CaminhoDdois{}%, contra \CaminhoBaseline{}% na referência e \CaminhoControle{}% no controle, e colocou \RedeDdois{}% dos nós do leito na rede de canais, contra \RedeBaseline{}% na referência. Esses ganhos têm leitura limitada: os ranks do leito crescem da foz para a nascente, de modo que a água que cai no leito tende a seguir a própria linha por construção. A medida que depende do relevo gerado ao redor é a bacia. Nela, D2 ficou em \BaciaDdois{}% do terreno, contra \BaciaBaseline{}% na referência, uma diferença de \BaciaDdoisMenosBaselinePP{} p.p. (\BaciaDdoisMenosBaselineRel{}% em termos relativos). O valor coincide com o do controle sem rio, \BaciaControle{}%, e fica abaixo da referência em \BaciaDdoisSementesAbaixo{} das cinco sementes. Nenhuma condição satisfez o critério, sempre por causa da bacia (Tabela \ref{tab:criterio}).
+
+```{=latex}
+\begin{table}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\input{gerado/tab-criterio}
+\caption{Critério de drenagem no perfil baixo: diferença média para a referência, em pontos percentuais, no caminho sobre o traçado, no leito na rede de canais e na bacia do rio. Sementes: quantas das cinco têm bacia menor que a da referência. Passa?: se a condição satisfaz o critério. Todas as condições respeitam as travas.}
+\label{tab:criterio}
+\end{table}
+```
+
+A Figura \ref{fig:troca} mostra a origem dessa perda. Quanto maior o atraso, maior o entalhe e menor a bacia: D0 tem entalhe nodal de \EntalheReserve{}% e bacia de \BaciaReserve{}%; D1, \EntalheDum{}% e \BaciaDum{}%; D2, \EntalheDdois{}% e \BaciaDdois{}%; sem liberação, \EntalheCanal{}% e \BaciaCanal{}%. Quando o leito propaga cedo, o relevo próximo cresce a partir dele: as encostas se inclinam para o rio e a água chega a ele, mas as margens ficam na cota do leito. Quando a propagação é atrasada, o relevo próximo cresce a partir da costa, como no controle: o leito fica entalhado, mas as encostas continuam inclinadas para a costa, e a água passa ao lado do canal. A referência capta bem e não entalha. Nenhuma condição avaliada faz as duas coisas; o compromisso repete, na drenagem, o observado entre entalhe e variação transversal.
+
+```{=latex}
+\begin{figure}[tb]
+\centering
+\def\figw{0.92\linewidth}%
+\input{gerado/fig-troca}
+\caption{Compromisso entre entalhe e captação no perfil baixo. Eixo horizontal: entalhe bilateral nos nós; eixo vertical: bacia do rio. Pontos: média de cinco sementes; barras: desvio padrão. Nenhuma condição alcança o canto superior direito, com entalhe e captação altos.}
+\label{fig:troca}
+\end{figure}
+```
+
+Essas medidas usam as cotas nodais. Como o percurso no campo não passou na verificação de não ascensão, não afirmamos que a mesma drenagem ocorra na superfície reconstruída; medi-la no campo exportado é a continuação direta desta análise.
+
 # Ensaio complementar de adaptação das margens
 
 A observação das transições motivou um piloto delimitado. O operador foi aplicado entre a atribuição de cotas e a extração das isolinhas. Ele mistura o terreno original com a altura interpolada do leito em um corredor de suporte compacto, preservando nós do curso, costa e exterior do corredor. Não desloca a trajetória. Essa alteração pode modificar o histograma e invalidar argumentos de altura baseados apenas no rank original.
@@ -139,6 +190,8 @@ O candidato de 30 m foi recusado. O de 60 m foi considerado incompatível por se
 
 A extensão permite expressar uma intenção que o mapa P não fornece diretamente: associar um perfil longitudinal ao traçado. Os resultados sustentam benefícios nodais e tornam explícito um compromisso geométrico. Maior entalhe pode ser útil para autoria, mas não é uma melhoria simultânea em suavidade, fidelidade do campo e conectividade. A seleção de D deve estar ligada à propriedade desejada e acompanhada das perdas observadas.
 
+O critério de drenagem, fixado antes da execução, não foi satisfeito, e o motivo é informativo. O atraso controla a cota e a forma do leito, mas a captação depende de o relevo próximo crescer a partir do leito, justamente o que o atraso adia. Uma extensão que combinasse entalhe e captação precisaria fazer as encostas crescerem em direção ao leito depois do entalhe, por exemplo semeando faixas das margens. Essa hipótese não foi testada.
+
 A avaliação tem limites de generalização. Utilizamos uma máscara, dois perfis de exploração e um novo traçado na mesma máscara. Cinco sementes fornecem repetição das condições, sem uma amostra abrangente de terrenos. D1 e D2 foram selecionados em exploração anterior; o segundo traçado confirma tendências sem transformar essa escolha em ótimo global. Também não avaliamos convergência em múltiplas resoluções.
 
 A comparabilidade entre mapa P e leito nodal é operacional: os tratamentos usam a mesma geometria, alvo e condições controladas, mas seus mecanismos e larguras de influência diferem. O mapa do novo traçado foi construído antes dos resultados e preservado. Ainda assim, outra parametrização do guia poderia alterar as médias. Por isso a conclusão se refere às condições documentadas e não a todos os mapas possíveis.
@@ -147,13 +200,13 @@ Os cortes excluem regiões incompletas ou ambíguas. As taxas são condicionadas
 
 O estudo tampouco caracteriza eficiência computacional relativa ao artigo. Tempos dependem de etapas adicionais de instrumentação, compilação, contêiner e hardware. Não realizamos um protocolo de desempenho que autorize alegar aceleração. A contribuição avaliada é controle geométrico e sua verificabilidade, acompanhados dos limites constatados.
 
-O principal ponto de continuidade científica é a passagem das restrições nodais à superfície. Investigar esse ponto exigiria uma hipótese própria e critérios de preservação, sem reativar automaticamente o piloto recusado. Roteamento automático, Physarum e redes de drenagem constituem outros problemas e não foram implementados como parte desta contribuição.
+O principal ponto de continuidade científica é a passagem das restrições nodais à superfície. Investigar esse ponto exigiria uma hipótese própria e critérios de preservação, sem reativar automaticamente o piloto recusado. Roteamento automático, Physarum e a geração de redes de afluentes constituem outros problemas e não foram implementados como parte desta contribuição.
 
 # Reprodutibilidade e atribuição
 
 O AppIso e o método por iso-contornos são de Huftier et al.; o canal explícito e o atraso são a extensão inicial da equipe. A instrumentação, os verificadores e os experimentos adicionais foram construídos para avaliar essa extensão. O repositório registra essas camadas separadamente. A base do colega está identificada por `8de54ec`, os insumos da confirmação foram congelados em `d47c7fd` e os relatórios consolidados foram registrados antes desta redação, até `148715a`.
 
-A geração ocorreu em Mac arm64 com Docker/Ubuntu 26.04, Qt 6.10.2, GCC 15, CMake 4.2.3 e Mesa/Xvfb. Python 3.12.13 e uv 0.11.24 são fixados pelo mise, com dependências de figuras em lock. A compilação utilizou dois processos e cada experimento foi executado separadamente. Matplotlib foi usado nas figuras [@hunter2007].
+A geração ocorreu em Mac arm64 com Docker/Ubuntu 26.04, Qt 6.10.2, GCC 15, CMake 4.2.3 e Mesa/Xvfb. Python 3.12.13 e uv 0.11.24 são fixados pelo mise, com dependências de figuras em lock. A compilação utilizou dois processos e cada experimento foi executado separadamente. Matplotlib foi usado nas figuras [@hunter2007]. A bancada publicada de 135 execuções, sobre a qual medimos a drenagem, foi gerada em WSL2 com Ubuntu 26.04, num AMD Ryzen 7 5700X; nos casos conferidos, a versão instrumentada reproduz essas execuções com nós, ranks e cotas idênticos. A análise de drenagem e suas tabelas e figuras são refeitas por `bash scripts/analysis.sh`, usando apenas a biblioteca padrão do Python.
 
 Há 40 regressões leves e ensaios reais de integração, incluindo crescimento bloqueado e falhas de exportação. Esses testes verificam a instrumentação e a execução; não são 40 amostras científicas adicionais. Os 60 casos comparativos novos também não devem ser somados aos 135 casos históricos auditados ou aos estudos que os reaproveitaram.
 
@@ -163,7 +216,7 @@ Ferramentas de IA auxiliaram leitura, implementação, revisão, execução dos 
 
 # Conclusão
 
-Investigamos uma extensão de autoria de leito fluvial no AppIso, vinculada à direção futura de rios com cotas explícitas do artigo-base. A prescrição melhora o controle nodal nas condições avaliadas, enquanto o atraso regula um compromisso entre entalhe e transições nas margens. O segundo traçado reproduziu essa tendência e revelou que o ganho nodal não implica menor erro na superfície.
+Investigamos uma extensão de autoria de leito fluvial no AppIso, vinculada à direção futura de rios com cotas explícitas do artigo-base. A prescrição melhora o controle nodal nas condições avaliadas, enquanto o atraso regula um compromisso entre entalhe e transições nas margens. O segundo traçado reproduziu essa tendência e revelou que o ganho nodal não implica menor erro na superfície. No grafo, o leito prescrito conduz a água ao longo do traçado, mas recolhe menos água das encostas que a referência: nenhuma condição satisfez o critério de drenagem, e o atraso troca captação por entalhe.
 
 A trajetória reconstruída não satisfez a verificação estrita de não ascensão, e a adaptação local de margens perdeu conectividade no piloto válido. Consequentemente, não afirmamos uma solução hidráulica completa, superioridade geral ou ganho de desempenho. A contribuição é uma extensão implementada e avaliada com evidências reproduzíveis que identificam tanto seu benefício quanto a fronteira de sua validade.
 

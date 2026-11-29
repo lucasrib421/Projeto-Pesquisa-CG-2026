@@ -3,17 +3,19 @@
 
 Uso: python3 scripts/article_assets.py      (depois de scripts/summary.py baixo)
 
-Escreve em artigo/gerado/:
+Escreve em paper/gerado/ (lido por paper/artigo.md):
   numeros.tex             macros com os números citados no texto (ex.: \\BaciaDdois)
-  tab-resultados.tex      tabela principal (perfil baixo): forma do vale e drenagem
-  tab-criterio.tex        critério de validação: diferença para a baseline e veredito
+  tab-resultados.tex      tabela de apoio (perfil baixo): forma do vale e drenagem
+  tab-criterio.tex        critério de validação: diferença para a referência e veredito
   fig-troca.tex           figura da troca entalhe x bacia (TikZ)
   fig-drenagem-<v>.tex    terreno com a rede de drenagem e o rio desenhado (TikZ sobre PNG)
   terreno-<v>.png         terreno em 8 bits (o terrain.png original tem 16 bits)
 
 No documento: \\usepackage{booktabs,graphicx,tikz} e \\input{gerado/numeros}. As figuras usam
 \\figw (largura, padrão \\linewidth) e \\geradodir (pasta, padrão gerado/); redefina antes do \\input.
-Números com vírgula decimal (português).
+Números com vírgula decimal (português). Os nomes seguem o artigo: a baseline é a "referência" e
+as variantes do canal são identificadas pelo atraso (D0 = reserve, "sem liberação" = channel).
+O modo passive não é descrito no artigo e fica fora destas peças.
 """
 import csv
 import math
@@ -27,14 +29,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drainage import flow  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-OUT = REPO / 'artigo' / 'gerado'
+OUT = REPO / 'paper' / 'gerado'
 SUMMARY = REPO / 'results' / 'summary' / 'perfil-baixo.csv'
 SEED = 239
 PANELS = [('control', 'experiment-delay', 'control'), ('baseline', 'experiment-river', 'baseline'),
           ('reserve', 'experiment-delay', 'channel-d0'), ('ddois', 'experiment-delay', 'channel-d2')]
-LABEL = {'control': 'Controle', 'baseline': 'Baseline', 'reserve': 'Reserve ($D=0$)', 'passive': 'Passive',
-         'channel-d0.5': 'Canal $D=0{,}5$', 'channel-d1': 'Canal $D=1$', 'channel-d2': 'Canal $D=2$',
-         'channel': 'Canal (nunca)'}
+LABEL = {'control': 'Controle', 'baseline': 'Referência', 'reserve': 'D0',
+         'channel-d0.5': 'D0,5', 'channel-d1': 'D1', 'channel-d2': 'D2',
+         'channel': 'Sem liberação'}
 HEADER = '% Gerado por scripts/article_assets.py a partir de results/. Não editar à mão.\n'
 
 
@@ -60,6 +62,7 @@ def paired_seeds():
 def numbers(val):
     b, c, d2 = 'baseline', 'control', 'channel-d2'
     rel = lambda v, ref, k: 100 * (val(v, k) / val(ref, k) - 1)
+    seeds = paired_seeds()
     macros = {
         'NumSementes': '5', 'Sementes': '239 a 243',
         'ErroLeitoDdois': br(val(d2, 'riverbed_error_mean'), 3), 'ErroLeitoBaseline': br(val(b, 'riverbed_error_mean'), 3),
@@ -74,6 +77,9 @@ def numbers(val):
         'BaciaDdois': br(val(d2, 'river_basin_pct')), 'BaciaBaseline': br(val(b, 'river_basin_pct')),
         'BaciaControle': br(val(c, 'river_basin_pct')), 'BaciaReserve': br(val('reserve', 'river_basin_pct')),
         'BaciaCanal': br(val('channel', 'river_basin_pct')),
+        'BaciaDum': br(val('channel-d1', 'river_basin_pct')), 'EntalheDum': br(val('channel-d1', 'riverbed_incised_both_pct')),
+        'EntalheCanal': br(val('channel', 'riverbed_incised_both_pct')),
+        'BaciaDdoisSementesAbaixo': str(sum(1 for s in range(239, 244) if seeds[('channel-d2', str(s))] < seeds[('baseline', str(s))])),
         'BaciaDdoisMenosBaselinePP': br(val(d2, 'river_basin_pct') - val(b, 'river_basin_pct'), 1, True),
         'BaciaDdoisMenosBaselineRel': br(rel(d2, b, 'river_basin_pct'), 0, True),
         'CaminhoDdoisMenosBaselinePP': br(val(d2, 'path_on_trace_pct') - val(b, 'path_on_trace_pct'), 1, True),
@@ -90,7 +96,7 @@ def tables(rows, val):
     lines = [HEADER + '\\begin{tabular}{lrrrrrr}', '\\toprule',
              ' & \\multicolumn{3}{c}{Forma do vale} & \\multicolumn{3}{c}{Drenagem} \\\\',
              '\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}',
-             'Variante & Entalhe (\\%) & Corredor & Degrau & Caminho (\\%) & Rede (\\%) & Bacia (\\%) \\\\', '\\midrule']
+             'Condição & Entalhe (\\%) & Corredor & Degrau & Caminho (\\%) & Rede (\\%) & Bacia (\\%) \\\\', '\\midrule']
     for v in order:
         cells = []
         for k, dec, sign in cols:
@@ -107,7 +113,7 @@ def tables(rows, val):
     seeds = paired_seeds()
     crit = ['path_on_trace_pct', 'river_on_stream_pct', 'river_basin_pct']
     lines = [HEADER + '\\begin{tabular}{lrrrcc}', '\\toprule',
-             'Variante & Caminho & Rede & Bacia & Bacia $<$ baseline & Veredito \\\\', '\\midrule']
+             'Condição & Caminho & Rede & Bacia & Sementes & Passa? \\\\', '\\midrule']
     for v in order:
         if v in ('control', 'baseline'):
             continue
@@ -119,7 +125,7 @@ def tables(rows, val):
         root_mode = v if (v, '239') in seeds else mode
         below = sum(1 for s in range(239, 244) if seeds.get((root_mode, str(s)), 1e9) < seeds[('baseline', str(s))])
         lines.append(f'{LABEL[v]} & ' + ' & '.join(br(x, 1, True) for x in diffs) +
-                     f' & {below} de 5 & {"passa" if ok else "não passa"} \\\\')
+                     f' & {below}/5 & {"sim" if ok else "não"} \\\\')
     lines += ['\\bottomrule', '\\end{tabular}']
     (OUT / 'tab-criterio.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -127,7 +133,9 @@ def tables(rows, val):
 def tradeoff(rows, val):
     """Entalhe (x, 0-100) x bacia (y, 0-70), média e desvio padrão entre sementes, em TikZ puro."""
     out = [HEADER + '\\providecommand{\\figw}{\\linewidth}',
-           '\\begin{tikzpicture}[x=0.0085\\figw, y=0.0085\\figw, font=\\footnotesize]',
+           # \figw pode ser uma expressão (ex.: 0.92\linewidth); calcula a unidade como comprimento.
+           '\\pgfmathsetlengthmacro{\\trocaunid}{0.0085*\\figw}',
+           '\\begin{tikzpicture}[x=\\trocaunid, y=\\trocaunid, font=\\footnotesize]',
            '\\draw[gray!30] (0,0) grid[xstep=20, ystep=10] (100,70);',
            '\\draw (0,0) rectangle (100,70);']
     out += [f'\\node[below] at ({x},0) {{{x}}};' for x in range(0, 101, 20)]
@@ -140,11 +148,14 @@ def tradeoff(rows, val):
         sx = float(rows[v]['riverbed_incised_both_pct_sd'] or 0)
         sy = float(rows[v]['river_basin_pct_sd'] or 0)
         c = color.get(v, 'blue!70!black')
-        anchor = 'north west' if v == 'reserve' else 'south west'
+        anchor = 'north west' if v in ('reserve', 'channel-d0.5') else 'south west'
+        lx = mx + 1
+        if v == 'channel':  # rótulo longo perto da borda direita: escreve à esquerda do ponto
+            anchor, lx = 'south east', mx - 1
         out.append(f'\\draw[{c}] ({mx - sx:.2f},{my:.2f}) -- ({mx + sx:.2f},{my:.2f}) '
                    f'({mx:.2f},{my - sy:.2f}) -- ({mx:.2f},{my + sy:.2f});')
         out.append(f'\\fill[{c}] ({mx:.2f},{my:.2f}) circle (1.2);')
-        out.append(f'\\node[{c}, anchor={anchor}, inner sep=2pt] at ({mx + 1:.2f},{my:.2f}) {{{LABEL[v]}}};')
+        out.append(f'\\node[{c}, anchor={anchor}, inner sep=2pt] at ({lx:.2f},{my:.2f}) {{{LABEL[v]}}};')
     out.append('\\end{tikzpicture}')
     (OUT / 'fig-troca.tex').write_text('\n'.join(out) + '\n', encoding='utf-8')
 

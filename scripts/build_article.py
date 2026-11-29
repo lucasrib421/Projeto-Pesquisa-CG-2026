@@ -2,16 +2,30 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def widen_markdown_figures(content):
+    """Figuras vindas de imagens do Markdown (\\begin{figure} sem opção) ocupam as duas colunas.
+    Figuras escritas em LaTeX no manuscrito trazem uma opção de posição ([t], [tb]...) e ficam como estão."""
+    def swap(m):
+        if m.group(1):
+            return m.group(0)
+        return r'\begin{figure*}' + m.group(2) + r'\end{figure*}'
+    return re.sub(r'\\begin\{figure\}(\[[^\]]*\])?(.*?)\\end\{figure\}', swap, content, flags=re.S)
+
+
 def main():
-    for tool in ['pandoc', 'tectonic']:
-        if not shutil.which(tool):
-            raise SystemExit(f'Instale {tool} para esta tarefa; leitura do manuscrito não depende dele.')
+    if not shutil.which('pandoc'):
+        raise SystemExit('Instale pandoc para esta tarefa; leitura do manuscrito não depende dele.')
+    # Tectonic (usado na versão de 24/11) ou, na falta dele, latexmk + pdflatex do TeX Live.
+    engine = 'tectonic' if shutil.which('tectonic') else 'latexmk' if shutil.which('latexmk') else None
+    if engine is None:
+        raise SystemExit('Instale tectonic ou latexmk (TeX Live) para compilar o PDF.')
     paper = ROOT/'paper'
     manuscript = paper/'artigo.md'
     original = json.loads((ROOT/'artifacts/execucao-2026-11-21/e3/report.json').read_text())
@@ -39,18 +53,21 @@ def main():
                     '--lua-filter=tabela-artigo.lua','--output=artigo.tex'], cwd=paper, check=True)
     tex = paper/'artigo.tex'
     # The multi-panel scientific plots need the full page width for legibility.
-    content = tex.read_text().replace(r'\begin{figure}', r'\begin{figure*}').replace(r'\end{figure}', r'\end{figure*}')
-    tex.write_text(content)
+    tex.write_text(widen_markdown_figures(tex.read_text()))
     output = ROOT/'output/pdf'
     output.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['tectonic','--keep-logs','--keep-intermediates','--outdir',str(output),'artigo.tex'], cwd=paper, check=True)
+    if engine == 'tectonic':
+        subprocess.run(['tectonic','--keep-logs','--keep-intermediates','--outdir',str(output),'artigo.tex'], cwd=paper, check=True)
+    else:
+        subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error',f'-outdir={output}','artigo.tex'],
+                       cwd=paper, check=True, stdout=subprocess.DEVNULL)
     paths = [manuscript, tex, paper/'academico.tex', paper/'tabela-principal.tex', paper/'referencias.bib',
              paper/'tabela-artigo.lua', Path(__file__), output/'artigo.pdf',
              ROOT/'artifacts/execucao-2026-11-21/e3/report.json', ROOT/'artifacts/execucao-2026-11-21/e5/report.json',
-             *sorted((paper/'figures').glob('*.pdf'))]
+             *sorted((paper/'figures').glob('*.pdf')), *sorted((paper/'gerado').glob('*'))]
     metadata = {'status':'candidate for team review; not submitted',
                 'format_decision':'user clarified 24/11/2026: no specific professor template; academic format',
-                'tools':{t:subprocess.check_output([t,'--version'],text=True).splitlines()[0] for t in ['pandoc','tectonic']},
+                'tools':{t:subprocess.check_output([t,'--version'],text=True).splitlines()[0] for t in ['pandoc',engine]},
                 'sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
     (ROOT/'artifacts/entrega-2026-11-24/article-build.json').write_text(json.dumps(metadata,indent=2,ensure_ascii=False)+'\n')
     print(output/'artigo.pdf')
