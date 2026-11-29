@@ -19,8 +19,8 @@ O método gera terrenos como conjuntos aninhados de curvas de nível. Um crescim
 Na seção 6.6, os autores apontam que gerar rios com largura e inclinação variáveis continua sendo um desafio: hoje o rio só pode ser sugerido pelo mapa de probabilidade P ou por várias regiões desenhadas à mão. A proposta da equipe é permitir que o usuário desenhe o rio com a **elevação do leito explícita**. Os pontos do grafo sobre o rio passam a ser sementes extras do crescimento, ativadas quando ele atinge a elevação prescrita.
 
 - **Baseline:** o método original, com o rio definido pelo mapa P (Figura 11 do artigo).
-- **Métricas medidas:** erro de elevação no leito, nós sem vizinho mais baixo (garantia de não haver bacias endorreicas), forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens) e tempo de geração.
-- **Métricas planejadas, ainda não medidas:** área de drenagem e ordem de Strahler.
+- **Métricas medidas:** erro de elevação no leito, nós sem vizinho mais baixo (garantia de não haver bacias endorreicas), forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens), drenagem (caminho da água, rede de canais, bacia do rio, área drenada e ordem de Strahler) e tempo de geração. Cada uma está definida no [dicionário de métricas](#dicionário-de-métricas).
+- **Validação:** um critério de "bom resultado" fixado antes de rodar, com base na drenagem e comparado com a baseline (seção [Validação por drenagem](#validação-por-drenagem)).
 
 ## Estrutura do repositório
 
@@ -35,6 +35,8 @@ scripts/
   compare_page.py  página HTML de comparação lado a lado
   make_profile.py  gera o perfil de leito que acompanha o terreno
   experiment-delay.sh  varredura do atraso de espalhamento do modo channel
+  drainage.py    drenagem de cada execução (para onde a água escorre) e mapa drainage.svg
+  summary.py     tabela consolidada (forma + drenagem), critério de validação e figura da troca
   site_page.py   gera index.html, a página de resultados (GitHub Pages)
 experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis)
 results/         resultados dos experimentos
@@ -139,15 +141,7 @@ O que os resultados mostram até aqui:
   - **Leito entalhado** (`channel`): o rio recebe a altura pedida, mas não semeia as margens, que ficam com a altura natural. O leito fica abaixo das duas margens em 38 a 86% dos nós, conforme o perfil, e o canal aparece no terreno. O corredor em volta não desce, e surge um **degrau**: a margem leste fica ~0,07 mais alta do que no controle, porque os nós do rio, que nunca entram na frente, funcionam como parede permanente e o lado leste só é alcançado contornando o rio (confirmado pela varredura do atraso, abaixo).
 - Um vale de rio real combina os dois efeitos (canal entalhado dentro de um vale mais largo). Nenhuma das variantes acima faz as duas coisas; o canal com espalhamento atrasado (seção seguinte) faz.
 
-Definições (em `scripts/metrics.py`):
-- **Nós sem vizinho mais baixo:** nós fora da costa sem vizinho de senha menor. É a garantia do artigo; deve ser 0.
-- **Erro no leito:** \|altura gerada − altura pedida\| nos nós do rio.
-- **Piso de quantização:** menor erro possível, porque o terreno só tem 12 alturas (uma por caixa do histograma).
-- **Leito entalhado nos dois lados:** nó do rio pelo menos um nível abaixo da média da margem esquerda **e** da direita (nós a 20–60 m dele e a pelo menos 20 m do traçado, separados pela direção local do rio). Mede a forma de vale. Uma versão anterior usava a média das duas margens juntas e superestimava o entalhe quando um lado era muito mais alto (ex.: 74,5% contra 37,7% no perfil terreno).
-- **Degrau (assimetria extra):** (margem esquerda − margem direita) no modo menos a mesma diferença no controle, por semente. Perto de 0: o rio não criou degrau; negativo: o vale ficou mais simétrico que o terreno natural.
-- **Isolinhas que cruzam o rio** (no `summary.md`): mudanças de altura entre nós consecutivos do rio.
-- **Perfil transversal** (no `summary.md`): altura média por faixa de distância até o rio. **Rebaixamento do corredor:** média das faixas 0–30 m e 30–60 m no controle menos a mesma média no modo, por semente.
-- **Abaixo das margens imediatas** (no `summary.md`, por senha e por altura): a versão por senha pode ser alta enquanto a por altura é ~0%, porque senhas próximas caem na mesma caixa de altura.
+As definições de cada métrica estão no [dicionário de métricas](#dicionário-de-métricas).
 
 Limitações conhecidas destes resultados preliminares:
 - O canal tem a largura de um nó (~17 m entre nós vizinhos); o rio pintado da baseline tem ~50 m.
@@ -179,6 +173,63 @@ O que a varredura mostra:
 - O entalhe cresce com o atraso e satura em D = 2; o corredor diminui com o atraso.
 - O degrau só aparece quando o rio **nunca** espalha: com qualquer atraso finito, depois de liberado o rio deixa o crescimento atravessar, e o outro lado não fica atrasado. Isso confirma a hipótese da parede (permanente) para o degrau do `channel`.
 - Com D = 2 e o perfil baixo, o rio fica entalhado nos dois lados **e** dentro de um corredor rebaixado, sem degrau: a primeira variante com a forma de um vale de rio. No terreno, aparece como um canal dentro de uma faixa mais escura dos dois lados.
+
+## Validação por drenagem
+
+A forma do vale não diz se o terreno funciona como um rio. Para isso, a drenagem segue a água: cada nó fora da costa manda a água para o vizinho de **menor senha**. Como a altura cresce com a senha, esse vizinho é também o mais baixo; entre vizinhos da mesma altura (o terreno só tem 12), vence o que o crescimento alcançou antes, isto é, o lado de onde o terreno vem subindo (papel parecido com o do tratamento de áreas planas nas ferramentas de geoprocessamento). Pela garantia do artigo, o caminho sempre desce e termina na costa, sem poças nem ciclos.
+
+```bash
+python3 scripts/drainage.py results/experiment-river/perfil-baixo   # por execução: drainage.svg; na pasta: drainage.md
+python3 scripts/drainage.py results/experiment-delay/perfil-baixo
+python3 scripts/summary.py baixo                                    # results/summary/: tabela, critério e figura
+```
+
+**Critério de "bom resultado", fixado antes de rodar a drenagem nas variantes do rio:** a variante passa se, em média nas mesmas sementes, as três métricas estáveis de drenagem (caminho da água sobre o rio, leito na rede de canais e bacia do rio) forem **pelo menos iguais às da baseline** (o método do artigo), com as travas respeitadas: zero nós sem vizinho mais baixo, erro no leito menor ou igual ao da baseline e leito entalhado maior ou igual ao da baseline. As previsões registradas antes de rodar (caminho sobre o rio de 95 a 100%, rede de canais ≥ 50%, bacia incerta) se confirmaram.
+
+Perfil baixo, média das sementes 239 a 243 (tabela completa em `results/summary/perfil-baixo.md`):
+
+| Variante | Leito entalhado (%) | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) | Bacia − baseline | Veredito |
+|---|---|---|---|---|---|---|
+| Controle (sem rio) | 0,9 | 38,0 | 19,7 | 32,7 | −20,1 p.p. | — |
+| Baseline (artigo) | 0,0 | 85,0 | 50,4 | 52,8 | — | referência |
+| Reserve (D = 0) | 0,4 | 99,8 | 83,6 | 49,2 | −3,6 p.p. | não passa |
+| Canal D = 1 | 64,6 | 99,8 | 84,0 | 41,4 | −11,4 p.p. | não passa |
+| Canal D = 2 | 85,9 | 99,8 | 82,8 | 32,7 | −20,1 p.p. | não passa |
+| Canal (nunca espalha) | 85,9 | 99,8 | 82,8 | 12,5 | −40,3 p.p. | não passa |
+
+**Nenhuma variante passa**, nos três perfis, e sempre pela bacia do rio. O canal D = 2 conduz a água pelo leito melhor que a baseline (+14,8 p.p. no caminho sobre o rio; +32,4 p.p. na rede de canais), mas a parte do terreno que drena para o rio fica igual à do terreno sem rio (32,7%, contra 52,8% da baseline, ou 38% a menos), e é menor que a da baseline nas 5 sementes.
+
+O que isso mostra: há uma **troca entre forma e captação** (figura em `results/summary/tradeoff-baixo.svg`).
+1. Quando o rio espalha o crescimento (D = 0), o terreno em volta nasce a partir dele: as encostas se inclinam para o rio e a água desce até ele (bacia grande), mas as margens ficam na altura do leito (sem entalhe).
+2. Quando o rio atrasa ou nunca espalha, o terreno em volta nasce da costa, como no terreno natural: o leito fica entalhado, mas as encostas continuam inclinadas para a costa, e a água passa ao lado do rio.
+3. Nenhuma variante faz as duas coisas, nem a baseline (que capta bem e não entalha).
+
+Cuidados com estas métricas:
+- No nosso método, os nós do rio recebem senhas baixas que sobem da foz para a nascente, então a água do leito desce pela própria fila do rio: o caminho sobre o rio (~100%) é quase garantido por construção. A bacia e a rede de canais dependem do terreno gerado em volta e são as que testam alguma coisa.
+- "Água chega à foz", área drenada e Strahler na foz são frágeis: toda a água do leito sai por um único caminho final, então cada execução vira um "sim ou não" que depende da tolerância de 30 m (na baseline, semente 239, a água desce pelo rio inteiro e desemboca ~70 m ao lado da foz desenhada). Aparecem nas tabelas, mas não entram no critério.
+- A drenagem é medida no grafo (12 alturas), não no terreno interpolado.
+
+## Dicionário de métricas
+
+Como ler as comparações: porcentagens são comparadas em **pontos percentuais** (p.p.), a diferença direta entre as duas porcentagens (de 52,8% para 32,7% = −20,1 p.p.). A **variação relativa** (−38%) aparece só no texto. Toda comparação é **pareada**: cada execução é comparada com o controle ou a baseline da mesma semente aleatória. Alturas são normalizadas em [0, 1]; um nível de altura (caixa do histograma) vale ≈ 0,09.
+
+| Métrica | O que mede, na prática | Unidade | Como ler | Papel |
+|---|---|---|---|---|
+| Nós sem vizinho mais baixo | Pontos de onde a água não teria para onde escorrer (poças, ou bacias endorreicas) | contagem | Deve ser 0 (garantia do artigo) | Trava |
+| Erro no leito | Diferença entre a altura que o usuário pediu e a gerada, nos pontos do rio | altura | Menor é melhor; nunca fica abaixo do piso | Trava (≤ baseline) |
+| Piso de quantização | Menor erro possível, porque o terreno só tem 12 alturas | altura | Referência para o erro | Referência |
+| Leito entalhado nos dois lados | Parte do rio que fica pelo menos um nível abaixo da margem esquerda **e** da direita (médias a 20–60 m, cada lado separado) | % dos pontos do rio | Maior = mais forma de vale; terreno natural ≈ 1% | Trava (≥ baseline) e descritiva |
+| Rebaixamento do corredor | Quanto a faixa de 0–60 m em volta do rio ficou mais baixa que no terreno sem rio | altura | Positivo = vale largo em volta do rio | Descritiva |
+| Degrau entre as margens | Quanto o rio mudou a diferença de altura entre as duas margens, em relação ao terreno sem rio | altura | ≈ 0 = sem degrau; positivo = rio virou parede | Descritiva |
+| Isolinhas que cruzam o rio | Quantas vezes a altura muda ao longo do leito (cada mudança forma o "V" das curvas de nível) | contagem | Mais cruzamentos = rio que desce pelo relevo | Descritiva |
+| Caminho da água sobre o rio | Partindo de cada ponto do leito, a parte do caminho até o mar a até 20 m do traçado | % do caminho | Maior = a água segue o rio desenhado | Critério (quase garantido no nosso método) |
+| Leito na rede de canais | Parte do rio que recebe água de pelo menos 30 pontos (≈ 1% do terreno) | % dos pontos do rio | Maior = o leito é de fato um canal coletor | Critério |
+| Bacia do rio | Parte do terreno cuja água passa pelo rio antes de chegar ao mar | % do terreno | Maior = o rio capta a água das encostas | Critério |
+| Água chega à foz | Parte do leito cuja água termina na costa a até 30 m da foz desenhada | % dos pontos do rio | Frágil (um único caminho final por execução) | Descritiva |
+| Área drenada na foz | Água que chega à costa na zona da foz | % do terreno | Frágil, pelo mesmo motivo | Descritiva |
+| Ordem de Strahler na foz | Hierarquia da rede de canais: 1 = canal sem afluentes; sobe quando dois canais da mesma ordem se juntam | ordem | Maior = rede mais ramificada chegando à foz | Descritiva |
+| Tempo de crescimento | Tempo do Open Eden Growth | ms | Custo da proposta | Descritiva |
+| ~~Abaixo das margens imediatas~~ | Comparava a ordem de chegada, e não a altura | % | **Não usar:** ordens diferentes caem na mesma altura (75% por senha contra 0% por altura) | Descartada |
 
 ## Decisões de implementação (provisórias)
 
@@ -229,6 +280,7 @@ git diff original -- contours/
 | Claude Code | Modo em lote, correção dos caminhos, diagnóstico da não reprodutibilidade (`QT_HASH_SEED`) e script da baseline | Execuções repetidas com comparação byte a byte dos arquivos gerados |
 | Claude Code | Implementação da proposta (rio como semente), scripts do experimento e das métricas, página de comparação | Teste de fidelidade (modo `baseline` gera isolinhas idênticas às da Figura 11 original); execução com 5 sementes |
 | Claude Code | Variantes `control`, `channel` e espalhamento atrasado; métricas de forma do vale; análise dos resultados; material de estudo e relatório da implementação para o NotebookLM | Testes de sanidade byte a byte (`--spread-delay 0` idêntico à `reserve`; sem atraso idêntico ao `channel`); comparação das métricas com as imagens pela equipe, que identificou métricas enganosas depois corrigidas |
+| Claude Code | Script de drenagem (`drainage.py`), tabela consolidada e figura da troca (`summary.py`), dicionário de métricas e análise dos resultados | Critério de validação e métricas escolhidos pela equipe antes de rodar; mapas de drenagem conferidos contra as imagens do terreno (controle × baseline × canal) |
 | NotebookLM (Google) | Organização e estudo do artigo | Conferência com o texto do artigo |
 
 As decisões de projeto (escolha do problema, proposta, métricas) foram tomadas pela equipe.
