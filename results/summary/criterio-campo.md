@@ -28,6 +28,8 @@ Referência no campo: bacia 53,9%, caminho 88,7%. Trava de entalhe: 42,9%.
 | Pente +2 | 37,8 (39,8) | -16,1 | 98,3 | 99,6 | 0 | sim | não | bacia |
 | Pente duplo | 42,0 (53,9) | -12,0 | 97,5 | 80,0 | 0 | sim | não | bacia |
 | Duplo fechado | 57,2 (60,2) | +3,3 | 96,8 | 36,7 | 0 | sim | não | entalhe |
+| Pente largo B (exp. 12) | 24,6 (68,0) | -29,3 | 23,2 | 0,4 | 0 | sim | não | bacia, caminho, entalhe |
+| Duplo largo (exp. 12) | 47,2 (66,4) | -6,7 | 52,4 | 26,3 | 0 | sim | não | bacia, caminho, entalhe |
 
 ## segundo
 
@@ -40,6 +42,8 @@ Referência no campo: bacia 57,3%, caminho 94,1%. Trava de entalhe: 42,5%.
 | Pente B | 13,6 (63,2) | -43,7 | 33,6 | 7,3 | 0 | sim | não | bacia, caminho, entalhe |
 | Pente duplo | 48,7 (59,6) | -8,5 | 87,7 | 64,3 | 0 | sim | não | bacia, caminho |
 | Duplo fechado | 59,3 (63,8) | +2,1 | 97,9 | 48,5 | 0 | sim | **sim** | — |
+| Pente largo B (exp. 12) | 22,2 (69,3) | -35,0 | 25,5 | 2,9 | 0 | sim | não | bacia, caminho, entalhe |
+| Duplo largo (exp. 12) | 46,2 (66,1) | -11,0 | 58,4 | 25,4 | 0 | sim | não | bacia, caminho, entalhe |
 
 ## rio-1
 
@@ -53,6 +57,8 @@ Referência no campo: bacia 63,1%, caminho 65,4%. Trava de entalhe: 14,0%.
 | Pente +2 | 45,3 (48,3) | -17,8 | 100,0 | 89,4 | 0 | sim | não | bacia |
 | Pente duplo | 46,4 (62,6) | -16,7 | 95,4 | 63,2 | 0 | sim | não | bacia |
 | Duplo fechado | 59,5 (63,4) | -3,6 | 78,3 | 35,5 | 0 | sim | não | bacia |
+| Pente largo B (exp. 12) | 42,0 (67,4) | -21,1 | 36,8 | 0,4 | 0 | sim | não | bacia, caminho, entalhe |
+| Duplo largo (exp. 12) | 62,4 (65,3) | -0,7 | 58,9 | 27,8 | 0 | sim | não | bacia, caminho |
 
 ## rio-2
 
@@ -66,6 +72,8 @@ Referência no campo: bacia 51,7%, caminho 98,8%. Trava de entalhe: 32,2%.
 | Pente +2 | 29,4 (31,9) | -22,4 | 100,0 | 97,4 | 0 | sim | não | bacia |
 | Pente duplo | 41,4 (48,1) | -10,3 | 100,0 | 69,8 | 0 | sim | não | bacia |
 | Duplo fechado | 50,6 (53,5) | -1,1 | 98,2 | 34,3 | 0 | sim | não | bacia, caminho |
+| Pente largo B (exp. 12) | 15,2 (55,4) | -36,5 | 27,8 | 0,0 | 0 | sim | não | bacia, caminho, entalhe |
+| Duplo largo (exp. 12) | 26,9 (51,6) | -24,8 | 59,0 | 20,6 | 0 | sim | não | bacia, caminho, entalhe |
 
 ## rio-3
 
@@ -79,6 +87,8 @@ Referência no campo: bacia 51,4%, caminho 95,2%. Trava de entalhe: 26,3%.
 | Pente +2 | 26,6 (28,5) | -24,8 | 99,7 | 90,0 | 0 | sim | não | bacia |
 | Pente duplo | 28,3 (48,9) | -23,1 | 99,7 | 60,2 | 0 | sim | não | bacia |
 | Duplo fechado | 34,3 (48,4) | -17,1 | 94,6 | 34,8 | 0 | sim | não | bacia, caminho |
+| Pente largo B (exp. 12) | 29,6 (53,1) | -21,8 | 44,1 | 0,0 | 0 | sim | não | bacia, caminho, entalhe |
+| Duplo largo (exp. 12) | 42,5 (49,6) | -8,9 | 70,3 | 17,2 | 0 | sim | não | bacia, caminho, entalhe |
 
 ## rio-4
 
@@ -92,6 +102,8 @@ Referência no campo: bacia 53,9%, caminho 100,0%. Trava de entalhe: 31,2%.
 | Pente +2 | 28,1 (30,3) | -25,7 | 100,0 | 97,0 | 0 | sim | não | bacia |
 | Pente duplo | 36,8 (53,2) | -17,1 | 100,0 | 70,0 | 0 | sim | não | bacia |
 | Duplo fechado | 48,5 (52,8) | -5,4 | 100,0 | 52,8 | 0 | sim | não | bacia |
+| Pente largo B (exp. 12) | 22,8 (55,0) | -31,0 | 38,8 | 0,0 | 0 | sim | não | bacia, caminho, entalhe |
+| Duplo largo (exp. 12) | 44,5 (54,3) | -9,4 | 81,3 | 15,3 | 0 | sim | não | bacia, caminho, entalhe |
 
 ## rio-5
 
@@ -105,6 +117,8 @@ Referência no campo: bacia 67,5%, caminho 72,2%. Trava de entalhe: 20,5%.
 | Pente +2 | 48,8 (51,6) | -18,7 | 100,0 | 90,3 | 0 | sim | não | bacia |
 | Pente duplo | 61,3 (68,2) | -6,2 | 93,7 | 67,6 | 0 | sim | não | bacia |
 | Duplo fechado | 64,7 (69,0) | -2,8 | 90,4 | 36,8 | 0 | sim | não | bacia |
+| Pente largo B (exp. 12) | 43,6 (70,8) | -23,9 | 36,4 | 0,5 | 0 | sim | não | bacia, caminho, entalhe |
+| Duplo largo (exp. 12) | 60,8 (69,9) | -6,7 | 44,1 | 22,7 | 0 | sim | não | bacia, caminho |
 
 ## Resumo: em quantos traçados cada condição passa
 
@@ -128,3 +142,5 @@ Referência no campo: bacia 67,5%, caminho 72,2%. Trava de entalhe: 20,5%.
 | Pente +2 | 6 | 0 | — |
 | Pente duplo | 7 | 0 | — |
 | Duplo fechado | 7 | 1 | segundo |
+| Pente largo B (exp. 12) | 7 | 0 | — |
+| Duplo largo (exp. 12) | 7 | 0 | — |

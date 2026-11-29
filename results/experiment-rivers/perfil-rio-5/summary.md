@@ -11,6 +11,8 @@ Média ± desvio padrão entre sementes. Alturas normalizadas em [0, 1] (uma cai
 | pente-60-100-n0 | 5 | 0 ± 0 | 0.023 ± 0.000 | 0.044 ± 0.000 | 0.023 ± 0.000 | 95.9 ± 1.7 | 14.0 ± 2.9 | 16 ± 0 |
 | pente-duplo | 5 | 0 ± 0 | 0.023 ± 0.000 | 0.044 ± 0.000 | 0.023 ± 0.000 | 95.5 ± 2.2 | 8.1 ± 4.9 | 13 ± 1 |
 | pente-duplo-fechado | 5 | 0 ± 0 | 0.023 ± 0.000 | 0.044 ± 0.000 | 0.023 ± 0.000 | 93.2 ± 3.5 | 1.0 ± 1.3 | 14 ± 1 |
+| pente-duplo-largo | 5 | 0 ± 0 | 0.023 ± 0.000 | 0.044 ± 0.000 | 0.023 ± 0.000 | 95.4 ± 1.5 | 10.9 ± 3.3 | 14 ± 2 |
+| pente-largo-B | 5 | 0 ± 0 | 0.023 ± 0.000 | 0.044 ± 0.000 | 0.023 ± 0.000 | 95.0 ± 1.8 | 20.5 ± 1.8 | 18 ± 5 |
 
 ## Forma do vale
 
@@ -23,6 +25,8 @@ Média ± desvio padrão entre sementes. Alturas normalizadas em [0, 1] (uma cai
 | pente-60-100-n0 | 5 | 2.0 ± 0.0 | 0.9 ± 1.9 | 0.047 ± 0.006 | 0.048 ± 0.005 | -0.001 ± 0.004 |
 | pente-duplo | 5 | 2.0 ± 0.0 | 67.6 ± 14.3 | 0.121 ± 0.006 | 0.128 ± 0.017 | -0.007 ± 0.018 |
 | pente-duplo-fechado | 5 | 2.0 ± 0.0 | 36.8 ± 12.1 | 0.093 ± 0.006 | 0.109 ± 0.008 | -0.016 ± 0.013 |
+| pente-duplo-largo | 5 | 2.0 ± 0.0 | 22.7 ± 6.8 | 0.093 ± 0.009 | 0.082 ± 0.005 | 0.011 ± 0.013 |
+| pente-largo-B | 5 | 2.0 ± 0.0 | 0.5 ± 1.2 | 0.046 ± 0.008 | 0.039 ± 0.011 | 0.007 ± 0.017 |
 
 ## Perfil transversal: altura média por distância até o rio
 
@@ -35,6 +39,8 @@ Média ± desvio padrão entre sementes. Alturas normalizadas em [0, 1] (uma cai
 | pente-60-100-n0 | 5 | 0.119 ± 0.005 | 0.117 ± 0.002 | 0.100 ± 0.002 | 0.215 ± 0.006 | 0.396 ± 0.013 |
 | pente-duplo | 5 | 0.146 ± 0.008 | 0.183 ± 0.015 | 0.192 ± 0.023 | 0.218 ± 0.014 | 0.390 ± 0.013 |
 | pente-duplo-fechado | 5 | 0.120 ± 0.006 | 0.164 ± 0.003 | 0.177 ± 0.006 | 0.211 ± 0.005 | 0.396 ± 0.006 |
+| pente-duplo-largo | 5 | 0.132 ± 0.007 | 0.148 ± 0.007 | 0.153 ± 0.020 | 0.213 ± 0.015 | 0.391 ± 0.005 |
+| pente-largo-B | 5 | 0.113 ± 0.006 | 0.119 ± 0.002 | 0.103 ± 0.002 | 0.219 ± 0.008 | 0.397 ± 0.006 |
 
 ## Efeito do rio em relação ao controle (mesmas sementes)
 
@@ -48,3 +54,5 @@ Rebaixamento: positivo = corredor mais baixo que no controle. Assimetria extra: 
 | pente-60-100-n0 | +0.110 ± 0.022 | -0.098 ± 0.009 |
 | pente-duplo | +0.063 ± 0.026 | -0.104 ± 0.025 |
 | pente-duplo-fechado | +0.086 ± 0.018 | -0.112 ± 0.018 |
+| pente-duplo-largo | +0.088 ± 0.021 | -0.085 ± 0.010 |
+| pente-largo-B | +0.112 ± 0.020 | -0.089 ± 0.016 |

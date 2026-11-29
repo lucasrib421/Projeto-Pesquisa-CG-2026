@@ -16,6 +16,8 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 8 | A aprovação do pente duplo se repete? | Pente duplo nos 5 rios e no segundo traçado | 30 | **Não.** Passa em 0 de 6. A bacia fica de 1,0 a 4,8 p.p. abaixo da referência; todo o resto passa. Fica perto da referência com entalhe de 60 a 70%. | `6b6df17` | `c79ca01` |
 | 9 | Fechar a faixa externa na foz e pôr corredores a cada 25 m melhora? | Barragem na ponta da foz e corredores a cada 25 m, nos 7 traçados | 40 | **Não melhorou.** Passa em 2 de 7. A bacia sobe onde havia perda pela foz (+2,4 p.p. na média), mas o entalhe cai para 34–53%. | `5368b28` | `b643752` |
 | 10 | As conclusões valem no terreno interpolado? | Drenagem no campo 512 × 512, com depressões preenchidas (como em SIG), em 240 execuções | — | **Sim para referência, D = 2 e pente +2** (correlação 0,99 com o grafo). **Não para as variantes com faixa baixa:** a captação do pente B cai cerca de 42 p.p. e a do pente duplo cerca de 13. Os corredores com 1 nó de largura não sobrevivem à interpolação. | `9dbea0e` | `8b7f420` |
+| 11 | Com o critério no terreno, alguma variante passa? | Critério no terreno (bacia e caminho no campo; entalhe, poças e erro nos nós) aplicado a todas as variantes do perfil baixo | 50 campos exportados | Só o pente duplo fechado, e só no segundo traçado (1 de 7). A curva do atraso fica a até 2 p.p. do grafo. | `f6a42e6` | `50331ae` |
+| 12 | Corredores largos salvam os pentes no terreno? | Corredores de 40 m a cada 100 m: pente largo B e duplo largo, nos 7 traçados | 70 | **Não.** O duplo largo passa em 0 de 7: o entalhe cai para 15–28% e a bacia no campo fica abaixo da referência. O pente largo B segue perdendo cerca de 34 p.p. no campo. | `f6a42e6` | ver abaixo |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -54,6 +56,10 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 7. **No terreno interpolado, só as conclusões sem faixa baixa se mantêm** (experimento 10).
    - Referência, controle, D = 2 e pente +2 dão quase os mesmos números no grafo e no campo (correlação 0,99).
    - A captação do pente B e parte da do pente duplo eram um efeito do grafo. Os corredores com 1 nó de largura somem na interpolação, e a faixa baixa vira o vale. A medida no campo precisa entrar no critério antes de aceitar uma variante.
+8. **Com o critério no terreno, a troca é a mesma** (experimentos 11 e 12).
+   - Nenhuma variante passa de forma robusta: só o duplo fechado passa, e só no segundo traçado.
+   - Corredores largos não resolvem: o que leva a água ao rio (corredores) é o que corta as paredes que fazem o entalhe.
+   - Nesta família de métodos (sementes em faixas no crescimento), entalhe e captação no terreno continuam em troca.
 
 **Em aberto:**
 - Fechar a faixa na foz mantendo os corredores a cada 50 m: separa os dois efeitos do experimento 9.
@@ -120,6 +126,8 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
 | 6 | `scripts/experiment-rivers.sh` (confere os hashes de `experiments/rivers/`). Os rios vêm de `scripts/make_rivers.py`, que recusa sobrescrever rios já congelados. | `results/experiment-rivers/perfil-rio-<1..5>/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0`, `pente-20-40-n2` |
 | 7 | `scripts/experiment-band.sh` (`VARIANTS='pente-duplo:20,40,2,50+60,100,0,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-duplo` |
 | 8 | `CONDITIONS=pente-duplo bash scripts/experiment-rivers.sh` e `CONDITIONS=pente-duplo bash scripts/experiment-confirm.sh` | `results/experiment-rivers/perfil-rio-<1..5>/` e `results/experiment-confirm/perfil-baixo/` | `pente-duplo` |
+| 11 | `python3 scripts/export_fields.py -j 4`, depois `python3 scripts/field_drainage.py` e `python3 scripts/criterion_field.py` | `results/summary/criterio-campo.md` | todas as variantes do perfil baixo |
+| 12 | `PROFILES=baixo VARIANTS='pente-largo-B:60,100,0,100,0,0,20 pente-duplo-largo:20,40,2+60,100,0,100,60,2,20' bash scripts/experiment-band.sh`, `CONDITIONS='pente-largo-B pente-duplo-largo'` nos dois scripts de traçados e, depois, os passos do experimento 11 | as pastas dos experimentos 7 e 8; `criterio-campo.md` | `pente-largo-B`, `pente-duplo-largo` |
 | 10 | `python3 scripts/export_fields.py -j 4` exporta o campo que faltar, nas 240 execuções medidas. Num clone novo são todas, porque `field.bin` não vai para o git; antes de copiar o campo, ele confere que os nós saem idênticos. Depois, `python3 scripts/field_drainage.py`. Mapa de uma execução: `python3 scripts/field_drainage.py <pasta> --svg`, que gera `drainage-field.svg`. | `results/summary/drenagem-campo.{csv,md}` | — |
 | 9 | `VARIANTS='pente-duplo-fechado:20,40,2,25+60,100,0,25,60,2' bash scripts/experiment-band.sh`, mais `CONDITIONS=pente-duplo-fechado` nos dois scripts de traçados | as pastas dos experimentos 7 e 8 | `pente-duplo-fechado` |
 
@@ -1007,3 +1015,55 @@ Linha de comando: a opção ganha um sétimo valor, a meia-largura dos corredore
   - perda campo − grafo menor que 10 p.p. em média;
   - passa no critério no terreno em **1 a 4 dos 7** traçados.
 - **Resultado bom:** `pente-duplo-largo` passar no critério no terreno em **pelo menos 4 dos 7** traçados. Seria a primeira variante a passar de forma robusta, e no terreno que se vê.
+
+### Resultados do experimento 12 (29/11/2026)
+
+**Execução:**
+- 70 execuções, código do commit `a82e59d`. Antes de rodar, a regressão completa confirmou que, sem o sétimo valor, tudo fica idêntico (325 de 325). Teste rápido: zero poças.
+- Comandos:
+  ```bash
+  PROFILES=baixo VARIANTS='pente-largo-B:60,100,0,100,0,0,20 pente-duplo-largo:20,40,2+60,100,0,100,60,2,20' bash scripts/experiment-band.sh
+  CONDITIONS='pente-largo-B pente-duplo-largo' bash scripts/experiment-rivers.sh
+  CONDITIONS='pente-largo-B pente-duplo-largo' bash scripts/experiment-confirm.sh
+  python3 scripts/field_drainage.py && python3 scripts/criterion_field.py
+  ```
+- Nenhum erro e nenhuma ativação forçada. De 0 a 3 nós da faixa por execução não foram alcançados pela busca.
+
+**Bacia no campo (grafo entre parênteses), perfil baixo:**
+
+| Traçado | Referência | Pente B | **Pente largo B** | Pente duplo | **Duplo largo** | Entalhe do duplo largo (trava) |
+|---|---|---|---|---|---|---|
+| original | 53,9 | 15,1 (62,3) | 24,6 (68,0) | 42,0 | 47,2 (66,4) | 26,3 (42,9) |
+| segundo | 57,3 | 13,6 (63,2) | 22,2 (69,3) | 48,7 | 46,2 (66,1) | 25,4 (42,5) |
+| rio-1 | 63,1 | 25,2 (67,3) | 42,0 (67,4) | 46,4 | 62,4 (65,3) | 27,8 (14,0) |
+| rio-2 | 51,7 | 22,8 (57,5) | 15,2 (55,4) | 41,4 | 26,9 (51,6) | 20,6 (32,2) |
+| rio-3 | 51,4 | 16,7 (50,3) | 29,6 (53,1) | 28,3 | 42,5 (49,6) | 17,2 (26,3) |
+| rio-4 | 53,9 | 33,1 (60,9) | 22,8 (55,0) | 36,8 | 44,5 (54,3) | 15,3 (31,2) |
+| rio-5 | 67,5 | 13,5 (70,4) | 43,6 (70,8) | 61,3 | 60,8 (69,9) | 22,7 (20,5) |
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Zero poças | ✅ |
+| Pente largo B: bacia no campo de 35 a 60% | ❌ de 15 a 44% (só os rios 1 e 5 na faixa) |
+| Pente largo B: perda campo − grafo menor que 20 p.p. | ❌ −34,1 em média (o pente B perdia −41,7) |
+| Pente largo B não passa (entalhe abaixo de 20%) | ✅ (entalhe de 0 a 3%) |
+| Duplo largo: entalhe de 40 a 80% | ❌ de 15 a 28%. Corredores de 40 m a cada 100 m tiram cerca de 40% da parede interna. |
+| Duplo largo: bacia no campo de 45 a 65% | ❌ parcialmente: 4 de 7 na faixa; de 27 a 62% |
+| Duplo largo: perda campo − grafo menor que 10 p.p. | ❌ −13,2 em média (o pente duplo perdia −12,8) |
+| Duplo largo passa em 1 a 4 dos 7 | ❌ 0 de 7 |
+| **Resultado bom (≥ 4 de 7)** | ❌ **não** |
+
+**Conferência nas imagens** (duplo largo, original, semente 239, `drainage-field.svg`):
+- As paredes viram blocos separados pelos corredores largos, que aparecem como manchas escuras largas.
+- O canal principal se afasta do traçado: o caminho sobre o traçado no campo cai para 48%.
+- Perto da foz, a água do lado oeste sai pela faixa externa até a baía.
+- Continuam as linhas retas das áreas planas.
+
+**Leitura:**
+- **Alargar os corredores não salva os pentes no terreno.**
+  - No pente largo B, a perda no campo diminuiu um pouco (de −42 para −34 p.p.), mas a faixa baixa continua virando um vale à parte.
+  - No duplo largo, os corredores largos cortam a parede interna demais e o entalhe some.
+- A troca reaparece de novo: o que liga o relevo ao rio (corredores) é o mesmo que destrói a parede que faz o entalhe.
+- Pelo critério no terreno, **nenhuma variante das 12 rodadas passa de forma robusta**. O único "passa" continua sendo o pente duplo fechado no segundo traçado.

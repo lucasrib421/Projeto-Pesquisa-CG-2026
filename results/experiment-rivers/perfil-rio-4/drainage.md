@@ -11,6 +11,8 @@ Média ± desvio padrão entre sementes. Rede de canais: nós com área drenada 
 | pente-60-100-n0 | 5 | 100.0 ± 0.0 | 98.4 ± 3.6 | 81.3 ± 7.5 | 60.9 ± 2.6 | 61.0 ± 2.7 | 3.8 ± 0.4 | 11.9 ± 0.3 | 0.0 ± 0.0 |
 | pente-duplo | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 79.9 ± 9.2 | 53.2 ± 8.2 | 53.4 ± 8.2 | 3.2 ± 0.4 | 11.3 ± 0.6 | 0.0 ± 0.0 |
 | pente-duplo-fechado | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 81.9 ± 7.8 | 52.8 ± 5.6 | 53.0 ± 5.7 | 3.4 ± 0.5 | 11.9 ± 0.5 | 0.0 ± 0.0 |
+| pente-duplo-largo | 5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 76.5 ± 8.7 | 54.3 ± 3.6 | 55.3 ± 3.7 | 3.2 ± 0.4 | 11.9 ± 0.2 | 0.0 ± 0.0 |
+| pente-largo-B | 5 | 100.0 ± 0.0 | 98.5 ± 3.3 | 73.6 ± 9.2 | 55.0 ± 3.1 | 59.0 ± 4.1 | 3.2 ± 0.4 | 11.7 ± 0.6 | 0.0 ± 0.0 |
 
 ## Diferença para o controle (mesmas sementes, em pontos percentuais)
 
@@ -22,3 +24,5 @@ Média ± desvio padrão entre sementes. Rede de canais: nós com área drenada 
 | pente-60-100-n0 | +54.0 | +40.8 | +64.6 | +49.3 | +50.5 |
 | pente-duplo | +54.0 | +42.4 | +63.2 | +41.6 | +42.8 |
 | pente-duplo-fechado | +54.0 | +42.4 | +65.2 | +41.2 | +42.5 |
+| pente-duplo-largo | +54.0 | +42.4 | +59.8 | +42.7 | +44.8 |
+| pente-largo-B | +54.0 | +40.9 | +56.9 | +43.4 | +48.5 |
