@@ -9,6 +9,7 @@ Média ± desvio padrão entre sementes. Rede de canais: nós com área drenada 
 | channel-d2 | 5 | 99.4 ± 1.4 | 100.0 ± 0.0 | 90.5 ± 6.3 | 25.1 ± 2.0 | 25.2 ± 2.0 | 2.4 ± 0.5 | 12.2 ± 0.9 | 0.0 ± 0.0 |
 | pente-20-40-n2 | 5 | 99.4 ± 1.4 | 100.0 ± 0.0 | 91.2 ± 6.3 | 28.5 ± 2.7 | 28.6 ± 2.7 | 3.0 ± 0.0 | 12.2 ± 0.6 | 0.0 ± 0.0 |
 | pente-60-100-n0 | 5 | 99.4 ± 1.4 | 98.1 ± 4.2 | 86.4 ± 9.6 | 50.3 ± 1.6 | 50.4 ± 1.6 | 3.2 ± 0.4 | 12.2 ± 0.5 | 0.0 ± 0.0 |
+| pente-duplo | 5 | 99.4 ± 1.4 | 100.0 ± 0.0 | 89.1 ± 7.9 | 48.9 ± 1.5 | 49.0 ± 1.4 | 3.4 ± 0.5 | 12.0 ± 0.4 | 0.0 ± 0.0 |
 
 ## Diferença para o controle (mesmas sementes, em pontos percentuais)
 
@@ -18,3 +19,4 @@ Média ± desvio padrão entre sementes. Rede de canais: nós com área drenada 
 | channel-d2 | +83.3 | +56.5 | +81.7 | +18.2 | +24.8 |
 | pente-20-40-n2 | +83.3 | +56.5 | +82.5 | +21.6 | +28.2 |
 | pente-60-100-n0 | +83.3 | +54.6 | +77.7 | +43.4 | +50.0 |
+| pente-duplo | +83.3 | +56.5 | +80.4 | +42.0 | +48.6 |

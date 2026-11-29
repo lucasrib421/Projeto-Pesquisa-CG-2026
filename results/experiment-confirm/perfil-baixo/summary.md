@@ -8,6 +8,7 @@ Média ± desvio padrão entre sementes. Alturas normalizadas em [0, 1] (uma cai
 | control | 5 | 0 ± 0 | 0.231 ± 0.012 | 0.399 ± 0.038 | 0.024 ± 0.001 | 7.7 ± 3.6 | 0.0 ± 0.0 | 11 ± 1 |
 | channel-d2 | 5 | 0 ± 0 | 0.024 ± 0.001 | 0.045 ± 0.000 | 0.024 ± 0.001 | 97.6 ± 0.9 | 86.5 ± 3.2 | 11 ± 1 |
 | pente-60-100-n0 | 5 | 0 ± 0 | 0.024 ± 0.001 | 0.045 ± 0.000 | 0.024 ± 0.001 | 97.6 ± 0.9 | 27.2 ± 8.1 | 16 ± 1 |
+| pente-duplo | 5 | 0 ± 0 | 0.024 ± 0.001 | 0.045 ± 0.000 | 0.024 ± 0.001 | 97.2 ± 1.0 | 18.6 ± 4.3 | 14 ± 1 |
 
 ## Forma do vale
 
@@ -17,6 +18,7 @@ Média ± desvio padrão entre sementes. Alturas normalizadas em [0, 1] (uma cai
 | control | 5 | 11.8 ± 2.5 | 0.4 ± 0.9 | 0.038 ± 0.007 | -0.032 ± 0.011 | 0.070 ± 0.015 |
 | channel-d2 | 5 | 2.0 ± 0.0 | 85.0 ± 3.9 | 0.177 ± 0.006 | 0.155 ± 0.014 | 0.022 ± 0.017 |
 | pente-60-100-n0 | 5 | 2.0 ± 0.0 | 7.3 ± 8.6 | 0.053 ± 0.008 | 0.076 ± 0.011 | -0.023 ± 0.009 |
+| pente-duplo | 5 | 2.0 ± 0.0 | 64.3 ± 12.2 | 0.113 ± 0.010 | 0.141 ± 0.016 | -0.028 ± 0.020 |
 
 ## Perfil transversal: altura média por distância até o rio
 
@@ -26,6 +28,7 @@ Média ± desvio padrão entre sementes. Alturas normalizadas em [0, 1] (uma cai
 | control | 5 | 0.309 ± 0.011 | 0.321 ± 0.011 | 0.328 ± 0.011 | 0.339 ± 0.010 | 0.346 ± 0.005 |
 | channel-d2 | 5 | 0.177 ± 0.004 | 0.265 ± 0.008 | 0.300 ± 0.006 | 0.315 ± 0.005 | 0.340 ± 0.006 |
 | pente-60-100-n0 | 5 | 0.134 ± 0.007 | 0.127 ± 0.005 | 0.094 ± 0.002 | 0.221 ± 0.008 | 0.359 ± 0.007 |
+| pente-duplo | 5 | 0.155 ± 0.005 | 0.187 ± 0.013 | 0.181 ± 0.017 | 0.225 ± 0.007 | 0.343 ± 0.008 |
 
 ## Efeito do rio em relação ao controle (mesmas sementes)
 
@@ -36,3 +39,4 @@ Rebaixamento: positivo = corredor mais baixo que no controle. Assimetria extra: 
 | baseline | +0.274 ± 0.009 | -0.065 ± 0.018 |
 | channel-d2 | +0.094 ± 0.013 | -0.048 ± 0.029 |
 | pente-60-100-n0 | +0.184 ± 0.013 | -0.093 ± 0.018 |
+| pente-duplo | +0.144 ± 0.010 | -0.098 ± 0.021 |

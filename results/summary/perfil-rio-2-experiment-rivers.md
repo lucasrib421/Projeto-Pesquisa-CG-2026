@@ -11,6 +11,7 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Canal D = 2 | 0 | 0,023 | 64,4 | 0,065 | 0,008 | 100,0 | 89,6 | 30,0 | 0,0 |
 | D = 2 + pente 60–100 m, +0 caixa | 0 | 0,023 | 0,0 | 0,156 | 0,045 | 100,0 | 72,5 | 57,5 | 0,0 |
 | D = 2 + pente 20–40 m, +2 caixas | 0 | 0,023 | 97,4 | 0,051 | 0,025 | 100,0 | 89,5 | 31,9 | 0,0 |
+| D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | 0 | 0,023 | 69,8 | 0,092 | 0,040 | 100,0 | 76,3 | 48,1 | 0,0 |
 
 ## Diferença para o controle (mesmas sementes)
 
@@ -20,6 +21,7 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Canal D = 2 | +64,4 p.p. | +32,2 p.p. | +59,0 p.p. | +13,7 p.p. | +0,0 p.p. |
 | D = 2 + pente 60–100 m, +0 caixa | +0,0 p.p. | +32,2 p.p. | +41,8 p.p. | +41,3 p.p. | +0,0 p.p. |
 | D = 2 + pente 20–40 m, +2 caixas | +97,4 p.p. | +32,2 p.p. | +58,8 p.p. | +15,7 p.p. | +0,0 p.p. |
+| D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +69,8 p.p. | +32,2 p.p. | +45,7 p.p. | +31,8 p.p. | +0,0 p.p. |
 
 ## Diferença para a baseline (mesmas sementes)
 
@@ -29,6 +31,7 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Canal D = 2 | +64,4 p.p. | -0,186 | -0,030 | +4,7 p.p. | +30,1 p.p. | -22,2 p.p. | +0,0 p.p. |
 | D = 2 + pente 60–100 m, +0 caixa | +0,0 p.p. | -0,095 | +0,008 | +4,7 p.p. | +12,9 p.p. | +5,4 p.p. | +0,0 p.p. |
 | D = 2 + pente 20–40 m, +2 caixas | +97,4 p.p. | -0,201 | -0,013 | +4,7 p.p. | +29,9 p.p. | -20,2 p.p. | +0,0 p.p. |
+| D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +69,8 p.p. | -0,159 | +0,002 | +4,7 p.p. | +16,8 p.p. | -4,1 p.p. | +0,0 p.p. |
 
 ## Critério de validação (fixado antes de rodar a drenagem)
 
@@ -41,6 +44,7 @@ Critério revisado (vale a partir do experimento 5, docs/experimentos-drenagem.m
 | Canal D = 2 | +4,7 p.p. | +30,1 p.p. | -22,2 p.p. | 5 de 5 | ok | não passa | não passa |
 | D = 2 + pente 60–100 m, +0 caixa | +4,7 p.p. | +12,9 p.p. | +5,4 p.p. | 2 de 5 | ok | passa | não passa |
 | D = 2 + pente 20–40 m, +2 caixas | +4,7 p.p. | +29,9 p.p. | -20,2 p.p. | 5 de 5 | ok | não passa | não passa |
+| D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +4,7 p.p. | +16,8 p.p. | -4,1 p.p. | 4 de 5 | ok | não passa | não passa |
 
 ## Variação relativa à baseline (para o texto)
 
@@ -50,3 +54,4 @@ Critério revisado (vale a partir do experimento 5, docs/experimentos-drenagem.m
 | Canal D = 2 | +5% | +50% | -43% |
 | D = 2 + pente 60–100 m, +0 caixa | +5% | +22% | +10% |
 | D = 2 + pente 20–40 m, +2 caixas | +5% | +50% | -39% |
+| D = 2 + pente duplo (20–40 m +2; 60–100 m +0) | +5% | +28% | -8% |

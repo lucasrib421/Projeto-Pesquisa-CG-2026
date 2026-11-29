@@ -13,6 +13,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 5 | Faixa 2 níveis acima recupera o entalhe? | Pente A com faixa +2 caixas | 10 | Entalhe 99,6% e bacia 39,8%: **melhor que D = 2 nas duas medidas**. Não passa (bacia abaixo da referência). | `48d14d4` | `5dcc26d` |
 | 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | `a7fa20d` |
 | 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | `846120e` |
+| 8 | A aprovação do pente duplo se repete? | Pente duplo nos 5 rios e no segundo traçado | 30 | **Não.** Passa em 0 de 6. A bacia fica de 1,0 a 4,8 p.p. abaixo da referência; todo o resto passa. Fica perto da referência com entalhe de 60 a 70%. | `6b6df17` | ver abaixo |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -32,7 +33,10 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 2. **Semente solta quebra a garantia do artigo-base** (experimento 2). Um nó ativado só pelo contador, sem vizinho já definido, vira poça. A garantia de não haver bacias endorreicas só vale se toda semente estiver ligada a algo mais baixo, como o leito, que é uma corrente que começa na costa.
 3. **Ligar o relevo ao leito resolve a captação** (experimentos 3 e 4). Corredores com alvos crescentes do leito para fora levam a água até o rio, sem poças. O pente B capta no nível da referência: 62,3% no traçado original, 63,2% contra 60,6% no segundo traçado e, nos 5 rios, de −3,2 a +6,8 p.p. Mas ele não entalha.
 4. **Margens impostas resolvem o entalhe** (experimentos 5 e 6). Com a faixa 2 níveis acima do leito, o pente +2 entalha de 89 a 100% nos 6 traçados em que foi testado (o original e os 5 rios, perfil baixo; não foi rodado no segundo traçado), independentemente do terreno natural. Ele capta mais que D = 2 em todos eles, mas pouco: de +1 a +7 p.p. No perfil terreno do traçado original, o entalhe foi de 74,9%.
-5. **Até o experimento 6, nenhuma variante tinha as duas coisas.** O **pente duplo** (experimento 7) junta as duas soluções: faixa alta perto do leito para o entalhe e faixa baixa longe para a captação. Ele passa no critério revisado no perfil baixo do traçado original, com folga pequena (+1,1 p.p. na bacia). Não passa no perfil terreno e ainda não foi testado nos outros rios.
+5. **A troca diminui, mas não desaparece.** O **pente duplo** (experimentos 7 e 8) junta as duas soluções: faixa alta perto do leito para o entalhe e faixa baixa longe para a captação.
+   - Passou no critério revisado só no traçado original, com +1,1 p.p. de folga.
+   - Nos outros 6 traçados, a bacia fica de 1,0 a 4,8 p.p. abaixo da referência, enquanto todo o resto passa.
+   - É a variante que chega mais perto das duas coisas ao mesmo tempo: entalhe de 60 a 80% com captação perto da referência. Mas **não há uma variante que passe de forma robusta**.
 
 **Limites (valem para todos os experimentos):**
 - Toda a drenagem é medida no grafo (12 níveis), não no terreno interpolado.
@@ -45,7 +49,7 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 - O critério revisado foi decidido depois do experimento 4, quando a fraqueza da trava original apareceu. Ele vale só do experimento 5 em diante.
 
 **Em aberto:**
-- Pente duplo nos 5 rios (e no segundo traçado), para ver se a aprovação do experimento 7 se repete.
+- Fechar a faixa externa do pente duplo nas pontas e ligá-la ao rio com mais corredores, para reduzir a perda pelo córrego paralelo (visto no experimento 8).
 - O anel elevado que a faixa interna forma em volta da nascente (visto no experimento 7).
 - Sensibilidade do pente +2 ao espaçamento dos corredores e à altura da faixa.
 - Medir a drenagem no terreno interpolado (exportado pela instrumentação do colega).
@@ -631,6 +635,45 @@ São 6 traçados × 5 sementes (239–243) = 30 execuções, perfil baixo. As ou
 - **Critério revisado:** passa em **0 a 2 dos 6** traçados.
 - **Resultado bom (a aprovação do experimento 7 se generaliza):** passar no critério revisado em pelo menos 4 dos 6 traçados. A previsão acima diz que isso **não** deve acontecer. Se não acontecer, a conclusão é que a aprovação no traçado original foi um caso favorável, dentro da variação entre sementes.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 30 execuções.
+- Comandos: `CONDITIONS=pente-duplo bash scripts/experiment-rivers.sh` e `CONDITIONS=pente-duplo bash scripts/experiment-confirm.sh`, com `APPISO_BUILD_SUBDIR=build-experimentos`. As outras condições desses traçados não foram refeitas.
+- Nenhum erro e nenhuma ativação forçada. De 0 a 3 nós da faixa por execução não foram alcançados pela busca.
+- Tabela: `results/summary/rios.md`, seção "Pente duplo nos traçados".
+
+| Traçado | Ref.: bacia | Trava de entalhe | Pente duplo: entalhe / bacia | Bacia − ref. (p.p.) | Sementes com bacia ≥ ref. | Passa? |
+|---|---|---|---|---|---|---|
+| original (exp. 7) | 52,8 | 42,9 | 80,0 / 53,9 | +1,1 | 4 de 5 | **sim** |
+| segundo traçado | 60,6 | 42,5 | 64,3 / 59,6 | −1,0 | 2 de 5 | não |
+| rio-1 | 67,4 | 14,0 | 63,2 / 62,6 | −4,8 | 0 de 5 | não |
+| rio-2 | 52,1 | 32,2 | 69,8 / 48,1 | −4,1 | 1 de 5 | não |
+| rio-3 | 53,5 | 26,3 | 60,2 / 48,9 | −4,5 | 0 de 5 | não |
+| rio-4 | 54,1 | 31,2 | 70,0 / 53,2 | −1,0 | 1 de 5 | não |
+| rio-5 | 71,7 | 20,5 | 67,6 / 68,2 | −3,5 | 1 de 5 | não |
+
+Nos 6 traçados novos, as outras exigências do critério passam todas:
+- zero poças;
+- entalhe acima da trava;
+- caminho da água sobre o traçado e leito na rede de canais acima da referência;
+- erro no leito menor que o da referência.
+
+**Só a bacia falha**, de 1,0 a 4,8 p.p. abaixo da referência.
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Zero poças | 0 ✅ |
+| Entalhe de 60 a 95% | 60,2 a 70,0% ✅ (no limite de baixo) |
+| Bacia ≥ referência em no máximo 2 de 6 traçados | 0 de 6 ✅ |
+| Passa no critério revisado em 0 a 2 de 6 | 0 de 6 ✅ |
+| Resultado bom (≥ 4 de 6): não deve acontecer | não aconteceu ✅ |
+
+**Conclusão:** a aprovação do experimento 7 **não se generaliza**. Ela foi um caso favorável do traçado original, com +1,1 p.p. de folga, dentro da variação entre sementes. Ainda assim, o pente duplo fica **perto** da referência em todos os 7 traçados (de −4,8 a +1,1 p.p.) **com** entalhe de 60 a 80%, contra 0% da referência. Nenhuma outra variante chegou tão perto das duas coisas ao mesmo tempo. Em todos os traçados, ele capta de 1,4 a 9,5 p.p. a menos que o pente B, que não entalha.
+
+**Conferência nas imagens** (rio-1, semente 239, `drainage.svg`):
+- **Pente duplo:** a faixa externa ao sul vira um **córrego paralelo** ao rio, que recolhe os afluentes e só entra no rio por alguns corredores. A faixa entre o rio e a baía escoa para o mar.
+- **Referência:** as encostas dos dois lados descem direto para um único vale ao longo do traçado.
+
+**Por que perde captação (exploratório, observado no mapa):** a água que chega à faixa externa precisa correr ao longo dela até um corredor. No caminho, uma parte sai para a costa pela ponta da faixa ou pelos lados abertos, em vez de entrar no rio.

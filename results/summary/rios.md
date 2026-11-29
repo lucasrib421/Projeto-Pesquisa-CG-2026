@@ -19,5 +19,11 @@ Trava revisada = metade do entalhe de D = 2 no mesmo traçado. Passa: três medi
 | Traçado | Ref.: bacia | Trava de entalhe | Pente duplo: entalhe / bacia | Bacia − ref. (p.p.) | Poças | Passa no critério revisado? |
 |---|---|---|---|---|---|---|
 | original | 52,8 | 42,9 | 80,0 / 53,9 | +1,1 | 0 | sim |
+| segundo traçado | 60,6 | 42,5 | 64,3 / 59,6 | -1,0 | 0 | não |
+| rio-1 | 67,4 | 14,0 | 63,2 / 62,6 | -4,8 | 0 | não |
+| rio-2 | 52,1 | 32,2 | 69,8 / 48,1 | -4,1 | 0 | não |
+| rio-3 | 53,5 | 26,3 | 60,2 / 48,9 | -4,5 | 0 | não |
+| rio-4 | 54,1 | 31,2 | 70,0 / 53,2 | -1,0 | 0 | não |
+| rio-5 | 71,7 | 20,5 | 67,6 / 68,2 | -3,5 | 0 | não |
 
-Pente duplo passa no critério revisado em 1 de 1 traçados.
+Pente duplo passa no critério revisado em 1 de 7 traçados.
