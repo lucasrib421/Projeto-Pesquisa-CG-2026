@@ -317,6 +317,44 @@ Ideia: tirar as margens de 20–40 m do limiar (no pente A elas ficavam 1 nível
 - **Perfil terreno:** entalhe acima da trava (18,4%) e bacia acima da de D = 2 (23,3%).
 - **Resultado bom:** zero poças, entalhe acima da trava revisada **e** bacia pelo menos 3 p.p. acima da curva do atraso no mesmo entalhe, no perfil baixo. Seria a primeira variante a melhorar a troca mantendo um entalhe relevante, mesmo sem passar no critério.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 10 execuções com `APPISO_BUILD_SUBDIR=build-experimentos VARIANTS='pente-20-40-n2:20,40,2,50' bash scripts/experiment-band.sh`. Mesmo código do experimento 3. Nenhuma ativação forçada e nenhum nó não alcançado.
+
+| Condição | Entalhe baixo (%) | Bacia baixo (%) | Entalhe terreno (%) | Bacia terreno (%) | Poças |
+|---|---|---|---|---|---|
+| Referência | 0,0 | 52,8 | 0,0 | 52,8 | 0 |
+| Canal D = 2 | 85,9 | 32,7 | 36,7 | 23,3 | 0 |
+| Pente A (+1, exp. 3) | 30,9 | 47,0 | 24,9 | 39,6 | 0 |
+| **Pente A +2** | **99,6** | **39,8** | **74,9** | **26,1** | **0** |
+
+Por semente, perfil baixo: entalhe 100 / 100 / 100 / 97,8 / 100 e bacia 40,7 / 33,3 / 40,5 / 43,6 / 40,7.
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Zero poças | 0 ✅ |
+| Entalhe (baixo) de 60 a 85% | **99,6%** ❌, acima da faixa prevista: o entalhe subiu mais do que eu esperava |
+| Bacia (baixo) de 38 a 47% | 39,8% ✅ |
+| Critério revisado: não passa | não passa ✅ (bacia −13,1 p.p.) |
+| Bacia ≥ 3 p.p. acima da curva do atraso no mesmo entalhe | A curva do atraso não chega a 99,6% de entalhe: o máximo dela é 85,9%, em D = 2, com bacia de 32,7%. Comparação conservadora com esse ponto: o pente +2 tem **mais entalhe (+13,7 p.p.) e mais bacia (+7,1 p.p.)**. Ele supera D = 2 nas duas medidas, e nenhum ponto da curva com bacia maior chega perto desse entalhe. ✅ |
+| Terreno: entalhe acima de 18,4% e bacia acima de 23,3% | 74,9% e 26,1% ✅ (a bacia por pouco) |
+
+- **Resultado bom: sim.** Zero poças e entalhe muito acima da trava revisada. É a primeira variante que **domina o canal D = 2**: tem mais entalhe e mais captação ao mesmo tempo, nos dois perfis. Ainda não passa no critério, porque a bacia fica abaixo da referência (39,8 contra 52,8 no perfil baixo).
+
+**Por que o entalhe passou de 85,9% (análise feita depois de rodar):** no experimento 1, os 14% que nunca entalhavam eram nós perto da foz, onde as margens naturais ficam nos níveis mais baixos. A faixa reservada a 20–40 m, 2 caixas acima do leito, **impõe** margens altas também ali. O limite deixa de ser o terreno natural e passa a ser o desenho da faixa.
+
+**Conferência nas imagens** (semente 239, perfil baixo, `drainage.svg`):
+- **D = 2:** vários afluentes do leste correm para o norte, paralelos ao rio, até a costa.
+- **Pente +2:** canal estreito e nítido, com paredes dos dois lados. Os afluentes do leste descem direto para o rio ao longo de todo o percurso.
+
+**Onde estamos na troca (perfil baixo):**
+
+| Variante | Entalhe | Bacia | Comentário |
+|---|---|---|---|
+| Referência | 0,0 | 52,8 | capta, não entalha |
+| Pente B | 3,6 | 62,3 | capta mais que a referência, não entalha |
+| Pente A +1 | 30,9 | 47,0 | meio-termo, acima da curva do atraso |
+| Pente A +2 | 99,6 | 39,8 | entalha tudo, capta mais que D = 2 |
+| D = 2 | 85,9 | 32,7 | ponto eficiente da curva do atraso |

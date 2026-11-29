@@ -34,11 +34,13 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 
 Passa se as três métricas de drenagem forem, em média, pelo menos iguais às da baseline e as travas forem respeitadas: zero nós sem vizinho mais baixo, erro no leito menor ou igual ao da baseline e leito entalhado maior ou igual ao da baseline.
 
-| Variante | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) | Sementes abaixo da baseline (bacia) | Travas | Veredito |
-|---|---|---|---|---|---|---|
-| Reserve (D = 0) | +7,8 p.p. | +19,8 p.p. | -10,0 p.p. | 5 de 5 | ok | não passa |
-| Passive | +14,4 p.p. | +29,0 p.p. | -13,5 p.p. | 5 de 5 | ok | não passa |
-| Canal (nunca espalha) | +11,9 p.p. | +28,4 p.p. | -40,6 p.p. | 5 de 5 | ok | não passa |
+Critério revisado (vale a partir do experimento 5, docs/experimentos-drenagem.md): o mesmo, mais leito entalhado maior ou igual à metade do entalhe do canal D = 2 no mesmo perfil.
+
+| Variante | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) | Sementes abaixo da baseline (bacia) | Travas | Veredito | Critério revisado |
+|---|---|---|---|---|---|---|---|
+| Reserve (D = 0) | +7,8 p.p. | +19,8 p.p. | -10,0 p.p. | 5 de 5 | ok | não passa | — |
+| Passive | +14,4 p.p. | +29,0 p.p. | -13,5 p.p. | 5 de 5 | ok | não passa | — |
+| Canal (nunca espalha) | +11,9 p.p. | +28,4 p.p. | -40,6 p.p. | 5 de 5 | ok | não passa | — |
 
 ## Variação relativa à baseline (para o texto)
 
