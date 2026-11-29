@@ -782,3 +782,44 @@ CONDITIONS=pente-duplo-fechado bash scripts/experiment-confirm.sh
 - **Conferência nas imagens** (original, semente 239): o vale largo continua, mas as paredes viram blocos separados pelos corredores. Perto da foz, a água do leste agora entra no rio em vez de seguir para a costa. O anel elevado em volta da nascente continua.
 
 Conforme combinado, como não melhorou, o próximo passo é a **opção 2: medir a drenagem no terreno interpolado**.
+
+## Experimento 10: drenagem no terreno interpolado (depressões preenchidas, como em SIG)
+
+### Pergunta
+
+Até aqui, toda a drenagem foi medida no **grafo**, com 12 alturas e uma garantia de não haver poças. O terreno que se vê, porém, é o **campo interpolado** de 512 × 512 pontos (cerca de 2 m por ponto), exportado pela instrumentação do colega (`field.bin`). As conclusões dos experimentos 1 a 9 valem nesse terreno?
+
+### Desenho (fixado antes de implementar e medir)
+
+Por execução, sobre o `field.bin` e a máscara de terra (`domain.bin`):
+1. **Saídas:** os pontos de mar (fora da máscara). A borda da caixa **não** é saída, como no grafo, onde a borda da caixa não é costa.
+2. **Preenchimento de depressões** pelo método *priority-flood* com ε (Barnes, Lehman e Mulla, 2014; ❓ referência a conferir antes de citar). A partir do mar, cada ponto de terra é elevado, se preciso, até ficar ε acima do vizinho por onde é alcançado. Assim, todo ponto tem um caminho estritamente descendente até o mar, que atravessa as depressões. ε = 10⁻⁶ da amplitude de alturas do campo.
+3. **Direção do escoamento D8** (O'Callaghan e Mark, 1984): cada ponto envia a água para o vizinho, entre os 8, de maior declive (diferença de altura dividida pela distância).
+4. **Acumulação:** quantos pontos drenam por cada ponto.
+5. **Rio no campo:** os pontos a até 6 m (cerca de 1 raio da discretização) da linha que liga os nós do leito do grafo, em ordem.
+6. **As mesmas três medidas** do critério, adaptadas:
+   - caminho da água sobre o traçado: fração do percurso, de cada ponto do rio até o mar, a até 20 m do rio;
+   - rio na rede de canais: fração dos pontos do rio com acumulação de pelo menos 1% dos pontos de terra, a mesma proporção dos 30 nós no grafo;
+   - bacia do rio: fração dos pontos de terra cujo caminho passa por um ponto do rio antes do mar.
+7. **Medida descritiva:** fração da terra que estava dentro de depressões, isto é, que precisou ser elevada. Mostra o tamanho do problema das poças, sem entrar nas comparações.
+
+**Condições** (perfil baixo, sementes 239–243), nos 7 traçados: controle, referência, D = 2, pente B, pente +2 (não existe no segundo traçado), pente duplo e pente duplo fechado.
+
+As execuções do traçado original feitas com o executável antigo (controle, referência e D = 2) não têm `field.bin`. Elas serão **geradas de novo** com o executável atual, só para exportar o campo. Antes de copiar o campo, `nodes.csv` precisa sair idêntico ao publicado; nada mais nessas pastas muda.
+
+Script: `scripts/field_drainage.py`.
+
+### Previsões (registradas antes de implementar e medir)
+
+1. **Depressões:** em todas as condições, uma parte relevante da terra fica em depressões antes do preenchimento: **5 a 30%**. O colega encontrou cerca de 14% de pontos sem descida até o mar numa execução D = 2.
+2. **As conclusões do grafo se mantêm no campo preenchido:**
+   - (a) a bacia de D = 2 fica abaixo da referência em **pelo menos 6 dos 7** traçados;
+   - (b) o pente +2 capta mais que D = 2 em **pelo menos 4 dos 6** traçados em que existe;
+   - (c) o pente duplo fica mais perto da referência que D = 2 (menor diferença absoluta de bacia) em **pelo menos 6 dos 7**;
+   - (d) a bacia no grafo e no campo tem correlação de Pearson **≥ 0,7** sobre todos os pares (traçado, condição).
+3. **Valores absolutos:** a bacia no campo difere da do grafo em **até 15 p.p.** na maioria dos pares. O rio no campo é uma faixa estreita de cerca de 12 m, e o D8 pode correr ao lado dela sem tocá-la, o que tende a reduzir a bacia.
+4. **Conclusão:** se (a) a (d) valerem, as conclusões dos experimentos 1 a 9 valem também no terreno que se vê. Se alguma falhar, registrar qual e em que traçados.
+
+### Resultados
+
+(preenchido depois de medir)
