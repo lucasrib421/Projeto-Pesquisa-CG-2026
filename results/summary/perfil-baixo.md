@@ -10,9 +10,14 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Baseline (rio pintado no mapa P) | 0 | 0,041 | 0,0 | 0,161 | -0,085 | 85,0 | 50,4 | 52,8 |
 | Reserve (D = 0) | 0 | 0,023 | 0,4 | 0,160 | -0,068 | 99,8 | 83,6 | 49,2 |
 | Passive | 0 | 0,023 | 3,0 | 0,165 | -0,080 | 99,8 | 85,2 | 48,7 |
+| Canal D = 0,25 | 0 | 0,023 | 8,0 | 0,150 | -0,064 | 99,8 | 81,6 | 45,3 |
 | Canal D = 0,5 | 0 | 0,023 | 18,8 | 0,136 | -0,050 | 99,8 | 84,4 | 43,6 |
+| Canal D = 0,75 | 0 | 0,023 | 47,5 | 0,122 | -0,074 | 99,8 | 84,1 | 42,2 |
 | Canal D = 1 | 0 | 0,023 | 64,6 | 0,113 | -0,067 | 99,8 | 84,0 | 41,4 |
+| Canal D = 1,5 | 0 | 0,023 | 78,4 | 0,093 | -0,060 | 99,8 | 85,7 | 35,6 |
 | Canal D = 2 | 0 | 0,023 | 85,9 | 0,071 | -0,056 | 99,8 | 82,8 | 32,7 |
+| Canal D = 3 | 0 | 0,023 | 85,9 | 0,039 | -0,036 | 99,8 | 80,4 | 28,9 |
+| Canal D = 4 | 0 | 0,023 | 85,5 | 0,018 | -0,013 | 99,8 | 77,8 | 26,5 |
 | Canal (nunca espalha) | 0 | 0,023 | 85,9 | -0,024 | 0,067 | 99,8 | 82,8 | 12,5 |
 
 ## Diferença para o controle (mesmas sementes)
@@ -22,9 +27,14 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Baseline (rio pintado no mapa P) | -0,9 p.p. | +47,1 p.p. | +30,7 p.p. | +20,1 p.p. |
 | Reserve (D = 0) | -0,4 p.p. | +61,8 p.p. | +63,9 p.p. | +16,4 p.p. |
 | Passive | +2,1 p.p. | +61,8 p.p. | +65,6 p.p. | +16,0 p.p. |
+| Canal D = 0,25 | +7,1 p.p. | +61,8 p.p. | +61,9 p.p. | +12,5 p.p. |
 | Canal D = 0,5 | +17,9 p.p. | +61,8 p.p. | +64,7 p.p. | +10,9 p.p. |
+| Canal D = 0,75 | +46,6 p.p. | +61,8 p.p. | +64,4 p.p. | +9,4 p.p. |
 | Canal D = 1 | +63,7 p.p. | +61,8 p.p. | +64,4 p.p. | +8,7 p.p. |
+| Canal D = 1,5 | +77,5 p.p. | +61,8 p.p. | +66,0 p.p. | +2,9 p.p. |
 | Canal D = 2 | +85,0 p.p. | +61,8 p.p. | +63,1 p.p. | -0,1 p.p. |
+| Canal D = 3 | +85,0 p.p. | +61,8 p.p. | +60,7 p.p. | -3,9 p.p. |
+| Canal D = 4 | +84,6 p.p. | +61,8 p.p. | +58,2 p.p. | -6,3 p.p. |
 | Canal (nunca espalha) | +85,0 p.p. | +61,8 p.p. | +63,1 p.p. | -20,2 p.p. |
 
 ## Diferença para a baseline (mesmas sementes)
@@ -34,9 +44,14 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Controle (sem rio) | +0,9 p.p. | -0,161 | +0,085 | -47,1 p.p. | -30,7 p.p. | -20,1 p.p. |
 | Reserve (D = 0) | +0,4 p.p. | -0,001 | +0,017 | +14,8 p.p. | +33,2 p.p. | -3,6 p.p. |
 | Passive | +3,0 p.p. | +0,004 | +0,005 | +14,8 p.p. | +34,9 p.p. | -4,1 p.p. |
+| Canal D = 0,25 | +8,0 p.p. | -0,011 | +0,021 | +14,8 p.p. | +31,2 p.p. | -7,6 p.p. |
 | Canal D = 0,5 | +18,8 p.p. | -0,026 | +0,036 | +14,8 p.p. | +34,0 p.p. | -9,2 p.p. |
+| Canal D = 0,75 | +47,5 p.p. | -0,039 | +0,012 | +14,8 p.p. | +33,7 p.p. | -10,7 p.p. |
 | Canal D = 1 | +64,6 p.p. | -0,048 | +0,019 | +14,8 p.p. | +33,7 p.p. | -11,4 p.p. |
+| Canal D = 1,5 | +78,4 p.p. | -0,068 | +0,026 | +14,8 p.p. | +35,3 p.p. | -17,2 p.p. |
 | Canal D = 2 | +85,9 p.p. | -0,090 | +0,029 | +14,8 p.p. | +32,4 p.p. | -20,1 p.p. |
+| Canal D = 3 | +85,9 p.p. | -0,122 | +0,049 | +14,8 p.p. | +30,0 p.p. | -23,9 p.p. |
+| Canal D = 4 | +85,5 p.p. | -0,143 | +0,072 | +14,8 p.p. | +27,5 p.p. | -26,4 p.p. |
 | Canal (nunca espalha) | +85,9 p.p. | -0,185 | +0,152 | +14,8 p.p. | +32,4 p.p. | -40,3 p.p. |
 
 ## Critério de validação (fixado antes de rodar a drenagem)
@@ -47,9 +62,14 @@ Passa se as três métricas de drenagem forem, em média, pelo menos iguais às 
 |---|---|---|---|---|---|---|
 | Reserve (D = 0) | +14,8 p.p. | +33,2 p.p. | -3,6 p.p. | 4 de 5 | ok | não passa |
 | Passive | +14,8 p.p. | +34,9 p.p. | -4,1 p.p. | 4 de 5 | ok | não passa |
+| Canal D = 0,25 | +14,8 p.p. | +31,2 p.p. | -7,6 p.p. | 5 de 5 | ok | não passa |
 | Canal D = 0,5 | +14,8 p.p. | +34,0 p.p. | -9,2 p.p. | 4 de 5 | ok | não passa |
+| Canal D = 0,75 | +14,8 p.p. | +33,7 p.p. | -10,7 p.p. | 5 de 5 | ok | não passa |
 | Canal D = 1 | +14,8 p.p. | +33,7 p.p. | -11,4 p.p. | 5 de 5 | ok | não passa |
+| Canal D = 1,5 | +14,8 p.p. | +35,3 p.p. | -17,2 p.p. | 5 de 5 | ok | não passa |
 | Canal D = 2 | +14,8 p.p. | +32,4 p.p. | -20,1 p.p. | 5 de 5 | ok | não passa |
+| Canal D = 3 | +14,8 p.p. | +30,0 p.p. | -23,9 p.p. | 5 de 5 | ok | não passa |
+| Canal D = 4 | +14,8 p.p. | +27,5 p.p. | -26,4 p.p. | 5 de 5 | ok | não passa |
 | Canal (nunca espalha) | +14,8 p.p. | +32,4 p.p. | -40,3 p.p. | 5 de 5 | ok | não passa |
 
 ## Variação relativa à baseline (para o texto)
@@ -59,7 +79,12 @@ Passa se as três métricas de drenagem forem, em média, pelo menos iguais às 
 | Controle (sem rio) | -55% | -61% | -38% |
 | Reserve (D = 0) | +17% | +66% | -7% |
 | Passive | +17% | +69% | -8% |
+| Canal D = 0,25 | +17% | +62% | -14% |
 | Canal D = 0,5 | +17% | +68% | -17% |
+| Canal D = 0,75 | +17% | +67% | -20% |
 | Canal D = 1 | +17% | +67% | -22% |
+| Canal D = 1,5 | +17% | +70% | -33% |
 | Canal D = 2 | +17% | +64% | -38% |
+| Canal D = 3 | +17% | +60% | -45% |
+| Canal D = 4 | +17% | +55% | -50% |
 | Canal (nunca espalha) | +17% | +64% | -76% |

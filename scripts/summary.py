@@ -29,8 +29,11 @@ OUT = REPO / 'results' / 'summary'
 # Variantes na ordem da tabela. channel-d0 (= reserve) e channel-dnever (= channel) são idênticas byte a
 # byte às variantes do experimento do rio e ficam de fora para não repetir linhas.
 VARIANTS = [('control', 'Controle (sem rio)'), ('baseline', 'Baseline (rio pintado no mapa P)'),
-            ('reserve', 'Reserve (D = 0)'), ('passive', 'Passive'), ('channel-d0.5', 'Canal D = 0,5'),
-            ('channel-d1', 'Canal D = 1'), ('channel-d2', 'Canal D = 2'), ('channel', 'Canal (nunca espalha)')]
+            ('reserve', 'Reserve (D = 0)'), ('passive', 'Passive'), ('channel-d0.25', 'Canal D = 0,25'),
+            ('channel-d0.5', 'Canal D = 0,5'), ('channel-d0.75', 'Canal D = 0,75'), ('channel-d1', 'Canal D = 1'),
+            ('channel-d1.5', 'Canal D = 1,5'), ('channel-d2', 'Canal D = 2'), ('channel-d3', 'Canal D = 3'),
+            ('channel-d4', 'Canal D = 4'), ('channel', 'Canal (nunca espalha)')]
+# As variantes do experimento 1 (D = 0,25; 0,75; 1,5; 3; 4) só aparecem quando existem em results/.
 
 # (chave, nome, tipo). tipo 'pct' = porcentagem (diferenças em p.p.); 'h' = altura normalizada; 'n' = contagem
 METRICS = [('nodes_without_lower_neighbour', 'Nós sem vizinho mais baixo', 'n'),

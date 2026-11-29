@@ -39,9 +39,50 @@ Rodada nova: D = 0,25; 0,75; 1,5; 3; 4, perfis baixo e terreno, sementes 239–2
 - **Hipótese confirmada se:** D = 3 e D = 4 ficarem a até 1 p.p. de 85,9% **e** o teto calculado ficar a até 3 p.p. de 85,9%.
 - **Hipótese refutada se:** o entalhe passar de 87% com D maior que 2, ou se o teto ficar longe do valor saturado.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 50 execuções (5 atrasos × 2 perfis × 5 sementes) com `DELAYS='0.25 0.75 1.5 3 4' SKIP_CONTROL=1 bash scripts/experiment-delay.sh`. Nenhuma ativação forçada. Tabelas completas em `results/summary/perfil-<baixo|terreno>.md`; análise do mecanismo com `python3 scripts/incision_depth.py` e `python3 scripts/incision_ceiling.py`.
+
+**Previsão × resultado, perfil baixo:**
+
+| D | Entalhe previsto (%) | Entalhe real (%) | Bacia prevista (%) | Bacia real (%) |
+|---|---|---|---|---|
+| 0,25 | 0,4–18,8 (≈ 5) | 8,0 ✅ | 43,6–49,2 (≈ 47) | 45,3 ✅ |
+| 0,75 | 18,8–64,6 (≈ 40) | 47,5 ✅ | 41,4–43,6 (≈ 42) | 42,2 ✅ |
+| 1,5 | 64,6–85,9 (≈ 78) | 78,4 ✅ | 32,7–41,4 (≈ 37) | 35,6 ✅ |
+| 3 | 85,9 ± 1 | 85,9 ✅ | 12,5–32,7 (≈ 27) | 28,9 ✅ |
+| 4 | 85,9 ± 1 | 85,5 ✅ | abaixo de D = 3 (≈ 22) | 26,5 ✅ |
+
+- **Saturação a partir de D = 2:** confirmada. D = 2, 3, 4 e "nunca" dão 85,9 / 85,9 / 85,5 / 85,9%.
+- **Teto pelas margens do controle:** ❌ refutado. No perfil baixo ficou em 82,5%, 3,4 p.p. abaixo de 85,9; a tolerância era 3. No perfil terreno ficou em 24,4%, contra 37,7%. O rio atrasado deixa as margens **mais altas** que as do terreno natural: o lado em que o crescimento contorna o rio recebe senhas mais tarde. Por isso, as margens do controle não dão o teto.
+- **Critério:** nenhuma condição nova passa, todas pela bacia, como previsto.
+
+**O mecanismo (análise feita depois de rodar, exploratória):**
+
+| D | Entalhe (%) | Profundidade, margem mais baixa − leito (níveis) | Margens iguais às de "nunca" (%) | Nós que não entalham: foz / meio / nascente |
+|---|---|---|---|---|
+| 0,5 | 18,8 | 0,73 | 20,5 | 51 / 74 / 69 |
+| 1 | 64,6 | 1,03 | 26,9 | 44 / 17 / 24 |
+| 1,5 | 78,4 | 1,30 | 31,3 | 36 / 5 / 11 |
+| 2 | 85,9 | 1,61 | 42,2 | 34 / 0 / 0 |
+| 3 | 85,9 | 1,97 | 50,9 | 34 / 0 / 0 |
+| 4 | 85,5 | 2,11 | 61,8 | 34 / 0 / 1 |
+| nunca | 85,9 | 2,16 | 100 | 34 / 0 / 0 |
+
+(perfil baixo; contagens somadas nas 5 sementes)
+
+1. **Quem satura é a medida, não o vale.** O entalhe conta os nós com o leito pelo menos 1 nível abaixo das duas margens. A profundidade continua crescendo depois de D = 2 (de 1,6 para 2,2 níveis), e as margens continuam mudando: só 42% delas já estão como em "nunca". O vale fica mais fundo, mas os nós que já passavam de 1 nível continuam contando 1.
+2. **Os 14% que nunca entalham são sempre os mesmos.** A partir de D = 2 são 34 nós nas 5 sementes, todos no terço da foz e todos com o leito nos dois níveis mais baixos do histograma. Perto da costa, as margens também estão nos níveis mais baixos e não há como ficarem um nível inteiro acima do leito. Com este traçado, este perfil e esta medida, 85,9% é o máximo possível.
+3. **Depois de D = 2, mais atraso só custa bacia.** D = 3 e D = 4 não ganham entalhe e perdem 3,8 e 6,2 p.p. de bacia. **D = 2 é o menor atraso que atinge o entalhe máximo**, ou seja, o ponto eficiente da troca.
+4. **Perfil terreno:** o entalhe satura em cerca de 37% e a profundidade em cerca de 0,6 nível. Ali o leito pedido fica só cerca de 0,1 (≈ 1 nível) abaixo do terreno natural, então o limite é o próprio perfil: as falhas se espalham pelo rio inteiro, com mais casos na nascente.
+
+**Conferência nas imagens** (semente 239, perfil baixo, `terrain.png`):
+- D = 1: vale escuro e difuso, sem canal nítido.
+- D = 2: canal dentro de um corredor escuro.
+- D = 4 e "nunca": canal cada vez mais marcado, com o entorno mais claro (corredor menor, vale mais fundo).
+- Junto à foz, no alto da imagem ao lado do mar, tudo é escuro e o canal não se destaca, o que bate com as falhas concentradas ali.
+
+**Consequência para o experimento 2:** acima de D = 2 o entalhe não melhora mais nesta medida. Para passar no critério, o que precisa subir é a **bacia**, de 32,7% para pelo menos 52,8%, sem perder o entalhe já obtido.
 
 ## Experimento 2: canal com margem semeada
 
