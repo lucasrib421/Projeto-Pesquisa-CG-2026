@@ -11,6 +11,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 3 | E com corredores ligando a faixa ao leito? | Pente: corredores a cada 50 m, alvo crescente do leito para fora | 20 | Zero poças. Pente A: 30,9% de entalhe e 47,0% de bacia. Pente B: 3,6% e 62,3% (passa no critério original, sem entalhe). | `969e212` | `4574acb` |
 | 4 | A captação do pente B se repete em outro rio? | Segundo traçado do colega, com o mapa P próprio | 20 | Sim, no nível da referência: 63,2% contra 60,6%; D = 2 reproduz o entalhe de 85,0% do colega. | `24cf09d` | `64f39dc` |
 | 5 | Faixa 2 níveis acima recupera o entalhe? | Pente A com faixa +2 caixas | 10 | Entalhe 99,6% e bacia 39,8%: **melhor que D = 2 nas duas medidas**. Não passa (bacia abaixo da referência). | `48d14d4` | `5dcc26d` |
+| 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | ver abaixo |
 | 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | `a7fa20d` |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
@@ -569,6 +570,43 @@ Rodada: 125 execuções com `APPISO_BUILD_SUBDIR=build-experimentos bash scripts
 - **Perfil terreno:** entalhe ≥ 18,4% (trava revisada) e bacia acima da de D = 2 (23,3%).
 - **Resultado bom:** passar no critério revisado no perfil baixo, com zero poças. Se passar, repetir nos 5 rios. Se não passar, registrar onde ficou: em que lado da fronteira e por quanto.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 10 execuções com `APPISO_BUILD_SUBDIR=build-experimentos VARIANTS='pente-duplo:20,40,2,50+60,100,0,50' bash scripts/experiment-band.sh`, código do commit `bcc9e80`.
+- Antes de rodar, a regressão confirmou que, com uma faixa só, tudo fica idêntico aos experimentos anteriores (11 de 11).
+- Nenhuma ativação forçada e nenhum nó não alcançado.
+- A faixa externa empurrou alguns alvos até cerca de 690 senhas (cerca de 2,8 níveis) acima do desejado (`band_max_target_shift`), pela regra de alvo crescente.
+
+| Condição | Entalhe baixo (%) | Bacia baixo (%) | Entalhe terreno (%) | Bacia terreno (%) | Poças |
+|---|---|---|---|---|---|
+| Referência | 0,0 | 52,8 | 0,0 | 52,8 | 0 |
+| Canal D = 2 | 85,9 | 32,7 | 36,7 | 23,3 | 0 |
+| Pente B | 3,6 | 62,3 | 0,4 | 50,3 | 0 |
+| Pente +2 | 99,6 | 39,8 | 74,9 | 26,1 | 0 |
+| **Pente duplo** | **80,0** | **53,9** | **64,9** | **43,5** | **0** |
+
+Por semente, perfil baixo:
+- entalhe: 61,7 / 76,0 / 86,0 / 82,6 / 93,5;
+- bacia: 53,4 / 50,8 / 54,7 / 55,1 / 55,8, contra a referência 51,4 / 45,2 / 54,5 / 57,4 / 55,5.
+
+**Previsão × resultado:**
+
+| Previsão | Resultado |
+|---|---|
+| Zero poças | 0 ✅ |
+| Entalhe (baixo) de 60 a 95% | 80,0% ✅ |
+| Bacia (baixo) de 45 a 60% | 53,9% ✅ |
+| Critério revisado: pode passar, na fronteira | **passa** ✅: caminho +14,8, rede +28,8 e bacia **+1,1 p.p.** |
+| Terreno: entalhe ≥ 18,4% e bacia acima de D = 2 (23,3%) | 64,9% e 43,5% ✅. Não passa no critério (bacia −9,4 p.p.). |
+
+- **Resultado bom: sim.** É a **primeira variante que passa no critério revisado**: entalhe relevante (80,0%, contra a trava de 43,0%) **e** bacia no nível da referência, sem poças.
+- **Ressalvas:**
+  1. A folga na bacia é pequena: +1,1 p.p. na média, com desvio padrão de 2,0 (pente) e 4,8 (referência). Em 1 das 5 sementes (242) o pente fica abaixo da referência (55,1 contra 57,4).
+  2. No perfil terreno, não passa.
+  3. Foi testado só no traçado original; os 5 rios são o próximo passo previsto no desenho.
+  4. O entalhe varia bastante entre sementes (61,7 a 93,5%), porque os corredores cortam as paredes e a zona de 40–60 m mistura alturas.
+
+**Conferência nas imagens** (semente 239, perfil baixo, `drainage.svg`):
+- **Pente duplo:** um vale largo e escuro (a faixa externa) com o canal dentro, margens mais claras junto ao leito (a faixa interna) e afluentes do leste entrando no vale até o rio.
+- **Artefato visível:** perto da nascente, a faixa interna forma um **anel elevado** em volta da ponta do rio, e a água contorna esse anel. É um efeito da faixa fechar em volta da extremidade do traçado.
+- **Referência:** vale guiado pelo mapa P, sem paredes.
