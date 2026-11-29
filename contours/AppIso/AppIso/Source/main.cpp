@@ -1,4 +1,7 @@
 #include "main-window.h"
+#include "growth-regression.h"
+#include "field-export.h"
+#include <cmath>
 
 #include <QtCore/QCommandLineParser>
 #include <QtCore/QTimer>
@@ -12,6 +15,10 @@ int main(int argc, char *argv[])
 	// Batch mode: generate one figure of the paper, or run the river experiment, then quit.
 	QCommandLineParser parser;
 	parser.addHelpOption();
+	QCommandLineOption growthTestOption("self-test-growth", "Run actual generator regression fixtures and quit.");
+	parser.addOption(growthTestOption);
+	QCommandLineOption fieldTestOption("self-test-field", "Export and verify a two-axis ramp and quit.");
+	parser.addOption(fieldTestOption);
 	QCommandLineOption figureOption("figure", "Generate figure <n> of the paper and quit (supported: 11).", "n");
 	QCommandLineOption experimentOption("experiment", "Run the river experiment and quit: baseline, control, reserve, passive or channel.", "mode");
 	QCommandLineOption riverOption("river", "River CSV for --experiment: x,y in meters, elevation normalized to [0,1], from mouth to source.", "file");
@@ -19,8 +26,20 @@ int main(int argc, char *argv[])
 	QCommandLineOption delayOption("spread-delay", "For --experiment channel: height levels before a river node spreads the growth (default: -1 = never).", "levels", "-1");
 	QCommandLineOption outOption("out", "Output folder (default: Figures/).", "folder", "Figures/");
 	QCommandLineOption stayOption("stay", "Keep the window open after --figure or --experiment.");
+	QCommandLineOption probabilityOption("probability-map", "Custom baseline P map (default: Figure 11).", "file");
+	QCommandLineOption repairOption("repair-profile", "Explicitly allow raising nonmonotonic input elevations (legacy policy).");
+	QCommandLineOption bankOption("bank-width", "Experimental bank transition width in XY meters; 0 disables it.","meters","0");
+	parser.addOptions({ probabilityOption, repairOption, bankOption });
 	parser.addOptions({ figureOption, experimentOption, riverOption, seedOption, delayOption, outOption, stayOption });
 	parser.process(app);
+	if (parser.isSet(growthTestOption))
+		return RunGrowthRegression();
+	if (parser.isSet(fieldTestOption))
+	{
+		QString folder=parser.value(outOption);
+		if (!folder.endsWith('/')) folder+='/';
+		return RunFieldRegression(folder);
+	}
 
 	const bool figure = parser.isSet(figureOption);
 	const bool experiment = parser.isSet(experimentOption);
@@ -46,12 +65,15 @@ int main(int argc, char *argv[])
 	}
 	bool delayOk;
 	const double spreadDelay = parser.value(delayOption).toDouble(&delayOk);
-	if (!delayOk)
+	if (!delayOk || !std::isfinite(spreadDelay))
 	{
 		qCritical() << "Invalid spread delay:" << parser.value(delayOption);
 		return 2;
 	}
 	const bool stay = parser.isSet(stayOption);
+	bool bankOk;
+	double bankWidth=parser.value(bankOption).toDouble(&bankOk);
+	if(!bankOk || !std::isfinite(bankWidth) || bankWidth<0 || bankWidth>500) return 2;
 
 	MainWindow mainWin;
 
@@ -72,7 +94,8 @@ int main(int argc, char *argv[])
 				mainWin.GenerateFigure11(outFolder);
 				qInfo() << "Figure 11 written to" << outFolder;
 			}
-			else if (mainWin.RunRiverExperiment(parser.value(experimentOption), parser.value(riverOption), seed, outFolder, spreadDelay))
+			else if (mainWin.RunRiverExperiment(parser.value(experimentOption), parser.value(riverOption), seed, outFolder, spreadDelay,
+				parser.value(probabilityOption), parser.isSet(repairOption),bankWidth))
 				qInfo() << "Experiment written to" << outFolder;
 			else
 				exitCode = 1;
