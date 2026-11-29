@@ -77,6 +77,8 @@ def numbers(val):
         'BaciaDdois': br(val(d2, 'river_basin_pct')), 'BaciaBaseline': br(val(b, 'river_basin_pct')),
         'BaciaControle': br(val(c, 'river_basin_pct')), 'BaciaReserve': br(val('reserve', 'river_basin_pct')),
         'BaciaCanal': br(val('channel', 'river_basin_pct')),
+        # versões com ponto decimal, para o resumo em inglês
+        'BaciaBaselineEn': f"{val(b, 'river_basin_pct'):.1f}", 'BaciaDdoisEn': f"{val(d2, 'river_basin_pct'):.1f}",
         'BaciaDum': br(val('channel-d1', 'river_basin_pct')), 'EntalheDum': br(val('channel-d1', 'riverbed_incised_both_pct')),
         'EntalheCanal': br(val('channel', 'riverbed_incised_both_pct')),
         'BaciaDdoisSementesAbaixo': str(sum(1 for s in range(239, 244) if seeds[('channel-d2', str(s))] < seeds[('baseline', str(s))])),
@@ -91,19 +93,15 @@ def numbers(val):
 
 def tables(rows, val):
     order = [v for v in LABEL if v in rows]
-    cols = [('riverbed_incised_both_pct', 1, False), ('corridor_drop', 3, True), ('step', 3, True),
+    # Valores absolutos (média de 5 sementes): entalhe nos nós e as três medidas do critério.
+    cols = [('riverbed_incised_both_pct', 1, False),
             ('path_on_trace_pct', 1, False), ('river_on_stream_pct', 1, False), ('river_basin_pct', 1, False)]
-    lines = [HEADER + '\\begin{tabular}{lrrrrrr}', '\\toprule',
-             ' & \\multicolumn{3}{c}{Forma do vale} & \\multicolumn{3}{c}{Drenagem} \\\\',
-             '\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}',
-             'Condição & Entalhe (\\%) & Corredor & Degrau & Caminho (\\%) & Rede (\\%) & Bacia (\\%) \\\\', '\\midrule']
+    lines = [HEADER + '\\begin{tabular}{lrrrr}', '\\toprule',
+             ' & Forma & \\multicolumn{3}{c}{Drenagem (\\%)} \\\\',
+             '\\cmidrule(lr){2-2}\\cmidrule(lr){3-5}',
+             'Condição & Entalhe (\\%) & Caminho & Rede & Bacia \\\\', '\\midrule']
     for v in order:
-        cells = []
-        for k, dec, sign in cols:
-            if v == 'control' and k in ('corridor_drop', 'step'):
-                cells.append('---')
-            else:
-                cells.append(br(val(v, k), dec, sign))
+        cells = [br(val(v, k), dec, sign) for k, dec, sign in cols]
         lines.append(f'{LABEL[v]} & ' + ' & '.join(cells) + ' \\\\')
         if v == 'baseline':
             lines.append('\\midrule')
@@ -128,6 +126,49 @@ def tables(rows, val):
                      f' & {below}/5 & {"sim" if ok else "não"} \\\\')
     lines += ['\\bottomrule', '\\end{tabular}']
     (OUT / 'tab-criterio.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def passes(val, v):
+    """Critério de drenagem fixado antes de rodar: três medidas >= referência e as três travas."""
+    crit = ['path_on_trace_pct', 'river_on_stream_pct', 'river_basin_pct']
+    locks = (val(v, 'nodes_without_lower_neighbour') == 0 and val(v, 'riverbed_error_mean') <= val('baseline', 'riverbed_error_mean')
+             and val(v, 'riverbed_incised_both_pct') >= val('baseline', 'riverbed_incised_both_pct'))
+    return locks and all(val(v, k) >= val('baseline', k) for k in crit)
+
+
+def profiles_table():
+    """Entalhe e bacia nos perfis baixo e terreno (os dois com a varredura completa do atraso)."""
+    data = {}
+    for p in ('baixo', 'terreno'):
+        rows = {r['variant']: r for r in csv.DictReader(open(REPO / 'results' / 'summary' / f'perfil-{p}.csv', encoding='utf-8'))}
+        data[p] = (rows, (lambda rows: lambda v, k: float(rows[v][k]))(rows))
+    order = [v for v in LABEL if all(v in data[p][0] for p in data)]
+    lines = [HEADER + '\\begin{tabular}{lrrcrrc}', '\\toprule',
+             ' & \\multicolumn{3}{c}{Perfil baixo} & \\multicolumn{3}{c}{Perfil terreno} \\\\',
+             '\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}',
+             'Condição & Entalhe & Bacia & Passa? & Entalhe & Bacia & Passa? \\\\', '\\midrule']
+    npass = 0
+    for v in order:
+        cells = []
+        for p in ('baixo', 'terreno'):
+            val = data[p][1]
+            cells += [br(val(v, 'riverbed_incised_both_pct')), br(val(v, 'river_basin_pct'))]
+            if v in ('control', 'baseline'):
+                cells.append('---')
+            else:
+                ok = passes(val, v)
+                npass += ok
+                cells.append('sim' if ok else 'não')
+        lines.append(f'{LABEL[v]} & ' + ' & '.join(cells) + ' \\\\')
+        if v == 'baseline':
+            lines.append('\\midrule')
+    lines += ['\\bottomrule', '\\end{tabular}']
+    (OUT / 'tab-perfis.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    t = data['terreno'][1]
+    extra = {'BaciaDdoisTerreno': br(t('channel-d2', 'river_basin_pct')), 'EntalheDdoisTerreno': br(t('channel-d2', 'riverbed_incised_both_pct')),
+             'BaciaReserveTerreno': br(t('reserve', 'river_basin_pct')), 'CondicoesQuePassam': str(npass)}
+    with open(OUT / 'numeros.tex', 'a', encoding='utf-8') as f:
+        f.write(''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k, v in extra.items()))
 
 
 def tradeoff(rows, val):
@@ -228,6 +269,7 @@ def main():
     rows, val = load_summary()
     numbers(val)
     tables(rows, val)
+    profiles_table()
     tradeoff(rows, val)
     for name, root, mode in PANELS:
         drainage_panel(name, REPO / 'results' / root / 'perfil-baixo' / mode / f'seed-{SEED}')

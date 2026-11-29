@@ -1,0 +1,173 @@
+% =============================================================================
+% Modelo oficial da disciplina (paper/modelo-oficial/artigo_cg_conferencia.tex),
+% adaptado como modelo do Pandoc para gerar paper/artigo.tex a partir de artigo.md.
+% O preâmbulo do modelo oficial está preservado sem alterações, exceto:
+%   - \mostrarorientacoesfalse (pedido pelo README do modelo antes da entrega);
+%   - bloco "Acréscimos deste artigo", no fim do preâmbulo.
+% Título, autores, resumos e palavras-chave vêm do cabeçalho YAML de artigo.md.
+% =============================================================================
+
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+
+% -----------------------------------------------------------------------------
+% Codificação, idioma e tipografia
+% -----------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+
+% -----------------------------------------------------------------------------
+% Página e colunas
+% Área útil próxima aos padrões compactos usados em publicações de CG.
+% -----------------------------------------------------------------------------
+\usepackage[a4paper,textwidth=177mm,textheight=245mm,centering]{geometry}
+\setlength{\columnsep}{8mm}
+\setlength{\columnseprule}{0pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+
+% -----------------------------------------------------------------------------
+% Seções compactas
+% -----------------------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{10.5}{11.5}\selectfont}
+  {\thesection}{0.5em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{9.5}{10.5}\selectfont}
+  {\thesubsection}{0.45em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt}
+
+% -----------------------------------------------------------------------------
+% Figuras, tabelas, matemática e listas
+% -----------------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{subcaption}
+\usepackage{balance}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0pt,topsep=2pt,parsep=0pt}
+
+% -----------------------------------------------------------------------------
+% Legendas compactas
+% -----------------------------------------------------------------------------
+\usepackage[font=small,labelfont=bf]{caption}
+\captionsetup{skip=3pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% -----------------------------------------------------------------------------
+% Referências e links
+% -----------------------------------------------------------------------------
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=20]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% -----------------------------------------------------------------------------
+% Código-fonte
+% -----------------------------------------------------------------------------
+\usepackage{xcolor}
+\usepackage{listings}
+\definecolor{codegray}{gray}{0.45}
+\definecolor{codegreen}{rgb}{0.0,0.40,0.0}
+\definecolor{codeblue}{rgb}{0.10,0.20,0.65}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codeblue}\bfseries,
+  commentstyle=\color{codegreen},
+  numberstyle=\tiny\color{codegray},
+  numbers=left,
+  numbersep=4pt,
+  frame=single,
+  aboveskip=4pt,
+  belowskip=4pt,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible
+}
+
+% -----------------------------------------------------------------------------
+% Orientações didáticas
+% Troque para \mostrarorientacoesfalse antes da entrega final.
+% -----------------------------------------------------------------------------
+\newif\ifmostrarorientacoes
+\mostrarorientacoesfalse
+
+\newcommand{\orientacao}[1]{%
+  \ifmostrarorientacoes
+    \par\smallskip
+    \noindent\fcolorbox{black!35}{black!4}{%
+      \parbox{0.94\columnwidth}{\fontsize{7.4}{8.2}\selectfont\textbf{Orientação aos autores:} #1}%
+    }%
+    \par\smallskip
+  \fi
+}
+
+% -----------------------------------------------------------------------------
+% Acréscimos deste artigo
+% -----------------------------------------------------------------------------
+\usepackage{tikz}                 % figuras da drenagem (paper/gerado/)
+\input{gerado/numeros}            % números do texto, gerados de results/
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+
+% =============================================================================
+% DOCUMENTO
+% =============================================================================
+\begin{document}
+
+% Título e resumo em largura total, seguido do corpo em duas colunas.
+\twocolumn[
+\begin{center}
+  {\sffamily\bfseries\fontsize{14}{16}\selectfont
+   $title$\par}
+  \vspace{5pt}
+  {\fontsize{9.5}{11}\selectfont
+   $for(author)$$author$$sep$ \quad $endfor$
+   \par}
+  \vspace{2pt}
+  {\fontsize{8.5}{10}\selectfont
+   $institution$\par$if(email)$
+   \texttt{$email$}\par$endif$}
+\end{center}
+\vspace{3pt}
+
+\begin{minipage}{0.94\textwidth}
+\fontsize{8.5}{9.5}\selectfont
+\noindent\textbf{Resumo.}
+$abstract$
+
+\vspace{3pt}
+\noindent\textbf{Palavras-chave:} $keywords$
+
+\vspace{5pt}
+\noindent\textbf{Abstract.}
+$abstract-en$
+
+\vspace{3pt}
+\noindent\textbf{Keywords:} $keywords-en$
+\end{minipage}
+\vspace{8pt}
+]
+
+$body$
+
+% =============================================================================
+% REFERÊNCIAS
+% =============================================================================
+\balance
+\printbibliography[title={Referências}]
+
+\end{document}

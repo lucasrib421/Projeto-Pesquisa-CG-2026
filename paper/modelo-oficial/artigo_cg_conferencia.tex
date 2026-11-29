@@ -1,0 +1,314 @@
+% =============================================================================
+% TEMPLATE DE ARTIGO - PROJETO DE PESQUISA EM COMPUTAÇÃO GRÁFICA
+% Bacharelado em Ciência da Computação - IFNMG - Campus Montes Claros
+% Disciplina: Computação Gráfica - 2026/2
+% Professor: Wagner Ferreira de Barros
+%
+% Formato didático inspirado em características recorrentes de conferências de
+% Computação Gráfica (p.ex., ACM SIGGRAPH/SIGGRAPH Asia e Eurographics):
+% texto compacto, duas colunas, corpo em 9 pt, pequeno espaçamento vertical e
+% figuras/tabelas integradas ao fluxo.
+%
+% IMPORTANTE: este é o modelo oficial DA DISCIPLINA, não o template oficial de
+% um evento específico. Para futura submissão, migre o conteúdo para o template
+% oficial do evento escolhido e siga integralmente as regras daquela chamada.
+%
+% Extensão exigida na disciplina: 8 a 12 páginas, incluindo referências.
+% =============================================================================
+
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+
+% -----------------------------------------------------------------------------
+% Codificação, idioma e tipografia
+% -----------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+
+% -----------------------------------------------------------------------------
+% Página e colunas
+% Área útil próxima aos padrões compactos usados em publicações de CG.
+% -----------------------------------------------------------------------------
+\usepackage[a4paper,textwidth=177mm,textheight=245mm,centering]{geometry}
+\setlength{\columnsep}{8mm}
+\setlength{\columnseprule}{0pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\linespread{0.97}
+\pagestyle{empty}
+
+% -----------------------------------------------------------------------------
+% Seções compactas
+% -----------------------------------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{10.5}{11.5}\selectfont}
+  {\thesection}{0.5em}{}
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{9.5}{10.5}\selectfont}
+  {\thesubsection}{0.45em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt}
+
+% -----------------------------------------------------------------------------
+% Figuras, tabelas, matemática e listas
+% -----------------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{subcaption}
+\usepackage{balance}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0pt,topsep=2pt,parsep=0pt}
+
+% -----------------------------------------------------------------------------
+% Legendas compactas
+% -----------------------------------------------------------------------------
+\usepackage[font=small,labelfont=bf]{caption}
+\captionsetup{skip=3pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% -----------------------------------------------------------------------------
+% Referências e links
+% -----------------------------------------------------------------------------
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=20]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% -----------------------------------------------------------------------------
+% Código-fonte
+% -----------------------------------------------------------------------------
+\usepackage{xcolor}
+\usepackage{listings}
+\definecolor{codegray}{gray}{0.45}
+\definecolor{codegreen}{rgb}{0.0,0.40,0.0}
+\definecolor{codeblue}{rgb}{0.10,0.20,0.65}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codeblue}\bfseries,
+  commentstyle=\color{codegreen},
+  numberstyle=\tiny\color{codegray},
+  numbers=left,
+  numbersep=4pt,
+  frame=single,
+  aboveskip=4pt,
+  belowskip=4pt,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible
+}
+
+% -----------------------------------------------------------------------------
+% Orientações didáticas
+% Troque para \mostrarorientacoesfalse antes da entrega final.
+% -----------------------------------------------------------------------------
+\newif\ifmostrarorientacoes
+\mostrarorientacoestrue
+
+\newcommand{\orientacao}[1]{%
+  \ifmostrarorientacoes
+    \par\smallskip
+    \noindent\fcolorbox{black!35}{black!4}{%
+      \parbox{0.94\columnwidth}{\fontsize{7.4}{8.2}\selectfont\textbf{Orientação aos autores:} #1}%
+    }%
+    \par\smallskip
+  \fi
+}
+
+% =============================================================================
+% DOCUMENTO
+% =============================================================================
+\begin{document}
+
+% Título e resumo em largura total, seguido do corpo em duas colunas.
+\twocolumn[
+\begin{center}
+  {\sffamily\bfseries\fontsize{14}{16}\selectfont
+   Título do Trabalho em Computação Gráfica\par}
+  \vspace{5pt}
+  {\fontsize{9.5}{11}\selectfont
+   Nome do Estudante 1 \quad Nome do Estudante 2% \\ Nome do Estudante 3
+   \par}
+  \vspace{2pt}
+  {\fontsize{8.5}{10}\selectfont
+   Instituto Federal do Norte de Minas Gerais -- IFNMG, Campus Montes Claros\par
+   \texttt{email1@exemplo.com, email2@exemplo.com}\par}
+\end{center}
+\vspace{3pt}
+
+\begin{minipage}{0.94\textwidth}
+\fontsize{8.5}{9.5}\selectfont
+\noindent\textbf{Resumo.}
+Escreva um resumo objetivo contendo problema, proposta, metodologia experimental e
+principal resultado. Evite referências bibliográficas e abreviações não explicadas.
+
+\vspace{3pt}
+\noindent\textbf{Palavras-chave:} Computação Gráfica; palavra-chave 2; palavra-chave 3.
+
+\vspace{5pt}
+\noindent\textbf{Abstract.}
+Write a concise English abstract stating the problem, the investigated approach,
+the experimental methodology, and the main result.
+
+\vspace{3pt}
+\noindent\textbf{Keywords:} Computer Graphics; keyword 2; keyword 3.
+\end{minipage}
+\vspace{8pt}
+]
+
+% =============================================================================
+\section{Introdução}
+% =============================================================================
+\orientacao{Contextualize o problema de Computação Gráfica, explique sua relevância,
+apresente o trabalho de referência e conduza o leitor até a questão específica investigada.
+A introdução deve terminar com a questão/hipótese e as contribuições do artigo.}
+
+A introdução deve apresentar o problema de forma progressiva. Explique por que ele é
+relevante, o que já foi resolvido e qual questão ainda será investigada pela equipe.
+Evite começar diretamente por detalhes de código.
+
+O último parágrafo deve deixar claro o que este trabalho entrega: reprodução de uma
+baseline, modificação ou extensão delimitada, avaliação experimental e análise dos
+resultados.
+
+% =============================================================================
+\section{Trabalho de Referência e Trabalhos Relacionados}
+% =============================================================================
+\orientacao{Apresente o artigo-base com precisão suficiente para que o leitor entenda
+a técnica que será modificada. Discuta apenas a literatura necessária para posicionar
+a proposta. Verifique trabalhos posteriores antes de afirmar novidade.}
+
+O artigo-base deve ser citado formalmente, por exemplo \parencite{artigoBase}. Explique
+sua contribuição principal e destaque a parte diretamente relacionada ao projeto.
+
+% =============================================================================
+\section{Proposta}
+% =============================================================================
+\orientacao{Descreva exatamente o que foi alterado, acrescentado ou investigado.
+Diferencie o método original da contribuição da equipe. Use diagramas, pseudocódigo
+ou equações quando melhorarem a reprodutibilidade.}
+
+A proposta deve permitir que outro pesquisador identifique o componente modificado e
+entenda a motivação da alteração. Evite descrições vagas como ``melhoramos o método''.
+
+Um exemplo de formulação matemática é
+\begin{equation}
+    E = \frac{1}{N}\sum_{i=1}^{N} d(x_i,\hat{x}_i),
+    \label{eq:erro}
+\end{equation}
+em que $d(\cdot,\cdot)$ representa uma medida de diferença adequada ao problema.
+
+% =============================================================================
+\section{Implementação}
+% =============================================================================
+\orientacao{Informe apenas os detalhes necessários para compreender e reproduzir o
+trabalho: linguagem, bibliotecas, versão da baseline, alterações relevantes, hardware
+e parâmetros. O manual completo de instalação deve ficar no README do GitHub.}
+
+Registre linguagem e versão, bibliotecas principais, sistema operacional, hardware
+relevante, commit/tag da baseline e os parâmetros que afetam os resultados.
+
+\begin{lstlisting}[language=Python,caption={Exemplo reduzido de código.}]
+for sample in samples:
+    result = process(sample, parameters)
+    metrics.update(result)
+\end{lstlisting}
+
+% =============================================================================
+\section{Metodologia Experimental}
+% =============================================================================
+\orientacao{Explique como a hipótese será testada. Identifique baseline, dados/cenas,
+parâmetros, métricas, quantidade de execuções, sementes e regras de comparação. Baseline
+e proposta devem ser avaliadas sob condições equivalentes.}
+
+\subsection{Questão experimental}
+Declare explicitamente o que o experimento pretende verificar.
+
+\subsection{Baseline e variantes}
+Explique qual configuração representa o método original e quais representam a proposta.
+
+\subsection{Dados, modelos ou cenas}
+Descreva as entradas, sua origem, quantidade, resolução e critérios de seleção.
+
+\subsection{Métricas e protocolo}
+Escolha métricas coerentes com o problema. Quando houver aleatoriedade, registre sementes
+e faça repetições suficientes para evitar conclusões baseadas em um único caso.
+
+% =============================================================================
+\section{Resultados}
+% =============================================================================
+\orientacao{Apresente resultados quantitativos e visuais. Toda tabela e figura deve ser
+citada no texto e responder a uma questão experimental. Evite imagens meramente decorativas.}
+
+A Tabela~\ref{tab:resultado} exemplifica uma comparação compacta.
+
+\begin{table}[t]
+\caption{Exemplo de comparação entre baseline e proposta.}
+\label{tab:resultado}
+\centering
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Método & Métrica 1 & Métrica 2 & Tempo (ms) \\
+\midrule
+Baseline & 0,000 & 0,000 & 0,0 \\
+Proposta & 0,000 & 0,000 & 0,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A Figura~\ref{fig:comparacao} exemplifica uma figura de largura de uma coluna.
+
+\begin{figure}[t]
+\centering
+\fbox{%
+  \begin{minipage}[c][2.6cm][c]{0.91\columnwidth}
+    \centering\scriptsize
+    \textbf{Substitua por uma figura real}\\[0.2em]
+    Use alta resolução ou formato vetorial.
+  \end{minipage}}
+\caption{Exemplo de comparação visual entre métodos ou configurações.}
+\label{fig:comparacao}
+\end{figure}
+
+% Figura larga opcional:
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=0.95\textwidth]{figuras/comparacao_larga.pdf}
+%   \caption{Figura ocupando as duas colunas.}
+%   \label{fig:duas_colunas}
+% \end{figure*}
+
+% =============================================================================
+\section{Discussão}
+% =============================================================================
+\orientacao{Interprete os resultados. Discuta ganhos, perdas, falhas, compromissos,
+limitações, ameaças à validade e o que ainda precisaria ser testado antes de uma submissão.}
+
+Explique se os resultados sustentam a hipótese, em quais cenários a proposta funciona
+melhor ou pior e quais limitações impedem generalizações excessivas.
+
+% =============================================================================
+\section{Conclusão}
+% =============================================================================
+\orientacao{Retome o problema, sintetize a contribuição e os resultados mais importantes.
+Não introduza novos experimentos. Indique trabalhos futuros concretos.}
+
+A conclusão deve responder diretamente ao que foi proposto na Introdução.
+
+% =============================================================================
+% REFERÊNCIAS
+% =============================================================================
+\balance
+\printbibliography[title={Referências}]
+
+\end{document}
