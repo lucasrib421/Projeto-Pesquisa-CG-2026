@@ -4,14 +4,15 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BIN="$REPO_DIR/build/AppIso"
+BUILD_DIR="$REPO_DIR/${APPISO_BUILD_SUBDIR:-build}"
+BIN="$BUILD_DIR/AppIso"
 
 if [ ! -x "$BIN" ]; then
     echo "ERRO: $BIN não encontrado. Rode antes: bash scripts/setup.sh" >&2
     exit 1
 fi
-if [ ! -e "$REPO_DIR/build/Data" ] || [ ! -e "$REPO_DIR/build/Images" ]; then
-    echo "ERRO: links build/Data ou build/Images ausentes. Rode: bash scripts/setup.sh" >&2
+if [ ! -e "$BUILD_DIR/Data" ] || [ ! -e "$BUILD_DIR/Images" ]; then
+    echo "ERRO: links Data/ ou Images/ ausentes em $BUILD_DIR. Rode: bash scripts/setup.sh" >&2
     exit 1
 fi
 
