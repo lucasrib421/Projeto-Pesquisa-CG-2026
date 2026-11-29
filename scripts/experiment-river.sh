@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Experimento do rio: baseline (rio no mapa P) × proposta (rio explícito, modos reserve e passive),
 # para três perfis de altura do leito (alto, baixo, terreno) e várias sementes.
-# Saída em results/experiment-river/perfil-<perfil>/<modo>/seed-<n>/, métricas por perfil e
-# a página results/experiment-river/index.html.
+# Saída em results/experiment-river/perfil-<perfil>/<modo>/seed-<n>/; no final roda scripts/analysis.sh
+# (métricas, drenagem, páginas, tabela consolidada e arquivos do artigo).
 # Uso: bash scripts/experiment-river.sh [sementes...]   (padrão: 239 240 241 242 243)
 # Só alguns perfis ou modos: PROFILES="terreno" MODES="channel" bash scripts/experiment-river.sh
 set -euo pipefail
@@ -29,8 +29,7 @@ for profile in "${PROFILES[@]}"; do
             grep "\[River\]" "$dir/run.log"
         done
     done
-    echo "### Perfil $profile"
-    python3 "$REPO_DIR/scripts/metrics.py" "$REPO_DIR/results/experiment-river/perfil-$profile"
 done
 
-python3 "$REPO_DIR/scripts/compare_page.py" "$REPO_DIR/results/experiment-river" "$REPO_DIR/experiments/river-fig11-perfil-alto.csv"
+# Métricas, drenagem, páginas, tabela consolidada e arquivos do artigo (todos os perfis existentes)
+bash "$REPO_DIR/scripts/analysis.sh"

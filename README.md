@@ -39,6 +39,7 @@ scripts/
   summary.py     tabela consolidada (forma + drenagem), critério de validação e figura da troca
   site_page.py   gera index.html, a página de resultados (GitHub Pages)
   article_assets.py  gera números, tabelas e figuras do artigo (artigo/gerado/)
+  analysis.sh    refaz toda a análise a partir de results/ (chamado no fim dos experimentos)
 artigo/          artigo em LaTeX: referencias.bib e gerado/ (arquivos gerados pelos scripts)
 experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis)
 results/         resultados dos experimentos
@@ -191,10 +192,10 @@ O que a varredura mostra:
 A forma do vale não diz se o terreno funciona como um rio. Para isso, a drenagem segue a água: cada nó fora da costa manda a água para o vizinho de **menor senha**. Como a altura cresce com a senha, esse vizinho é também o mais baixo; entre vizinhos da mesma altura (o terreno só tem 12), vence o que o crescimento alcançou antes, isto é, o lado de onde o terreno vem subindo (papel parecido com o do tratamento de áreas planas nas ferramentas de geoprocessamento). Pela garantia do artigo, o caminho sempre desce e termina na costa, sem poças nem ciclos.
 
 ```bash
-python3 scripts/drainage.py results/experiment-river/perfil-baixo   # por execução: drainage.svg; na pasta: drainage.md
-python3 scripts/drainage.py results/experiment-delay/perfil-baixo
-python3 scripts/summary.py baixo                                    # results/summary/: tabela, critério e figura
+bash scripts/analysis.sh    # ~15 s; os scripts dos experimentos já rodam isto no final
 ```
+
+O `analysis.sh` refaz, a partir dos resultados existentes (sem rodar o programa), as métricas de forma (`metrics.py`), a drenagem (`drainage.py`: um `drainage.svg` por execução e `drainage.md` por perfil), as páginas interativas, a tabela consolidada com o critério e a figura da troca (`summary.py`, em `results/summary/`), os arquivos do artigo e a página de resultados. Rodá-lo de novo sobre os mesmos resultados não altera nenhum arquivo.
 
 **Critério de "bom resultado", fixado antes de rodar a drenagem nas variantes do rio:** a variante passa se, em média nas mesmas sementes, as três métricas estáveis de drenagem (caminho da água sobre o rio, leito na rede de canais e bacia do rio) forem **pelo menos iguais às da baseline** (o método do artigo), com as travas respeitadas: zero nós sem vizinho mais baixo, erro no leito menor ou igual ao da baseline e leito entalhado maior ou igual ao da baseline. As previsões registradas antes de rodar (caminho sobre o rio de 95 a 100%, rede de canais ≥ 50%, bacia incerta) se confirmaram.
 
@@ -223,12 +224,7 @@ Cuidados com estas métricas:
 
 ## Arquivos do artigo
 
-Os números, tabelas e figuras do artigo são gerados a partir dos resultados, para que o texto não tenha números digitados à mão:
-
-```bash
-python3 scripts/summary.py baixo
-python3 scripts/article_assets.py
-```
+Os números, tabelas e figuras do artigo são gerados a partir dos resultados (pelo `scripts/analysis.sh`, ou só esta parte com `python3 scripts/article_assets.py`), para que o texto não tenha números digitados à mão.
 
 | Arquivo em `artigo/gerado/` | Conteúdo |
 |---|---|

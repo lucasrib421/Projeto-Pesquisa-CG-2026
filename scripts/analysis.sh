@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Análise completa a partir dos resultados já existentes em results/ (não roda o programa).
+# Refaz, nesta ordem: métricas de forma e drenagem de cada perfil, páginas interativas dos
+# experimentos, tabela consolidada por perfil, arquivos do artigo e a página de resultados.
+# Os scripts dos experimentos chamam este no final; ele também pode ser rodado sozinho.
+# Uso: bash scripts/analysis.sh
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+S="$REPO_DIR/scripts"
+RIVER_CSV="$REPO_DIR/experiments/river-fig11-perfil-alto.csv"  # traçado desenhado nas páginas
+
+profiles=()
+for exp in experiment-river experiment-delay; do
+    root="$REPO_DIR/results/$exp"
+    [ -d "$root" ] || continue
+    for dir in "$root"/perfil-*/; do
+        dir="${dir%/}"
+        ls "$dir"/*/seed-*/nodes.csv > /dev/null 2>&1 || continue
+        echo "=== $exp/$(basename "$dir"): métricas e drenagem"
+        python3 "$S/metrics.py" "$dir" > /dev/null
+        python3 "$S/drainage.py" "$dir" > /dev/null
+        profiles+=("$(basename "$dir" | sed 's/^perfil-//')")
+    done
+    python3 "$S/compare_page.py" "$root" "$RIVER_CSV" > /dev/null
+done
+
+for p in $(printf '%s\n' "${profiles[@]}" | sort -u); do
+    echo "=== tabela consolidada: perfil $p"
+    python3 "$S/summary.py" "$p" > /dev/null
+done
+
+echo "=== arquivos do artigo e página de resultados"
+python3 "$S/article_assets.py" > /dev/null
+python3 "$S/site_page.py" > /dev/null
+
+echo
+echo "Pronto. Resumo do perfil baixo: results/summary/perfil-baixo.md"
+sed -n '/## Critério/,/## Variação/p' "$REPO_DIR/results/summary/perfil-baixo.md" | grep '^|' || true

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Varredura do atraso de espalhamento do modo channel (--spread-delay, em níveis de altura):
 # 0 = igual a reserve, "never" = channel original. Compara com o controle, nos perfis baixo e terreno.
-# Saída em results/experiment-delay/perfil-<perfil>/<rótulo>/seed-<n>/ e resumo por perfil.
+# Saída em results/experiment-delay/perfil-<perfil>/<rótulo>/seed-<n>/; no final roda scripts/analysis.sh.
 # Uso: bash scripts/experiment-delay.sh [sementes...]   (padrão: 239 240 241 242 243)
 set -euo pipefail
 
@@ -34,8 +34,7 @@ for profile in "${PROFILES[@]}"; do
             fi
         done
     done
-    echo "### Perfil $profile"
-    python3 "$REPO_DIR/scripts/metrics.py" "$REPO_DIR/results/experiment-delay/perfil-$profile"
 done
 
-python3 "$REPO_DIR/scripts/compare_page.py" "$REPO_DIR/results/experiment-delay" "$REPO_DIR/experiments/river-fig11-perfil-alto.csv"
+# Métricas, drenagem, páginas, tabela consolidada e arquivos do artigo (todos os perfis existentes)
+bash "$REPO_DIR/scripts/analysis.sh"
