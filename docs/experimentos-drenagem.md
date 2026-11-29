@@ -15,6 +15,39 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
+## Síntese dos experimentos 1 a 6
+
+![Troca entre entalhe e captação, perfil baixo, traçado original](../results/summary/troca-experimentos.svg)
+
+*Figura: perfil baixo, traçado original, média de 5 sementes; barras de desvio padrão. A linha azul é a curva do atraso (experimento 1). O retângulo verde é a região que passaria no critério revisado, e nenhuma variante chega a ela. Gerada por `scripts/experiments_figure.py`.*
+
+![Traçados testados](../results/summary/tracados.svg)
+
+*Figura: os 7 traçados testados sobre o terreno do controle (semente 239): o original, o segundo do colega e os 5 gerados por regra.*
+
+**O que aprendemos:**
+
+1. **Entalhe e captação estão em troca em todo o método.** O leito só entalha se o relevo ao redor nascer depois dele. A água só chega ao rio se o relevo ao redor estiver ligado a ele. Atrasar o leito (experimento 1) compra entalhe pagando em captação. Depois de D = 2, mais atraso só custa captação, e o entalhe "satura" por causa da própria medida (limiar de 1 nível), não do vale.
+2. **Semente solta quebra a garantia do artigo-base** (experimento 2). Um nó ativado só pelo contador, sem vizinho já definido, vira poça. A garantia de não haver bacias endorreicas só vale se toda semente estiver ligada a algo mais baixo, como o leito, que é uma corrente que começa na costa.
+3. **Ligar o relevo ao leito resolve a captação** (experimentos 3 e 4). Corredores com alvos crescentes do leito para fora levam a água até o rio, sem poças. O pente B capta no nível da referência: 62,3% no traçado original, 63,2% contra 60,6% no segundo traçado e, nos 5 rios, de −3,2 a +6,8 p.p. Mas ele não entalha.
+4. **Margens impostas resolvem o entalhe** (experimentos 5 e 6). Com a faixa 2 níveis acima do leito, o pente +2 entalha de 89 a 100% em todos os 7 traçados, independentemente do terreno natural. Ele capta mais que D = 2 em todos, mas pouco: de +1 a +7 p.p.
+5. **Nenhuma variante tem as duas coisas.** Em 7 traçados, nenhuma passa no critério revisado (entalhe ≥ metade do de D = 2 **e** bacia ≥ referência).
+
+**Limites (valem para todos os experimentos):**
+- Toda a drenagem é medida no grafo (12 níveis), não no terreno interpolado.
+- Os rios novos são sintéticos: todos terminam no mesmo ponto do interior e usam o mesmo perfil. Os comprimentos variam de 365 a 699 m, contra 613 m do original.
+- Parâmetros fixados por escolha nossa, sem estudo de sensibilidade:
+  - largura das faixas (20–40 e 60–100 m);
+  - espaçamento dos corredores (50 m);
+  - limiar da rede de canais (30 nós).
+- Uma máscara, um histograma e 5 sementes. A bacia de uma variante pode variar de 2 a 8 p.p. entre sementes.
+- O critério revisado foi decidido depois do experimento 4, quando a fraqueza da trava original apareceu. Ele vale só do experimento 5 em diante.
+
+**Em aberto:**
+- Juntar as duas faixas (pente duplo): margens altas perto do leito e uma faixa baixa e larga mais longe. É o experimento 7.
+- Sensibilidade do pente +2 ao espaçamento dos corredores e à altura da faixa.
+- Medir a drenagem no terreno interpolado (exportado pela instrumentação do colega).
+
 ## Como reproduzir
 
 Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: dependências e compilação).

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" font-family="sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="70.0" y1="30" x2="70.0" y2="430" stroke="#eee"/><text x="70.0" y="446" text-anchor="middle">0</text>
+<line x1="190.0" y1="30" x2="190.0" y2="430" stroke="#eee"/><text x="190.0" y="446" text-anchor="middle">20</text>
+<line x1="310.0" y1="30" x2="310.0" y2="430" stroke="#eee"/><text x="310.0" y="446" text-anchor="middle">40</text>
+<line x1="430.0" y1="30" x2="430.0" y2="430" stroke="#eee"/><text x="430.0" y="446" text-anchor="middle">60</text>
+<line x1="550.0" y1="30" x2="550.0" y2="430" stroke="#eee"/><text x="550.0" y="446" text-anchor="middle">80</text>
+<line x1="670.0" y1="30" x2="670.0" y2="430" stroke="#eee"/><text x="670.0" y="446" text-anchor="middle">100</text>
+<line x1="70" y1="430.0" x2="670" y2="430.0" stroke="#eee"/><text x="62" y="434.0" text-anchor="end">0</text>
+<line x1="70" y1="380.0" x2="670" y2="380.0" stroke="#eee"/><text x="62" y="384.0" text-anchor="end">10</text>
+<line x1="70" y1="330.0" x2="670" y2="330.0" stroke="#eee"/><text x="62" y="334.0" text-anchor="end">20</text>
+<line x1="70" y1="280.0" x2="670" y2="280.0" stroke="#eee"/><text x="62" y="284.0" text-anchor="end">30</text>
+<line x1="70" y1="230.0" x2="670" y2="230.0" stroke="#eee"/><text x="62" y="234.0" text-anchor="end">40</text>
+<line x1="70" y1="180.0" x2="670" y2="180.0" stroke="#eee"/><text x="62" y="184.0" text-anchor="end">50</text>
+<line x1="70" y1="130.0" x2="670" y2="130.0" stroke="#eee"/><text x="62" y="134.0" text-anchor="end">60</text>
+<line x1="70" y1="80.0" x2="670" y2="80.0" stroke="#eee"/><text x="62" y="84.0" text-anchor="end">70</text>
+<line x1="70" y1="30.0" x2="670" y2="30.0" stroke="#eee"/><text x="62" y="34.0" text-anchor="end">80</text>
+<rect x="70" y="30" width="600" height="400" fill="none" stroke="#333"/>
+<text x="370.0" y="492" text-anchor="middle">Leito entalhado nos dois lados (%)</text>
+<text transform="translate(18,230.0) rotate(-90)" text-anchor="middle">Bacia do rio (% do terreno)</text>
+<rect x="327.564847" y="30.0" width="342.435153" height="135.8673" fill="#e8f5e9" opacity="0.7"/><text x="664.0" y="46.0" text-anchor="end" fill="#2e7d32">critério revisado</text>
+<polyline fill="none" stroke="#1565c0" stroke-width="2" points="72.6,184.0 117.8,203.7 182.6,211.9 354.8,219.2 457.5,223.0 540.1,252.0 585.1,266.6 585.1,285.6 582.7,297.7 585.1,367.5"/>
+<circle cx="72.6" cy="184.0" r="3.5" fill="#1565c0"/>
+<text x="78.6" y="200.0" fill="#1565c0">D0</text>
+<circle cx="117.8" cy="203.7" r="3.5" fill="#1565c0"/>
+<circle cx="182.6" cy="211.9" r="3.5" fill="#1565c0"/>
+<circle cx="354.8" cy="219.2" r="3.5" fill="#1565c0"/>
+<circle cx="457.5" cy="223.0" r="3.5" fill="#1565c0"/>
+<text x="463.5" y="218.0" fill="#1565c0">D1</text>
+<circle cx="540.1" cy="252.0" r="3.5" fill="#1565c0"/>
+<circle cx="585.1" cy="266.6" r="3.5" fill="#1565c0"/>
+<text x="591.1" y="261.6" fill="#1565c0">D2</text>
+<circle cx="585.1" cy="285.6" r="3.5" fill="#1565c0"/>
+<circle cx="582.7" cy="297.7" r="3.5" fill="#1565c0"/>
+<text x="588.7" y="292.7" fill="#1565c0">D4</text>
+<circle cx="585.1" cy="367.5" r="3.5" fill="#1565c0"/>
+<text x="591.1" y="362.5" fill="#1565c0">nunca</text>
+<line x1="70.0" y1="165.9" x2="70.0" y2="165.9" stroke="#c62828"/><line x1="70.0" y1="189.7" x2="70.0" y2="142.1" stroke="#c62828"/>
+<circle cx="70.0" cy="165.9" r="5.5" fill="#c62828"/>
+<text x="78.0" y="155.9" fill="#c62828" text-anchor="start">Referência</text>
+<line x1="68.1" y1="266.3" x2="82.2" y2="266.3" stroke="#757575"/><line x1="75.2" y1="286.5" x2="75.2" y2="246.0" stroke="#757575"/>
+<circle cx="75.2" cy="266.3" r="5.5" fill="#757575"/>
+<text x="83.2" y="280.3" fill="#757575" text-anchor="start">Controle</text>
+<line x1="182.1" y1="320.8" x2="273.5" y2="320.8" stroke="#ef6c00"/><line x1="227.8" y1="355.0" x2="227.8" y2="286.5" stroke="#ef6c00"/>
+<path d="M222.8,315.8l10,10m0,-10l-10,10" stroke="#ef6c00" stroke-width="2.5"/>
+<text x="235.8" y="334.8" fill="#ef6c00" text-anchor="start">Faixa A (poças)</text>
+<line x1="265.9" y1="407.1" x2="358.0" y2="407.1" stroke="#ef6c00"/><line x1="311.9" y1="407.4" x2="311.9" y2="406.8" stroke="#ef6c00"/>
+<path d="M306.9,402.1l10,10m0,-10l-10,10" stroke="#ef6c00" stroke-width="2.5"/>
+<text x="319.9" y="421.1" fill="#ef6c00" text-anchor="start">Faixa B (poças)</text>
+<line x1="217.5" y1="194.9" x2="293.8" y2="194.9" stroke="#2e7d32"/><line x1="255.6" y1="204.4" x2="255.6" y2="185.3" stroke="#2e7d32"/>
+<rect x="250.6" y="189.9" width="10" height="10" fill="#2e7d32"/>
+<text x="263.6" y="208.9" fill="#2e7d32" text-anchor="start">Pente A</text>
+<line x1="67.2" y1="118.6" x2="116.3" y2="118.6" stroke="#2e7d32"/><line x1="91.8" y1="143.7" x2="91.8" y2="93.5" stroke="#2e7d32"/>
+<rect x="86.8" y="113.6" width="10" height="10" fill="#2e7d32"/>
+<text x="99.8" y="132.6" fill="#2e7d32" text-anchor="start">Pente B</text>
+<line x1="661.6" y1="231.2" x2="673.2" y2="231.2" stroke="#2e7d32"/><line x1="667.4" y1="250.2" x2="667.4" y2="212.1" stroke="#2e7d32"/>
+<rect x="662.4" y="226.2" width="10" height="10" fill="#2e7d32"/>
+<text x="659.4" y="245.2" fill="#2e7d32" text-anchor="end">Pente +2</text>
+<text x="78" y="420" fill="#1565c0">linha azul: curva do atraso (experimento 1)</text>
+</svg>

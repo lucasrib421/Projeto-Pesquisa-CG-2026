@@ -53,6 +53,10 @@ if [ ${#rivers[@]} -gt 0 ]; then
     echo "=== visão geral dos rios"
     python3 "$S/rivers_summary.py" > /dev/null
 fi
+if [ -f "$REPO_DIR/results/summary/perfil-baixo.csv" ]; then
+    echo "=== figuras de síntese dos experimentos de drenagem"
+    python3 "$S/experiments_figure.py" > /dev/null
+fi
 
 echo "=== arquivos do artigo e página de resultados"
 python3 "$S/article_assets.py" > /dev/null
