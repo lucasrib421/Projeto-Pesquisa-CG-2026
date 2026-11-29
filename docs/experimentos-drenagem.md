@@ -542,3 +542,33 @@ Rodada: 125 execuções com `APPISO_BUILD_SUBDIR=build-experimentos bash scripts
 **Conferência nas imagens** (rio-1, semente 239, `drainage.svg`):
 - **D = 2:** o leito quase não aparece. A água do sul desce para o rio, e a faixa entre o rio e a baía escoa direto para o mar.
 - **Pente +2:** canal escuro e nítido, com paredes claras dos dois lados ao longo de todo o rio; os afluentes do sul descem para ele.
+
+## Experimento 7: pente duplo (margens altas perto do leito + faixa baixa longe)
+
+### Desenho (fixado antes de implementar e rodar)
+
+`pente-duplo`: duas faixas ao mesmo tempo, com corredores a cada 50 m; o leito continua com D = 2.
+- **Faixa interna:** 20 a 40 m do traçado, 2 caixas acima do leito, como no pente +2. Faz as margens altas, para o entalhe.
+- **Faixa externa:** 60 a 100 m do traçado, na caixa do leito, como no pente B. Recolhe as encostas, para a captação.
+- **Corredores:** a cada 50 m ao longo do rio, de 0 até 60 m do traçado, na caixa do leito. A faixa externa fica a 60 m, então o corredor dela vai de 0 a 60 m. Onde um corredor cruza a faixa interna, **o corredor tem precedência**: a parede é cortada a cada 50 m, como um afluente atravessando a margem. Sem isso, a busca de alvos crescentes empurraria a faixa externa para cima da interna (+2), e a água da faixa externa não teria por onde descer até o leito.
+- **Sem poças:** a mesma regra do experimento 3 (busca em largura a partir do leito, alvo = maior entre o desejado e o de quem o alcançou + 1).
+- **Linha de comando:** `--seed-band` pode ser repetida: `--seed-band 20,40,2,50 --seed-band 60,100,0,50`. Regras de combinação:
+  - corredor vence faixa;
+  - onde corredores de faixas diferentes se sobrepõem, vale o menor alvo desejado;
+  - com uma faixa só, o comportamento é exatamente o dos experimentos 2, 3 e 5. Isso será conferido com `repro-experimentos.sh verificar` antes de rodar.
+- **Rodada:** traçado original, perfis baixo e terreno, sementes 239–243 (10 execuções). Se o resultado for bom, o próximo passo é repetir nos 5 rios.
+
+### Previsões e definição de "resultado bom" (antes de implementar e rodar)
+
+- **Poças:** zero.
+- **Entalhe, perfil baixo:** **60 a 95%**. Fica abaixo dos 99,6% do pente +2 porque:
+  - os corredores cortam a parede interna a cada 50 m;
+  - a zona de 40–60 m nasce em parte da faixa externa e dos corredores, mais baixos.
+- **Bacia, perfil baixo:** **45 a 60%**. A faixa externa recolhe as encostas, como no pente B (62,3%), mas parte da água de 40–60 m pode correr pela faixa interna até um corredor.
+- **Critério revisado:** **pode passar** (exige entalhe ≥ 43,0% e bacia ≥ 52,8%). A previsão central é a bacia perto de 52%, ou seja, na fronteira: passar ou não é incerto.
+- **Perfil terreno:** entalhe ≥ 18,4% (trava revisada) e bacia acima da de D = 2 (23,3%).
+- **Resultado bom:** passar no critério revisado no perfil baixo, com zero poças. Se passar, repetir nos 5 rios. Se não passar, registrar onde ficou: em que lado da fronteira e por quanto.
+
+### Resultados
+
+(preenchido depois de rodar)
