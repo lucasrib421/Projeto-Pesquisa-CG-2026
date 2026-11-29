@@ -56,6 +56,7 @@ scripts/
   verify_runs.py         refaz todas as execuções dos experimentos de drenagem numa pasta temporária e compara nó a nó
   export_fields.py       acrescenta o terreno interpolado (field.bin) a execuções antigas, conferindo os nós antes
   field_drainage.py      experimento 10: drenagem no terreno interpolado (preenchimento de depressões, D8)
+  criterion_field.py     experimento 11: critério no terreno aplicado a todas as variantes (criterio-campo.md)
   incision_depth.py, incision_ceiling.py  mecanismo da saturação do entalhe (experimento 1)
   (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
 paper/           artigo: manuscrito (artigo.md), fonte LaTeX (artigo.tex), figuras, bibliografia;
@@ -296,11 +297,13 @@ Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não faze
 | 8 | Pente duplo nos 5 rios e no segundo traçado | Não se generaliza: passa em 0 de 6; a bacia fica de 1,0 a 4,8 p.p. abaixo da referência, com entalhe de 60 a 70% |
 | 9 | Pente duplo fechado na foz, corredores a cada 25 m | Não melhorou: passa em 2 de 7; recupera a água perdida pela foz (+2,4 p.p. de bacia na média), mas o entalhe cai para 34–53% |
 | 10 | Drenagem no terreno interpolado (depressões preenchidas, como em SIG) | Vale para referência, D = 2 e pente +2 (correlação 0,99 com o grafo). Não vale para as faixas baixas: corredores de 1 nó somem na interpolação, e a captação do pente B cai cerca de 42 p.p. |
+| 11 | Critério no terreno aplicado a todas as variantes do perfil baixo | Só o pente duplo fechado passa, e só no segundo traçado (1 de 7) |
+| 12 | Pentes com corredores largos (40 m a cada 100 m) | Não resolvem: duplo largo passa em 0 de 7 (entalhe cai para 15–28%) |
 
 ```bash
 APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band
 bash scripts/repro-experimentos.sh verificar                     # ~1 min: refaz a semente 239 de cada variante e compara
-python3 scripts/verify_runs.py -j 4                              # 10-20 min: refaz todas as execuções (325) e compara
+python3 scripts/verify_runs.py -j 4                              # 10-20 min: refaz todas as execuções (395) e compara
 ```
 
 ## Arquivos do artigo

@@ -17,7 +17,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 9 | Fechar a faixa externa na foz e pôr corredores a cada 25 m melhora? | Barragem na ponta da foz e corredores a cada 25 m, nos 7 traçados | 40 | **Não melhorou.** Passa em 2 de 7. A bacia sobe onde havia perda pela foz (+2,4 p.p. na média), mas o entalhe cai para 34–53%. | `5368b28` | `b643752` |
 | 10 | As conclusões valem no terreno interpolado? | Drenagem no campo 512 × 512, com depressões preenchidas (como em SIG), em 240 execuções | — | **Sim para referência, D = 2 e pente +2** (correlação 0,99 com o grafo). **Não para as variantes com faixa baixa:** a captação do pente B cai cerca de 42 p.p. e a do pente duplo cerca de 13. Os corredores com 1 nó de largura não sobrevivem à interpolação. | `9dbea0e` | `8b7f420` |
 | 11 | Com o critério no terreno, alguma variante passa? | Critério no terreno (bacia e caminho no campo; entalhe, poças e erro nos nós) aplicado a todas as variantes do perfil baixo | 50 campos exportados | Só o pente duplo fechado, e só no segundo traçado (1 de 7). A curva do atraso fica a até 2 p.p. do grafo. | `f6a42e6` | `50331ae` |
-| 12 | Corredores largos salvam os pentes no terreno? | Corredores de 40 m a cada 100 m: pente largo B e duplo largo, nos 7 traçados | 70 | **Não.** O duplo largo passa em 0 de 7: o entalhe cai para 15–28% e a bacia no campo fica abaixo da referência. O pente largo B segue perdendo cerca de 34 p.p. no campo. | `f6a42e6` | ver abaixo |
+| 12 | Corredores largos salvam os pentes no terreno? | Corredores de 40 m a cada 100 m: pente largo B e duplo largo, nos 7 traçados | 70 | **Não.** O duplo largo passa em 0 de 7: o entalhe cai para 15–28% e a bacia no campo fica abaixo da referência. O pente largo B segue perdendo cerca de 34 p.p. no campo. | `f6a42e6` | `dbc8f6e` |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -92,9 +92,12 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
      ```bash
      python3 scripts/verify_runs.py -j 4
      ```
-     Resultado esperado: todas idênticas. **Conferido em 29/11/2026: 285 de 285 (experimentos 1 a 8) e 325 de 325 depois do experimento 9.**
+     Resultado esperado: todas idênticas. **Conferido em 29/11/2026:**
+     - 285 de 285 (experimentos 1 a 8);
+     - 325 de 325 depois do experimento 9;
+     - 395 de 395 depois do experimento 12.
    - Conferidas em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. As execuções do experimento 1 tinham sido geradas com o executável anterior (`build/`), e o executável novo as reproduz idênticas.
-3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 325 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 45 min. ❓ O tempo total não foi medido de uma vez.
+3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 395 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 55 min, mais a drenagem no terreno. ❓ O tempo total não foi medido de uma vez.
    ```bash
    bash scripts/repro-experimentos.sh completo
    ```
