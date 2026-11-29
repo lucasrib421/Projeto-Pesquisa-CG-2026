@@ -35,9 +35,9 @@ Média ± desvio padrão entre sementes. Alturas normalizadas em [0, 1] (uma cai
 
 ## Efeito do rio em relação ao controle (mesmas sementes)
 
-Rebaixamento: positivo = corredor mais baixo que no controle. Assimetria extra: assimetria do modo menos a do controle; perto de 0 = sem degrau criado pelo rio.
+Rebaixamento: positivo = corredor mais baixo que no controle. Assimetria extra: diferença média assinada entre margens no modo menos a do controle; perto de 0 indica pouca mudança dessa média, sem garantir ausência de paredes locais.
 
-| Modo | Rebaixamento do corredor 0–60 m | Assimetria extra (degrau) |
+| Modo | Rebaixamento do corredor 0–60 m | Assimetria extra |
 |---|---|---|
 | channel-d0 | +0.064 ± 0.008 | -0.067 ± 0.011 |
 | channel-d0.5 | +0.045 ± 0.009 | -0.047 ± 0.017 |

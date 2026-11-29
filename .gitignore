@@ -1,8 +1,23 @@
 # Saída de compilação (gerada por scripts/setup.sh)
 build/
+build-container/
+build-integracao/
+__pycache__/
+.venv/
+artifacts/**/render/
+artifacts/execucao-*/e0/qa*/
+artifacts/execucao-*/datasets/
+artifacts/**/field.bin
 
 # Grafos completos (~17 MB cada); regeneráveis e idênticos via scripts/baseline-fig11.sh
 results/**/*_eden.svg
 
-# Cache do Python (scripts/drainage.py é importado por scripts/article_assets.py)
-__pycache__/
+artifacts/**/*.log
+artifacts/execucao-*/e2/qa*/
+artifacts/execucao-*/e4/qa*/
+artifacts/execucao-*/final-qa/
+output/pdf/*.aux
+output/pdf/*.bbl
+output/pdf/*.blg
+output/pdf/*.log
+output/pdf/*.out
