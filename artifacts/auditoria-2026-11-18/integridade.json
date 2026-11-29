@@ -1,0 +1,3274 @@
+{
+  "scope": "integridade dos CSVs; conectividade e curso são diagnósticos separados, sem certificação hidráulica",
+  "cases": 135,
+  "generation_valid_count": 135,
+  "runs": [
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/control/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 5,
+        "flat_edges": 34,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/control/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 6,
+        "flat_edges": 34,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/control/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 2,
+        "flat_edges": 41,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/control/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 4,
+        "flat_edges": 34,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-baixo/control/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 3,
+        "flat_edges": 36,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 5,
+        "flat_edges": 34,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 6,
+        "flat_edges": 34,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 2,
+        "flat_edges": 41,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 4,
+        "flat_edges": 34,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 3,
+        "flat_edges": 36,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/baseline/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/baseline/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/baseline/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/baseline/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 1,
+        "flat_edges": 41,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/baseline/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 43,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/channel/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/channel/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/channel/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/channel/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/channel/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/control/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 5,
+        "flat_edges": 34,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/control/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 6,
+        "flat_edges": 34,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/control/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 2,
+        "flat_edges": 41,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/control/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 4,
+        "flat_edges": 34,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/control/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 3,
+        "flat_edges": 36,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/passive/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/passive/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 1,
+        "flat_edges": 43,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/passive/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 1,
+        "flat_edges": 43,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/passive/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/passive/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/reserve/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/reserve/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/reserve/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/reserve/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-alto/reserve/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 1,
+        "flat_edges": 41,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 43,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/channel/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/channel/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/channel/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/channel/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/channel/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/control/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 5,
+        "flat_edges": 34,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/control/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 6,
+        "flat_edges": 34,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/control/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 2,
+        "flat_edges": 41,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/control/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 4,
+        "flat_edges": 34,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/control/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 3,
+        "flat_edges": 36,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/passive/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/passive/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/passive/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/passive/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/passive/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 1,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/reserve/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/reserve/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/reserve/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 47,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/reserve/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-baixo/reserve/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 46,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 1,
+        "flat_edges": 41,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 43,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/channel/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/channel/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/channel/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/channel/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/channel/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/control/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 5,
+        "flat_edges": 34,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/control/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 6,
+        "flat_edges": 34,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/control/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 2,
+        "flat_edges": 41,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/control/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 4,
+        "flat_edges": 34,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/control/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 3,
+        "flat_edges": 36,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/passive/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/passive/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 2,
+        "flat_edges": 41,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/passive/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/passive/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/passive/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 1,
+        "flat_edges": 40,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/reserve/seed-239",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 239,
+      "nodes": 2986,
+      "edges": 8683,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 49,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 44,
+        "mouth_node": 1764,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1610,
+          1727
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/reserve/seed-240",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 240,
+      "nodes": 3027,
+      "edges": 8803,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1787,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1380,
+          1559,
+          1824
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/reserve/seed-241",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 241,
+      "nodes": 3022,
+      "edges": 8782,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 50,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 45,
+        "mouth_node": 1569,
+        "mouth_on_border": true,
+        "nonascending_border_neighbours": [
+          1349,
+          1353
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/reserve/seed-242",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 242,
+      "nodes": 2955,
+      "edges": 8582,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1658,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1289,
+          1690
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/reserve/seed-243",
+      "generation_valid": true,
+      "errors": [],
+      "seed": 243,
+      "nodes": 3015,
+      "edges": 8762,
+      "rank_outlet_unreachable_count": 0,
+      "rank_connection_valid": true,
+      "river": {
+        "nodes": 47,
+        "gaps": 0,
+        "rises_toward_mouth": 0,
+        "flat_edges": 42,
+        "mouth_node": 1422,
+        "mouth_on_border": false,
+        "nonascending_border_neighbours": [
+          1717,
+          1722
+        ],
+        "target_corrections": 0,
+        "forced_seeds": 0
+      }
+    }
+  ]
+}

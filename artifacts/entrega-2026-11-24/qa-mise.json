@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "base": "8de54ec",
+  "branch": "entrega/mise-colega",
+  "cases": {
+    "baseline": {
+      "generation_integrity": true,
+      "published_ranks_heights_edges_preserved": true,
+      "positions_identical_to_published": false,
+      "position_delta_max": 9.999999999976694e-05
+    },
+    "channel-d2": {
+      "generation_integrity": true,
+      "published_ranks_heights_edges_preserved": true,
+      "positions_identical_to_published": false,
+      "position_delta_max": 9.999999999976694e-05
+    }
+  },
+  "paired_positions_identical": true,
+  "changed_contours_files": [
+    "contours/AppIso/AppIso/CMakeLists.txt",
+    "contours/AppIso/AppIso/Include/main-window.h"
+  ],
+  "cpp_sources_unchanged": true,
+  "binary_sha256": "a5544ddf92f8f78e5d2b3ff7bcaedae5555e39fe1fd02c182de5753de6b5f5b3",
+  "limits": "two serial normal cases; small coordinate differences from published architecture recorded; no numeric field exporter or hydraulic certification"
+}

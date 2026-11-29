@@ -1,0 +1,10 @@
+mise run setup
+mise run test
+mise run qa-integration --out '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/e0/qa'
+mise run field-test '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/e1/ramp'
+mise run qa-contract --out '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/e2/qa'
+mise run field-study --out '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/e3' --generate
+mise run field-study --out '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/e4' --modes channel-d2-w30 channel-d2-w60 --profiles baixo --seeds 239 --generate --allow-rejected
+mise run qa-banks '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/datasets/original/baixo/channel-d2/seed-239' '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/datasets/original/baixo/channel-d2-w30/seed-239' --out '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/e4/acceptance.json'
+mise run field-study --out '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada/e5' --case confirm --profiles baixo --generate
+mise run report --run-root '/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/receita-verificada'

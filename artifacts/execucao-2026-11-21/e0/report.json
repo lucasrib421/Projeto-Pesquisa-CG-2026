@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "runs": [
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "growth-test"
+      ],
+      "exit": 0,
+      "seconds": 0.9213605830154847,
+      "log": "artifacts/execucao-2026-11-21/e0/qa-v2/growth.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "baseline",
+        "experiments/river-fig11-perfil-baixo.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e0/qa-v2/baseline/seed-239",
+        "--seed",
+        "239"
+      ],
+      "exit": 0,
+      "seconds": 5.106213416001992,
+      "log": "artifacts/execucao-2026-11-21/e0/qa-v2/baseline/seed-239/run.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "experiments/river-fig11-perfil-baixo.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e0/qa-v2/channel-d2/seed-239",
+        "--seed",
+        "239",
+        "--spread-delay",
+        "2"
+      ],
+      "exit": 0,
+      "seconds": 4.442285291006556,
+      "log": "artifacts/execucao-2026-11-21/e0/qa-v2/channel-d2/seed-239/run.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "experiments/river-fig11-perfil-baixo.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e0/qa-v2/image-collision",
+        "--seed",
+        "239",
+        "--spread-delay",
+        "2"
+      ],
+      "exit": 1,
+      "seconds": 1.2948842919722665,
+      "log": "artifacts/execucao-2026-11-21/e0/qa-v2/image-collision.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "unknown-mode",
+        "experiments/river-fig11-perfil-baixo.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e0/qa-v2/stale-rerun"
+      ],
+      "exit": 1,
+      "seconds": 1.347676292003598,
+      "log": "artifacts/execucao-2026-11-21/e0/qa-v2/stale-rerun.log"
+    }
+  ],
+  "published_ranks_heights_topology_preserved": {
+    "baseline": true,
+    "channel-d2": true
+  },
+  "revision": "c78f26bc50edccf5d16624efa1ad900b5f75f45a",
+  "source_sha256": {
+    "contours/AppIso/AppIso/Source/river-experiment.cpp": "b00ff04b9d75d0f2763c395e5b826e01cf1ab5d141d4cf44c4d93920d09152b1",
+    "contours/AppIso/AppIso/Source/iso-line-terrain.cpp": "e63bb79ad5231a1099f20d50f7f303ca48af3574f4b8dde0053d5f8857a9cd61",
+    "contours/AppIso/AppIso/Source/iso-view.cpp": "04ea1546b726b7e0d93a4d86272a7ba0fbe1c9f33d43f78d071c72f495837e69",
+    "contours/AppIso/AppIso/Source/displacement-function.cpp": "37233494f830af22d18d55d50a42ac6a7c463b1825b088e6e3d7e307baf48a9e",
+    "contours/AppIso/AppIso/Source/misc.cpp": "734091fb47f830039c3b7dc656e6f13b7b1db7498d7a75bd4e6c6ab235ba22a9",
+    "contours/AppIso/AppIso/Source/graph.cpp": "363152e96b0b05f16e61ab8555edf1d0e151c9170ed482a35e4716db2f8627d0",
+    "contours/AppIso/AppIso/Source/iso-line.cpp": "c301356a093d6c972252bf3f7ca0b74f99c92470ebd5446d378ad1fe7ae4f84e",
+    "contours/AppIso/AppIso/Source/main-window-app.cpp": "8f423494aab7e453e2378f39d472220d79f6d6a391738559ff03192d67d81387",
+    "contours/AppIso/AppIso/Source/river-generation.cpp": "5346ec56046885dc6f1cacf39e481c5bbf052a4723aa3840943d00938f13a6ac",
+    "contours/AppIso/AppIso/Source/app-qt.cpp": "8b8b09700aeb07b88aaba920cb6defaf455f3a8cf19b529081fda9ff69be1a63",
+    "contours/AppIso/AppIso/Source/growth-regression.cpp": "60793fdb4612b5cadbe8d1f6dcc7e5bab3b345c2412ae427dba586cd77361937",
+    "contours/AppIso/AppIso/Source/main-window.cpp": "a551fa6fa8b6c0fd2106aed45812d6a28e0a9b88035f75288715f5464590fad7",
+    "contours/AppIso/AppIso/Source/tin.cpp": "9e5488a33f08e9c2bfb04a517f421cab798f9bad5d4baba440907eee0cc47ad1",
+    "contours/AppIso/AppIso/Source/iso-vecto-generation-v1.cpp": "92e3cb99769edda48e29e06258c45abc03fa4e8807d8a61d00513083d2698ee6",
+    "contours/AppIso/AppIso/Source/iso-vecto-generation-v3.cpp": "6ad5855e6b8d3712db13f8a85c59cc418e6f569f49b63a9c72eeff68e6dec2b0",
+    "contours/AppIso/AppIso/Source/iso-vecto-generation-v2.cpp": "21bf8fc54b5eb227b98e120b82c33934e4fd8e4f2f8e4b7d966a234a98259395",
+    "contours/AppIso/AppIso/Source/main.cpp": "4c4aef05f685a442a82e6c6f932621e246ab4044fc77e422f8bdbda5ac1d4b9e",
+    "contours/AppIso/AppIso/Source/histogramd.cpp": "9069601e8c242ab26a0632ef2a2c2162796c330244bc08a88879a4b02519c72e",
+    "contours/AppIso/AppIso/Source/article-utils.cpp": "a21e9997805abc55d7633a53209ff5ea2b3a57aeabbf2f8d30398f82adc33a07"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "pdf_pages": 9,
+  "all_pages_rendered": true,
+  "visual_review": "contact sheet of 9 pages; pages 1,5,6,9 inspected in detail",
+  "final_render_identical_to_inspected": true,
+  "table_checked_against_reports": true,
+  "no_overflow_or_unresolved_citations": true,
+  "format": "local academic two-column layout, per user clarification",
+  "scientific_changes": "none; existing experiment reports retained",
+  "article_pdf_sha256": "9cad3d45ca6eec22499a3518f96629906c605b6d7fd2890a63ccfda3ba065be2",
+  "mise_branch_commit": "cf8cd6b",
+  "original_checkout_modified": false,
+  "publication": "not performed",
+  "docker_final_state": "stopped"
+}
