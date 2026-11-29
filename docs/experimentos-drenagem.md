@@ -432,15 +432,21 @@ A regra foi corrigida duas vezes **antes de congelar**, sem nenhum terreno gerad
 - A versão "seguir o gradiente da distância à costa" falhou: a borda da caixa não é costa, e o ponto mais interior fica a cerca de 324 m da costa, contra 613 m do traçado original. Com isso, os rios andavam em círculos.
 - A versão "ir direto à nascente com meandros" também falhou: a reta da foz 1 atravessa a baía de mar.
 
-O caminho no grafo resolve os dois problemas, porque fica sempre sobre a terra. Consequência: **os comprimentos variam** de rio para rio (362 a 747 m).
+O caminho no grafo resolve os dois problemas, porque fica sempre sobre a terra. Consequência: **os comprimentos variam** de rio para rio (365 a 699 m).
+
+**Terceira correção (depois da primeira rodada, sem nenhum resultado analisado):** a primeira rodada parou na semente 240 do rio 1. O AppIso recusou a projeção ("gaps 1": dois nós consecutivos do rio não eram vizinhos no grafo daquela semente). Os rios tinham sido conferidos só contra o grafo da semente 239, e cada semente gera um grafo diferente.
+- **Regra estendida:** cada rio precisa ser admissível nos grafos das **5 sementes**, com a mesma projeção do AppIso, reimplementada em `make_rivers.py`. A reimplementação foi conferida: reproduz a falha (rio 1 antigo inválido só na semente 240) e aceita o traçado original e o segundo traçado nas 5 sementes.
+- **Um gerador aleatório por rio:** semente 2026 + índice da foz, para que tentativas a mais em um rio não alterem os outros.
+- **Regeneração:** os 5 rios foram gerados de novo, e o rio 1 precisou de 3 tentativas. As 6 execuções já feitas foram apagadas **sem ser analisadas**: nenhuma métrica ou drenagem tinha sido calculada.
+- As previsões abaixo **não mudaram**.
 
 | Rio | Foz (x, y) | Comprimento (m) | Observação vista no desenho, antes de rodar |
 |---|---|---|---|
-| rio-1 | (−387, −85) | 747 | Contorna a baía pelo sul |
-| rio-2 | (−196, −172) | 367 | De oeste para leste, paralelo à costa da baía |
+| rio-1 | (−387, −85) | 699 | Contorna a baía pelo sul |
+| rio-2 | (−196, −172) | 373 | De oeste para leste, paralelo à costa da baía |
 | rio-3 | (−155, 63) | 405 | De noroeste para sudeste |
-| rio-4 | (37, 154) | 362 | De norte para sul, perto do traçado original |
-| rio-5 | (14, 354) | 741 | Desce pelo leste, o mais longo |
+| rio-4 | (37, 154) | 365 | De norte para sul, perto do traçado original |
+| rio-5 | (14, 354) | 645 | Desce pelo leste, o mais longo depois do rio 1 |
 
 ### Desenho do experimento (fixado antes de rodar)
 
@@ -462,6 +468,7 @@ O caminho no grafo resolve os dois problemas, porque fica sempre sobre a terra. 
 - **Critério revisado:** nenhuma condição passa em pelo menos 4 dos 5 rios.
 - **Resultado bom (generalização):** zero poças **e** pente +2 dominando D = 2 em pelo menos 4 dos 5 rios.
 - **Incerteza declarada:** o rio 2 corre paralelo e perto da costa, onde o terreno natural é baixo, e pode se comportar de forma diferente. Os rios 1 e 5 são bem mais longos que os outros: o mesmo perfil, espalhado por um comprimento maior, dá um leito mais suave.
+- (Previsões registradas no commit `a81840d`, antes da primeira rodada; mantidas sem alteração após a correção dos rios.)
 
 ### Resultados
 
