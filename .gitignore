@@ -3,3 +3,6 @@ build/
 
 # Grafos completos (~17 MB cada); regeneráveis e idênticos via scripts/baseline-fig11.sh
 results/**/*_eden.svg
+
+# Cache do Python (scripts/drainage.py é importado por scripts/article_assets.py)
+__pycache__/
