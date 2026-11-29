@@ -25,7 +25,8 @@ MOUTH_ZONE_M = 30   # "chegou à foz": terminou num nó da costa a até 30 m da 
 STREAM_MIN = 30     # rede de canais: nós que recebem a água de pelo menos 30 nós (~1% do terreno)
 
 
-def run_drainage(run_dir):
+def flow(run_dir):
+    """Escoamento de uma execução: (nós, posições, costa, destino da água, área drenada, nós a montante, rio)."""
     nodes = {int(r['id']): r for r in csv.DictReader(open(run_dir / 'nodes.csv'))}
     neigh = {i: [] for i in nodes}
     for r in csv.DictReader(open(run_dir / 'edges.csv')):
@@ -35,8 +36,6 @@ def run_drainage(run_dir):
     rank = {i: float(r['rank']) for i, r in nodes.items()}
     pos = {i: (float(r['x']), float(r['y'])) for i, r in nodes.items()}
     coast = {i for i, r in nodes.items() if r['coast'] == '1'}
-    land = len(nodes) - len(coast)
-
     down = {}
     for i in nodes:
         if i in coast:
@@ -45,14 +44,21 @@ def run_drainage(run_dir):
         if rank[j] >= rank[i]:
             sys.exit(f'{run_dir}: nó {i} sem vizinho mais baixo; a regra de escoamento não se aplica')
         down[i] = j
-
-    # Área drenada (em nós; o grafo é uniforme, então cada nó representa ~a mesma área)
-    # e ordem de Strahler, processando do mais alto para o mais baixo.
     acc = {i: 1 for i in nodes}
     upstream = {i: [] for i in nodes}
     for i in sorted(down, key=lambda k: -rank[k]):
         acc[down[i]] += acc[i]
         upstream[down[i]].append(i)
+    river = sorted((i for i, r in nodes.items() if r['river_index'] != '-1'), key=lambda i: int(nodes[i]['river_index']))
+    return nodes, pos, coast, down, acc, upstream, river
+
+
+def run_drainage(run_dir):
+    # Área drenada (em nós; o grafo é uniforme, então cada nó representa ~a mesma área)
+    # e ordem de Strahler, processando do mais alto para o mais baixo.
+    nodes, pos, coast, down, acc, upstream, river = flow(run_dir)
+    rank = {i: float(r['rank']) for i, r in nodes.items()}
+    land = len(nodes) - len(coast)
     strahler = {}
     for i in sorted(nodes, key=lambda k: -rank[k]):
         ups = [strahler[u] for u in upstream[i] if acc[u] >= STREAM_MIN]
@@ -67,7 +73,6 @@ def run_drainage(run_dir):
     m = {'mode': run_dir.parent.name, 'seed': int(run_dir.name.split('-')[1]), 'land_nodes': land,
          'stream_nodes_pct': 100.0 * sum(1 for i in nodes if i not in coast and acc[i] >= STREAM_MIN) / land}
 
-    river = sorted((i for i, r in nodes.items() if r['river_index'] != '-1'), key=lambda i: int(nodes[i]['river_index']))
     if river:
         river_set = set(river)
         mouth = river[0]
