@@ -118,5 +118,68 @@ depends = ["report-setup"]
 run = ".venv/bin/python scripts/build_review_report.py"
 
 [tasks.artigo]
-description = "Compila manuscrito acadêmico para revisão; requer Pandoc e Tectonic"
+description = "Compila o artigo (paper/artigo.md); requer Pandoc e Tectonic ou latexmk"
 run = "python3 -B scripts/build_article.py"
+
+# --- Experimentos de drenagem 1 a 12 (docs/experimentos-drenagem.md) ---
+# Todos usam o executável em build-experimentos/ (código com --seed-band).
+
+[tasks.setup-experimentos]
+description = "Compila o código atual (com --seed-band) em build-experimentos/, sem tocar em build/"
+run = "APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh"
+
+[tasks.exp-band]
+description = "Faixas e pentes no traçado original (exps. 2, 3, 5, 7, 9, 12); VARIANTS e PROFILES [sementes]"
+run = "bash scripts/experiment-band.sh"
+
+[tasks.exp-rivers]
+description = "Condições nos 5 rios gerados (exps. 6, 8, 9, 12); CONDITIONS [sementes]"
+run = "bash scripts/experiment-rivers.sh"
+
+[tasks.exp-confirm]
+description = "Condições no segundo traçado (exps. 4, 8, 9, 12); CONDITIONS [sementes]"
+run = "bash scripts/experiment-confirm.sh"
+
+[tasks.make-rivers]
+description = "Gera os 5 rios do exp. 6 numa pasta (recusa sobrescrever experiments/rivers/)"
+run = "python3 -B scripts/make_rivers.py"
+
+[tasks.repro-check]
+description = "Reprodução rápida (~1 min): semente 239 de uma variante de cada experimento, nó a nó"
+run = "bash scripts/repro-experimentos.sh verificar"
+
+[tasks.repro-full]
+description = "Refaz todos os experimentos de drenagem (~1 h; sobrescreve results/)"
+run = "bash scripts/repro-experimentos.sh completo"
+
+[tasks.verify-runs]
+description = "Regenera as 395 execuções a partir do run_info e compara nó a nó (10-20 min); -j N"
+run = "python3 -B scripts/verify_runs.py"
+
+[tasks.export-fields]
+description = "Exporta field.bin das execuções que não têm (confere os nós antes); -j N"
+run = "python3 -B scripts/export_fields.py"
+
+[tasks.field-drainage]
+description = "Drenagem no terreno interpolado (exp. 10): results/summary/drenagem-campo.*"
+run = "python3 -B scripts/field_drainage.py"
+
+[tasks.criterion-field]
+description = "Critério no terreno (exp. 11): results/summary/criterio-campo.md"
+run = "python3 -B scripts/criterion_field.py"
+
+[tasks.incision]
+description = "Mecanismo da saturação do entalhe (exp. 1)"
+run = "python3 -B scripts/incision_depth.py results/experiment-delay/perfil-baixo && python3 -B scripts/incision_ceiling.py results/experiment-delay/perfil-baixo channel-dnever channel-d2"
+
+[tasks.rivers-summary]
+description = "Visão geral dos rios gerados: results/summary/rios.md"
+run = "python3 -B scripts/rivers_summary.py"
+
+[tasks.experiments-figure]
+description = "Figuras de síntese: results/summary/troca-experimentos.svg e tracados.svg"
+run = "python3 -B scripts/experiments_figure.py"
+
+[tasks.artigo-v2]
+description = "Peças (paper/gerado-v2/) e PDF do artigo v2; requer Pandoc e latexmk"
+run = "python3 -B scripts/article_assets_v2.py && python3 -B scripts/build_article_v2.py"

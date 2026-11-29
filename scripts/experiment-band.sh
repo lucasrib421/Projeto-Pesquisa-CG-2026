@@ -4,11 +4,18 @@
 #   faixa-60-100-n0: faixa a 60-100 m do traçado, na caixa do leito
 # A comparação direta é com channel-d2 e o controle de results/experiment-delay (mesmas sementes).
 # Saída em results/experiment-band/perfil-<perfil>/<variante>/seed-<n>/; no final roda scripts/analysis.sh.
-# Precisa do AppIso compilado com a opção --seed-band (código atual; ver APPISO_BUILD_SUBDIR em run.sh).
+# Precisa do AppIso compilado com a opção --seed-band (código atual, em build-experimentos/).
 # Uso: bash scripts/experiment-band.sh [sementes...]   (padrão: 239 240 241 242 243)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Mesmo executável de repro-experimentos.sh, verify_runs.py e export_fields.py: build-experimentos/
+# (compilado com: APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh). Outra pasta: defina APPISO_BUILD_SUBDIR.
+export APPISO_BUILD_SUBDIR="${APPISO_BUILD_SUBDIR:-build-experimentos}"
+if [ ! -x "$REPO_DIR/$APPISO_BUILD_SUBDIR/AppIso" ]; then
+    echo "ERRO: $APPISO_BUILD_SUBDIR/AppIso não encontrado. Rode: APPISO_BUILD_SUBDIR=$APPISO_BUILD_SUBDIR bash scripts/setup.sh" >&2
+    exit 1
+fi
 if [ $# -gt 0 ]; then SEEDS=("$@"); else SEEDS=(239 240 241 242 243); fi
 PROFILES=(${PROFILES:-baixo terreno})
 # Variantes como "rótulo:interno,externo,deslocamento[,espaçamento]". Experimento 3 (pente):

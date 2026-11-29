@@ -82,12 +82,14 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
    ```bash
    APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh
    ```
-2. **Conferir a reprodução.** Há duas formas; nenhuma altera `results/`.
+   Todos os scripts dos experimentos usam `build-experimentos/` por padrão (outra pasta: defina `APPISO_BUILD_SUBDIR`). Com o `mise`, cada passo abaixo também é uma tarefa (`mise run setup-experimentos`, `repro-check`, `verify-runs`, `field-drainage`…; ver `mise.toml`).
+2. **Testes rápidos** (cerca de 20 s, sem Qt e sem compilar): `python3 -m unittest discover -s tests`. São 52 testes; 12 conferem os experimentos (drenagem no terreno em campos sintéticos, regra sem poças nas execuções gravadas, gerador dos rios). Ver a tabela no README, seção "Experimentos para melhorar a drenagem".
+3. **Conferir a reprodução.** Há duas formas; nenhuma altera `results/`.
    - **Rápida** (cerca de 1 min): gera de novo a semente 239 de uma variante de cada experimento e compara `nodes.csv`, nó a nó, com `results/`.
      ```bash
      bash scripts/repro-experimentos.sh verificar
      ```
-     Resultado esperado: `idêntico` nas 14 linhas (8 dos experimentos 1 a 5, 3 do 6 e 1 de cada um dos experimentos 7, 8 e 9) e "Reprodução conferida".
+     Resultado esperado: `idêntico` nas 15 linhas (8 dos experimentos 1 a 5, 3 do 6 e 1 de cada um dos experimentos 7, 8, 9 e 12) e "Reprodução conferida". Conferido em 29/11/2026, depois de padronizar a pasta `build-experimentos/` nos scripts: 15 de 15.
    - **Completa** (de 10 a 20 min, com 4 execuções em paralelo): gera de novo **todas** as execuções dos experimentos de drenagem, com os argumentos reconstruídos do `run_info.txt` de cada uma, e compara todas. São 325 execuções com o experimento 9.
      ```bash
      python3 scripts/verify_runs.py -j 4
@@ -97,21 +99,21 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
      - 325 de 325 depois do experimento 9;
      - 395 de 395 depois do experimento 12.
    - Conferidas em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. As execuções do experimento 1 tinham sido geradas com o executável anterior (`build/`), e o executável novo as reproduz idênticas.
-3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 395 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 55 min, mais a drenagem no terreno. ❓ O tempo total não foi medido de uma vez.
+4. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 395 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 55 min, mais a drenagem no terreno. ❓ O tempo total não foi medido de uma vez.
    ```bash
    bash scripts/repro-experimentos.sh completo
    ```
-4. **Refazer só a análise** a partir dos resultados existentes (cerca de 30 s; não muda nenhum arquivo se os resultados forem os mesmos, conferido em 29/11/2026):
+5. **Refazer só a análise** a partir dos resultados existentes (cerca de 30 s; não muda nenhum arquivo se os resultados forem os mesmos, conferido em 29/11/2026):
    ```bash
    bash scripts/analysis.sh
    ```
-5. **Ler os resultados:**
+6. **Ler os resultados:**
    - tabelas com o critério: `results/summary/perfil-baixo.md`, `perfil-terreno.md`, `perfil-baixo-experiment-confirm.md` (segundo traçado) e `perfil-rio-<k>-experiment-rivers.md` (rios do experimento 6);
    - visão geral dos 5 rios: `results/summary/rios.md` (`python3 scripts/rivers_summary.py`);
    - mecanismo da saturação (exp. 1): `python3 scripts/incision_depth.py results/experiment-delay/perfil-baixo` e `python3 scripts/incision_ceiling.py results/experiment-delay/perfil-baixo channel-dnever channel-d2`;
    - mapas de drenagem: `results/<experimento>/perfil-<perfil>/<variante>/seed-<n>/drainage.svg` (abrir no navegador, junto do `terrain.png` da mesma pasta);
    - figuras de síntese: `results/summary/troca-experimentos.svg` e `results/summary/tracados.svg` (`python3 scripts/experiments_figure.py`; o `analysis.sh` já as gera).
-6. **Conferir o gerador dos rios do experimento 6.** O `make_rivers.py` recusa sobrescrever `experiments/rivers/`, mas aceita uma pasta de saída. Gere numa pasta temporária e compare os hashes dos CSV e dos mapas P com `experiments/rivers/manifest.json`:
+7. **Conferir o gerador dos rios do experimento 6.** O `make_rivers.py` recusa sobrescrever `experiments/rivers/`, mas aceita uma pasta de saída. Gere numa pasta temporária e compare os hashes dos CSV e dos mapas P com `experiments/rivers/manifest.json`:
    ```bash
    python3 scripts/make_rivers.py /tmp/rios-conferir
    ```

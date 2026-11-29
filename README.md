@@ -49,10 +49,11 @@ scripts/
   build_article.py compila paper/artigo.md (Pandoc + Tectonic)
   article_assets_v2.py, build_article_v2.py  peças (paper/gerado-v2/) e compilação do artigo v2 (paper/artigo-v2.md)
   launch.sh, project.sh  entrada única para compilar, gerar e analisar (usada pelos scripts acima)
-  experiment-band.sh     experimentos 2, 3 e 5 de drenagem: faixa de margem semeada e pente (--seed-band)
-  experiment-confirm.sh  experimento 4: segundo traçado, com a própria referência
+  experiment-band.sh     experimentos 2, 3, 5, 7, 9 e 12 de drenagem: faixas e pentes (--seed-band)
+  experiment-confirm.sh  experimentos 4, 8, 9 e 12 no segundo traçado, com a própria referência
   make_rivers.py         gera e congela os 5 rios do experimento 6 (experiments/rivers/)
-  experiment-rivers.sh   experimento 6: as variantes nos 5 rios; rivers_summary.py faz a visão geral
+  experiment-rivers.sh   experimentos 6, 8, 9 e 12 nos 5 rios; rivers_summary.py faz a visão geral
+  experiments_figure.py  figuras de síntese dos experimentos (troca-experimentos.svg, tracados.svg)
   repro-experimentos.sh  confere (verificar) ou refaz (completo) os experimentos de drenagem
   verify_runs.py         refaz todas as execuções dos experimentos de drenagem numa pasta temporária e compara nó a nó
   export_fields.py       acrescenta o terreno interpolado (field.bin) a execuções antigas, conferindo os nós antes
@@ -67,7 +68,7 @@ artifacts/       relatórios do estudo no terreno reconstruído (E0–E6), audit
 experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis; confirm/: 2.º traçado)
 tests/           regressões leves (python3 -m unittest discover -s tests)
 results/         resultados dos experimentos
-build/           saída da compilação (não versionada)
+build/           saída da compilação (não versionada); build-experimentos/ = executável dos experimentos de drenagem
 ```
 
 ## Dependências
@@ -284,7 +285,7 @@ A operação com `mise` (`mise.toml`) é opcional: cada tarefa chama um script d
 
 ## Experimentos para melhorar a drenagem
 
-Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não fazem parte do artigo entregue. O registro completo está em [docs/experimentos-drenagem.md](docs/experimentos-drenagem.md): previsões antes de rodar, resultados, conferência nas imagens e como reproduzir.
+Feitos depois do artigo v1, na branch `experimentos-drenagem`, e base do [artigo v2](paper/artigo-v2.md); o artigo v1 (`paper/artigo.md`) não os usa. O registro completo está em [docs/experimentos-drenagem.md](docs/experimentos-drenagem.md): previsões antes de rodar, resultados, conferência nas imagens e como reproduzir.
 
 | # | O que testou | Resultado principal (perfil baixo) |
 |---|---|---|
@@ -302,10 +303,23 @@ Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não faze
 | 12 | Pentes com corredores largos (40 m a cada 100 m) | Não resolvem: duplo largo passa em 0 de 7 (entalhe cai para 15–28%) |
 
 ```bash
+python3 -m unittest discover -s tests                            # ~20 s, sem Qt: 52 testes (12 dos experimentos)
 APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band
 bash scripts/repro-experimentos.sh verificar                     # ~1 min: refaz a semente 239 de cada variante e compara
 python3 scripts/verify_runs.py -j 4                              # 10-20 min: refaz todas as execuções (395) e compara
 ```
+
+Todos os scripts dos experimentos usam o executável em `build-experimentos/` (outra pasta: defina `APPISO_BUILD_SUBDIR`). O `build/` continua com o executável das execuções publicadas antes, e o `build-integracao/`, citado no [estudo no terreno reconstruído](#estudo-no-terreno-reconstruído), é a mesma compilação feita na branch do PR; nesta branch, qualquer uma das duas compiladas a partir do código atual tem o `--seed-band`.
+
+Com o `mise`, os mesmos comandos são tarefas (`mise run test`, `mise run setup-experimentos`, `mise run repro-check`, `mise run verify-runs`, `mise run field-drainage`, `mise run artigo-v2`…; lista em `mise.toml`). Cada tarefa só chama o script correspondente.
+
+Testes dos experimentos (em `tests/`, rodam junto com os 40 anteriores):
+
+| Arquivo | O que confere |
+|---|---|
+| `test_field_drainage.py` | Drenagem no terreno em campos sintéticos: depressão preenchida, toda a terra chega ao mar descendo, a borda da caixa não é saída, ponto de costa com mar mais alto escoa para o mar, e a bacia de um vale e de um plano |
+| `test_seed_bands.py` | Regra sem poças nas execuções gravadas: com corredores, todo nó semeado tem vizinho mais baixo e não há poças; as faixas soltas do experimento 2 são o controle negativo (o teste precisa achar as poças delas) |
+| `test_make_rivers.py` | A projeção do gerador aceita o traçado original e o segundo nas 5 sementes e recusa um traçado que entra no mar; regenerar os 5 rios dá os hashes do manifesto (~15 s) |
 
 ## Arquivos do artigo
 
@@ -422,7 +436,7 @@ git diff original -- contours/
 | Codex (OpenAI) | Na branch `docs/viabilidade-curso-dagua`: instrumentação (guardas, exportação do terreno, diagnósticos), bancadas, análise dos dados e redação do artigo candidato | Verificadores e testes da própria branch; nesta integração, reprodução idêntica das execuções publicadas e 40 testes executados |
 | Claude Code | Integração das duas frentes nesta branch (seleção das partes, junção do README e do `.gitignore`) | Compilação, comparação nó a nó com as execuções publicadas, testes e `analysis.sh` sem mudança de números |
 | Claude Code | Rascunho da seção de drenagem no artigo (método, resultados, discussão), passagem do artigo para o modelo oficial da disciplina (reorganização nas seções do modelo, resumo em inglês, equações, listagens, trabalhos relacionados) e adaptação do `build_article.py` ao `latexmk` | Números do texto vêm de macros geradas dos resultados; PDF compilado e conferido página a página; texto a revisar pela equipe |
-| Claude Code | Experimentos de drenagem (branch `experimentos-drenagem`): propostas de desenho, opção `--seed-band` em C++, scripts de execução, análise e reprodução, e o registro em `docs/experimentos-drenagem.md` | Escolha de cada experimento e do critério revisado pela equipe; previsões commitadas antes de rodar; regressão nó a nó sem a opção; mapas de drenagem conferidos contra as imagens; reprodução verificada (`repro-experimentos.sh verificar`) |
+| Claude Code | Experimentos de drenagem (branch `experimentos-drenagem`): propostas de desenho, opção `--seed-band` em C++, scripts de execução, análise e reprodução, testes em `tests/` (`test_field_drainage.py`, `test_seed_bands.py`, `test_make_rivers.py`), tarefas no `mise.toml` e o registro em `docs/experimentos-drenagem.md` | Escolha de cada experimento e do critério revisado pela equipe; previsões commitadas antes de rodar; regressão nó a nó sem a opção; mapas de drenagem conferidos contra as imagens; reprodução verificada (`repro-experimentos.sh verificar`) |
 | Claude Code | Rascunho do artigo v2 (`paper/artigo-v2.md`) e scripts das peças e da compilação (`article_assets_v2.py`, `build_article_v2.py`) | Números, tabelas e figuras gerados dos resultados e conferidos contra `docs/experimentos-drenagem.md` e `criterio-campo.md`; referência nova conferida no Crossref; PDF conferido página a página; texto a revisar pela equipe |
 | NotebookLM (Google) | Organização e estudo do artigo | Conferência com o texto do artigo |
 

@@ -2,11 +2,18 @@
 # Experimento 4: confirmação no segundo traçado (experiments/confirm, congelado pelo estudo do colega).
 # Condições: controle, referência (mapa P do segundo traçado), canal D = 2 e pente-60-100-n0.
 # Saída em results/experiment-confirm/perfil-baixo/<condição>/seed-<n>/; no final roda scripts/analysis.sh.
-# Precisa do AppIso com --seed-band (código atual; ver APPISO_BUILD_SUBDIR em run.sh).
+# Precisa do AppIso com --seed-band (código atual, em build-experimentos/).
 # Uso: bash scripts/experiment-confirm.sh [sementes...]   (padrão: 239 240 241 242 243)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Mesmo executável de repro-experimentos.sh, verify_runs.py e export_fields.py: build-experimentos/
+# (compilado com: APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh). Outra pasta: defina APPISO_BUILD_SUBDIR.
+export APPISO_BUILD_SUBDIR="${APPISO_BUILD_SUBDIR:-build-experimentos}"
+if [ ! -x "$REPO_DIR/$APPISO_BUILD_SUBDIR/AppIso" ]; then
+    echo "ERRO: $APPISO_BUILD_SUBDIR/AppIso não encontrado. Rode: APPISO_BUILD_SUBDIR=$APPISO_BUILD_SUBDIR bash scripts/setup.sh" >&2
+    exit 1
+fi
 if [ $# -gt 0 ]; then SEEDS=("$@"); else SEEDS=(239 240 241 242 243); fi
 
 # Os insumos precisam ser os congelados (hashes do manifesto)

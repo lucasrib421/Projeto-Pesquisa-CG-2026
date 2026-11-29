@@ -2,12 +2,19 @@
 # Experimento 6: as variantes em 5 rios gerados por regra (experiments/rivers, congelados por make_rivers.py).
 # Condições por rio: controle, referência (mapa P do rio), canal D = 2, pente B e pente +2.
 # Saída em results/experiment-rivers/perfil-rio-<k>/<condição>/seed-<n>/; no final roda scripts/analysis.sh.
-# Precisa do AppIso com --seed-band (código atual; ver APPISO_BUILD_SUBDIR em run.sh).
+# Precisa do AppIso com --seed-band (código atual, em build-experimentos/).
 # Uso: bash scripts/experiment-rivers.sh [sementes...]   (padrão: 239 240 241 242 243)
 #      RIVERS="rio-1 rio-3" bash scripts/experiment-rivers.sh   (só alguns rios)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Mesmo executável de repro-experimentos.sh, verify_runs.py e export_fields.py: build-experimentos/
+# (compilado com: APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh). Outra pasta: defina APPISO_BUILD_SUBDIR.
+export APPISO_BUILD_SUBDIR="${APPISO_BUILD_SUBDIR:-build-experimentos}"
+if [ ! -x "$REPO_DIR/$APPISO_BUILD_SUBDIR/AppIso" ]; then
+    echo "ERRO: $APPISO_BUILD_SUBDIR/AppIso não encontrado. Rode: APPISO_BUILD_SUBDIR=$APPISO_BUILD_SUBDIR bash scripts/setup.sh" >&2
+    exit 1
+fi
 if [ $# -gt 0 ]; then SEEDS=("$@"); else SEEDS=(239 240 241 242 243); fi
 RIVERS=(${RIVERS:-rio-1 rio-2 rio-3 rio-4 rio-5})
 

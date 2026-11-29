@@ -57,10 +57,12 @@ def mask_near(f, poly, radius):
     return out
 
 
-def analyse(run_dir, want_svg=False):
-    f = FieldData(run_dir)
-    nx, ny, z0 = f.nx, f.ny, f.values
-    land = f.land
+def fill_and_route(nx, ny, dx, dy, z0, land):
+    """Núcleo da drenagem no campo, sem arquivos (testado em tests/test_field_drainage.py).
+
+    z0: alturas em ordem de linha (c = j*nx + i); land: 1 para terra, 0 para mar.
+    Devolve (z preenchido, receptor D8 de cada ponto, acumulação, pontos de terra do mais baixo ao mais alto,
+    quantos pontos estavam em depressões)."""
     n = nx * ny
     lo, hi = min(z0), max(z0)
     eps = 1e-6 * (hi - lo)
@@ -91,10 +93,9 @@ def analyse(run_dir, want_svg=False):
                         z[m] = zc + eps
                         filled_count += z0[m] < z[m] - eps * 0.5
                     heapq.heappush(heap, (z[m], m))
-    land_n = sum(land)
     # D8
     rec = [-1] * n
-    dist = {(di, dj): math.hypot(di * f.dx, dj * f.dy) for di, dj in NB}
+    dist = {(di, dj): math.hypot(di * dx, dj * dy) for di, dj in NB}
     for c in range(n):
         if not land[c]:
             continue
@@ -120,15 +121,30 @@ def analyse(run_dir, want_svg=False):
         r = rec[c]
         if r >= 0 and land[r]:
             acc[r] += acc[c]
-    poly = bed_polyline(run_dir)
-    river = mask_near(f, poly, RIVER_M) & {c for c in range(n) if land[c]}
-    near = mask_near(f, poly, NEAR_M)
-    # bacia: chega ao rio antes do mar (processa do mais baixo ao mais alto: o receptor já está decidido)
-    reach = bytearray(n)
+    return z, rec, acc, order, filled_count
+
+
+def basin_cells(order, rec, land, river):
+    """Pontos de terra cujo caminho passa pelo rio antes do mar (do mais baixo ao mais alto: o receptor já está
+    decidido quando o ponto é visitado)."""
+    reach = bytearray(len(rec))
     for c in order:
         r = rec[c]
         reach[c] = 1 if c in river else (reach[r] if r >= 0 and land[r] else 0)
-    basin = 100.0 * sum(reach[c] for c in order) / land_n
+    return {c for c in order if reach[c]}
+
+
+def analyse(run_dir, want_svg=False):
+    f = FieldData(run_dir)
+    nx, ny = f.nx, f.ny
+    land = f.land
+    n = nx * ny
+    z, rec, acc, order, filled_count = fill_and_route(nx, ny, f.dx, f.dy, f.values, land)
+    land_n = sum(land)
+    poly = bed_polyline(run_dir)
+    river = mask_near(f, poly, RIVER_M) & {c for c in range(n) if land[c]}
+    near = mask_near(f, poly, NEAR_M)
+    basin = 100.0 * len(basin_cells(order, rec, land, river)) / land_n
     on_trace = []
     for c in river:
         k, steps, inside = c, 0, 0
