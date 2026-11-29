@@ -86,4 +86,38 @@ Rodada: 50 execuções (5 atrasos × 2 perfis × 5 sementes) com `DELAYS='0.25 0
 
 ## Experimento 2: canal com margem semeada
 
-(a definir depois do experimento 1)
+### Desenho (fixado antes de rodar; sem ajuste depois de ver os resultados)
+
+O leito continua como no canal D = 2 (reservado, cota pedida, liberado 2 níveis depois). Acrescenta-se uma **faixa de margem**: os nós fora da costa e fora do leito cuja distância ao traçado está em um intervalo fixo.
+- Os nós da faixa são reservados como o leito.
+- Cada um recebe como alvo a caixa do histograma do ponto mais próximo do traçado, mais um deslocamento de caixas.
+- Quando o crescimento atinge o alvo, o nó **entra na frente na hora**, sem atraso. A ideia é que o terreno passe a crescer da faixa para fora, com as encostas inclinadas para o rio.
+
+| Variante | Faixa (distância ao traçado) | Alvo da faixa | Ideia |
+|---|---|---|---|
+| A (`faixa-20-40-n1`) | 20 a 40 m | caixa do leito + 1 | "Segundo rio" um degrau acima do leito, colado às margens medidas |
+| B (`faixa-60-100-n0`) | 60 a 100 m | caixa do leito | Vale largo fora da zona medida, como o mapa P da referência |
+
+Opção na linha de comando: `--seed-band interno,externo,deslocamento` (ex.: `20,40,1`), só no modo `channel`. Sem a opção, o programa se comporta como antes. Isso é conferido comparando nó a nó com as execuções publicadas antes de rodar a bancada.
+
+Rodada: A e B, com D = 2, perfis baixo e terreno, sementes 239–243 (20 execuções). A comparação direta é com o canal D = 2 das mesmas sementes. O critério de drenagem é o mesmo do artigo.
+
+### Previsões (registradas antes de implementar e rodar)
+
+**Variante A (20–40 m, +1 caixa):**
+- **Entalhe:** a faixa fica exatamente 1 nível acima do leito, e a parte de 40–60 m nasce da faixa, então tem altura maior ou igual. A média das margens deve ficar a pelo menos 1 nível do leito na maior parte do rio. Previsão: **70 a 90%**, perfil baixo. O risco é o limiar: com exatamente 1 nível de diferença, qualquer margem abaixo derruba o nó.
+- **Bacia:** sobe em relação a D = 2 (32,7%), porque as encostas além da faixa passam a nascer dela. Risco principal: a água pode chegar à faixa e correr **ao longo dela**, em paralelo ao leito, até a costa perto da foz, sem passar pelo leito. Isso acontece se a faixa de 0–20 m entre a faixa e o leito tiver senhas maiores que as da faixa. Previsão: **entre 32,7 e 52,8%**, sem alcançar a referência.
+- **Critério:** **não passa** (bacia abaixo da referência).
+
+**Variante B (60–100 m, mesma caixa do leito):**
+- **Entalhe:** cai em relação a D = 2. A faixa externa, na altura do leito, faz parte da zona de 40–60 m nascer dela com cotas baixas e rebaixa a média das margens. Previsão: **40 a 80%**.
+- **Bacia:** pode subir pouco ou até cair. A faixa forma duas linhas baixas paralelas ao rio, a cerca de 80 m de cada lado, que tendem a drenar sozinhas até a costa. Previsão: **25 a 45%**.
+- **Critério:** **não passa**.
+
+**Perfil terreno:** as mesmas direções, com efeitos menores, porque o leito pedido fica só cerca de 1 nível abaixo do terreno natural.
+
+**Hipótese de mecanismo testada:** a bacia de D = 2 é pequena porque nada faz o terreno ao redor crescer **a partir do rio** depois do entalhe. Se A aumentar a bacia mantendo o entalhe, a hipótese ganha força. Se a bacia não subir, a água está escapando por outro caminho (por exemplo, pela própria faixa), e os mapas de drenagem devem mostrar onde.
+
+### Resultados
+
+(preenchido depois de rodar)
