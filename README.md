@@ -38,6 +38,8 @@ scripts/
   drainage.py    drenagem de cada execução (para onde a água escorre) e mapa drainage.svg
   summary.py     tabela consolidada (forma + drenagem), critério de validação e figura da troca
   site_page.py   gera index.html, a página de resultados (GitHub Pages)
+  article_assets.py  gera números, tabelas e figuras do artigo (artigo/gerado/)
+artigo/          artigo em LaTeX: referencias.bib e gerado/ (arquivos gerados pelos scripts)
 experiments/     entradas dos experimentos (traçado do rio em CSV, três perfis)
 results/         resultados dos experimentos
 build/           saída da compilação (não versionada)
@@ -52,6 +54,16 @@ sudo apt install build-essential cmake ninja-build pkg-config libglew-dev qt6-ba
 ```
 
 O programa usa OpenGL 4.5 ou superior (compute shaders). Para conferir a versão disponível, use `glxinfo -B` (pacote `mesa-utils`).
+
+### Hardware dos experimentos
+
+| Item | Configuração |
+|---|---|
+| Processador | AMD Ryzen 7 5700X, 8 núcleos (3,40 GHz) |
+| Placa de vídeo | AMD Radeon RX 9060 XT (OpenGL 4.6 via `GALLIUM_DRIVER=d3d12`) |
+| Sistema | Windows 11 com WSL2 (Ubuntu 26.04) |
+
+O crescimento (Open Eden Growth) e todas as métricas rodam na CPU; a placa de vídeo só é usada para exibir o terreno. Os tempos reportados (`ms_growth` em `run_info.txt`) dependem do processador.
 
 ## Compilar e executar
 
@@ -209,6 +221,25 @@ Cuidados com estas métricas:
 - "Água chega à foz", área drenada e Strahler na foz são frágeis: toda a água do leito sai por um único caminho final, então cada execução vira um "sim ou não" que depende da tolerância de 30 m (na baseline, semente 239, a água desce pelo rio inteiro e desemboca ~70 m ao lado da foz desenhada). Aparecem nas tabelas, mas não entram no critério.
 - A drenagem é medida no grafo (12 alturas), não no terreno interpolado.
 
+## Arquivos do artigo
+
+Os números, tabelas e figuras do artigo são gerados a partir dos resultados, para que o texto não tenha números digitados à mão:
+
+```bash
+python3 scripts/summary.py baixo
+python3 scripts/article_assets.py
+```
+
+| Arquivo em `artigo/gerado/` | Conteúdo |
+|---|---|
+| `numeros.tex` | Macros com os números citados no texto (ex.: `\BaciaDdois` = 32,7) |
+| `tab-resultados.tex` | Tabela principal (perfil baixo): forma do vale e drenagem por variante |
+| `tab-criterio.tex` | Critério de validação: diferença para a baseline e veredito |
+| `fig-troca.tex` | Figura da troca entre leito entalhado e bacia do rio (TikZ) |
+| `fig-drenagem-<variante>.tex` | Terreno com a rede de drenagem e o rio desenhado (TikZ sobre `terreno-<variante>.png`), semente 239 |
+
+No documento: `\usepackage{booktabs,graphicx,tikz}` e `\input{gerado/numeros}`. As figuras usam `\figw` (largura) e `\geradodir` (pasta dos PNG), que podem ser redefinidos antes de cada `\input`. A bibliografia está em `artigo/referencias.bib`, com metadados conferidos no Crossref.
+
 ## Dicionário de métricas
 
 Como ler as comparações: porcentagens são comparadas em **pontos percentuais** (p.p.), a diferença direta entre as duas porcentagens (de 52,8% para 32,7% = −20,1 p.p.). A **variação relativa** (−38%) aparece só no texto. Toda comparação é **pareada**: cada execução é comparada com o controle ou a baseline da mesma semente aleatória. Alturas são normalizadas em [0, 1]; um nível de altura (caixa do histograma) vale ≈ 0,09.
@@ -281,6 +312,7 @@ git diff original -- contours/
 | Claude Code | Implementação da proposta (rio como semente), scripts do experimento e das métricas, página de comparação | Teste de fidelidade (modo `baseline` gera isolinhas idênticas às da Figura 11 original); execução com 5 sementes |
 | Claude Code | Variantes `control`, `channel` e espalhamento atrasado; métricas de forma do vale; análise dos resultados; material de estudo e relatório da implementação para o NotebookLM | Testes de sanidade byte a byte (`--spread-delay 0` idêntico à `reserve`; sem atraso idêntico ao `channel`); comparação das métricas com as imagens pela equipe, que identificou métricas enganosas depois corrigidas |
 | Claude Code | Script de drenagem (`drainage.py`), tabela consolidada e figura da troca (`summary.py`), dicionário de métricas e análise dos resultados | Critério de validação e métricas escolhidos pela equipe antes de rodar; mapas de drenagem conferidos contra as imagens do terreno (controle × baseline × canal) |
+| Claude Code | Arquivo de bibliografia e script dos arquivos do artigo (`article_assets.py`: números, tabelas e figuras em LaTeX) | Referências tiradas da lista do artigo base e conferidas no Crossref (DOI, volume, páginas); números do artigo conferidos contra o README e a tabela consolidada |
 | NotebookLM (Google) | Organização e estudo do artigo | Conferência com o texto do artigo |
 
 As decisões de projeto (escolha do problema, proposta, métricas) foram tomadas pela equipe.
