@@ -11,7 +11,7 @@ S="$REPO_DIR/scripts"
 RIVER_CSV="$REPO_DIR/experiments/river-fig11-perfil-alto.csv"  # traçado desenhado nas páginas
 
 profiles=()
-for exp in experiment-river experiment-delay experiment-band; do
+for exp in experiment-river experiment-delay experiment-band experiment-confirm; do
     root="$REPO_DIR/results/$exp"
     [ -d "$root" ] || continue
     for dir in "$root"/perfil-*/; do
@@ -22,13 +22,20 @@ for exp in experiment-river experiment-delay experiment-band; do
         python3 "$S/drainage.py" "$dir" > /dev/null
         profiles+=("$(basename "$dir" | sed 's/^perfil-//')")
     done
-    python3 "$S/compare_page.py" "$root" "$RIVER_CSV" > /dev/null
+    trace="$RIVER_CSV"
+    [ "$exp" = experiment-confirm ] && trace="$REPO_DIR/experiments/confirm/perfil-baixo.csv"  # segundo traçado
+    python3 "$S/compare_page.py" "$root" "$trace" > /dev/null
 done
 
 for p in $(printf '%s\n' "${profiles[@]}" | sort -u); do
     echo "=== tabela consolidada: perfil $p"
     python3 "$S/summary.py" "$p" > /dev/null
 done
+# Experimento 4: segundo traçado, com a própria referência (não se mistura às tabelas acima)
+if ls "$REPO_DIR"/results/experiment-confirm/perfil-baixo/*/seed-*/nodes.csv > /dev/null 2>&1; then
+    echo "=== tabela consolidada: segundo traçado"
+    python3 "$S/summary.py" baixo experiment-confirm > /dev/null
+fi
 
 echo "=== arquivos do artigo e página de resultados"
 python3 "$S/article_assets.py" > /dev/null

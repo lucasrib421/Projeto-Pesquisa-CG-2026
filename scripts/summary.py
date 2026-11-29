@@ -21,10 +21,19 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 PROFILE = sys.argv[1] if len(sys.argv) > 1 else 'baixo'
-ROOTS = [REPO / 'results' / 'experiment-river' / f'perfil-{PROFILE}',
-         REPO / 'results' / 'experiment-delay' / f'perfil-{PROFILE}',
-         REPO / 'results' / 'experiment-band' / f'perfil-{PROFILE}']  # experimento 2 (margem semeada)
-BASELINE_ROOT = REPO / 'results' / 'experiment-river' / 'perfil-baixo'  # baseline independe do perfil
+EXPERIMENT = sys.argv[2] if len(sys.argv) > 2 else None
+if EXPERIMENT:
+    # Experimento com referência própria (ex.: experiment-confirm, segundo traçado com o próprio mapa P):
+    # usa só a pasta dele, inclusive a baseline, e grava com o nome do experimento.
+    ROOTS = [REPO / 'results' / EXPERIMENT / f'perfil-{PROFILE}']
+    BASELINE_ROOT = ROOTS[0]
+    NAME = f'{PROFILE}-{EXPERIMENT}'
+else:
+    ROOTS = [REPO / 'results' / 'experiment-river' / f'perfil-{PROFILE}',
+             REPO / 'results' / 'experiment-delay' / f'perfil-{PROFILE}',
+             REPO / 'results' / 'experiment-band' / f'perfil-{PROFILE}']  # experimentos 2 e 3 (margem semeada)
+    BASELINE_ROOT = REPO / 'results' / 'experiment-river' / 'perfil-baixo'  # baseline independe do perfil
+    NAME = PROFILE
 OUT = REPO / 'results' / 'summary'
 
 # Variantes na ordem da tabela. channel-d0 (= reserve) e channel-dnever (= channel) são idênticas byte a
@@ -102,7 +111,7 @@ def main():
         return s.replace('.', ',') + (' p.p.' if sign and kind == 'pct' else '')
 
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / f'perfil-{PROFILE}.csv', 'w', newline='', encoding='utf-8') as f:
+    with open(OUT / f'perfil-{NAME}.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['variant', 'runs'] + [k for k, _, _ in METRICS] + [k + '_sd' for k, _, _ in METRICS])
         for mode, _ in present:
@@ -111,7 +120,7 @@ def main():
                        [f'{statistics.mean(v):.6f}' if v else '' for v in vals] +
                        [f'{statistics.stdev(v):.6f}' if len(v) > 1 else '' for v in vals])
 
-    md = [f'# Resumo consolidado: perfil {PROFILE}\n',
+    md = [f'# Resumo consolidado: perfil {NAME}\n',
           f'Média entre as sementes {", ".join(map(str, seeds))}. Alturas normalizadas em [0, 1] (um nível de altura ≈ 0,09). '
           'Diferenças pareadas por semente; porcentagens comparadas em pontos percentuais (p.p.). '
           'Definições no README (seção "Dicionário de métricas").\n',
@@ -162,8 +171,8 @@ def main():
         b = {k: mean('baseline', k) for k in CRITERION}
         md.append(f'| {label} | ' + ' | '.join(f'{100 * (mean(mode, k) / b[k] - 1):+.0f}%' for k in CRITERION) + ' |')
 
-    (OUT / f'perfil-{PROFILE}.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
-    (OUT / f'tradeoff-{PROFILE}.svg').write_text(tradeoff_svg(present, values), encoding='utf-8')
+    (OUT / f'perfil-{NAME}.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
+    (OUT / f'tradeoff-{NAME}.svg').write_text(tradeoff_svg(present, values), encoding='utf-8')
     print('\n'.join(md))
 
 
