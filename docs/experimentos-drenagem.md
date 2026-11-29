@@ -157,3 +157,35 @@ A hipótese de mecanismo não pôde ser testada como planejado: a faixa piorou a
 **Lição para o próximo desenho:** qualquer semente nova precisa estar **ligada a algo mais baixo** quando for ativada, como acontece com o leito. Caminhos possíveis, que ainda dependem de decisão:
 - ativar um nó da faixa só quando ele já tiver um vizinho com senha (sementes "ancoradas");
 - ligar a faixa ao leito por corredores transversais com alvos crescentes, do leito para a faixa.
+
+## Experimento 3: faixa ligada ao leito por corredores ("pente")
+
+### Desenho (fixado antes de implementar e rodar)
+
+Mesmas faixas do experimento 2 (A: 20–40 m, +1 caixa; B: 60–100 m, +0 caixa), mais **corredores transversais** que ligam o leito à faixa, como os dentes de um pente.
+
+1. **Corredores:** nós a menos de `interno` metros do traçado cuja posição ao longo do rio (comprimento de arco da projeção no traçado) fica a até 1 raio da discretização (≈ 6 m) de um múltiplo de **50 m**. São faixas estreitas, perpendiculares ao rio, a cada 50 m.
+2. **Alvo desejado:**
+   - faixa: caixa do leito no ponto mais próximo + deslocamento, como no experimento 2;
+   - corredor: interpolado entre a caixa do leito e a da faixa, proporcional à distância ao traçado (arredondado para baixo).
+3. **Regra que impede poças:** uma busca em largura parte dos nós do leito e percorre só os nós de corredor e de faixa vizinhos no grafo. Cada nó alcançado recebe como alvo o **maior** entre o alvo desejado e o alvo de quem o alcançou + 1 senha. Assim, todo nó semeado tem um vizinho com alvo estritamente menor, que é ativado antes e recebe senha menor. Nós de corredor ou de faixa **não alcançados** pela busca não são semeados e são contados.
+4. Corredor e faixa são reservados e entram na frente na hora, como no experimento 2. O leito continua com D = 2.
+
+Opção: `--seed-band interno,externo,deslocamento,espaçamento` (quarto valor = espaçamento dos corredores, em metros). Com `espaçamento = 0` ou sem o quarto valor, o comportamento é o do experimento 2. Antes de rodar, conferir que:
+- sem a opção, D = 2 continua idêntico ao publicado;
+- com `20,40,1` (sem corredores), a semente 239 reproduz a execução do experimento 2.
+
+Variantes: `pente-20-40-n1` (A + corredores) e `pente-60-100-n0` (B + corredores), D = 2, perfis baixo e terreno, sementes 239–243 (20 execuções).
+
+### Previsões (registradas antes de implementar e rodar)
+
+- **Poças: zero** nas duas variantes, por construção. Qualquer poça indica erro de implementação, não resultado.
+- **A + corredores (`pente-20-40-n1`):**
+  - Entalhe: continua baixo, **20 a 40%**. A faixa é a mesma do experimento 2 (margens a cerca de 1 nível, no limiar), e os corredores ficam a menos de 20 m do traçado, fora da zona usada pela medida.
+  - Bacia: sobe em relação a A sem corredores (21,8%) e a D = 2 (32,7%). A água que chega à faixa passa a escoar por ela até o corredor mais próximo e por ele até o leito. Previsão: **35 a 55%**.
+  - Critério: **provavelmente não passa** (bacia abaixo de 52,8%), mas é a primeira variante com chance.
+- **B + corredores (`pente-60-100-n0`):**
+  - Entalhe: **0 a 30%**. A região entre o leito e a faixa nasce da faixa e dos corredores, na caixa do leito.
+  - Bacia: sobe muito em relação a B (4,6%). O terreno fora da faixa nasce dela, como o vale do mapa P na referência, e a faixa drena pelos corredores até o leito. Previsão: **40 a 65%**.
+  - Critério: **pode passar.** A trava de entalhe exige só "maior ou igual ao da referência", que é 0%. Se passar, a leitura correta é que o critério aceita uma variante que capta como a referência mas sem entalhe: isso aponta uma fraqueza do critério, não uma solução para a troca.
+- **Perfil terreno:** as mesmas direções, com efeitos menores no entalhe.
