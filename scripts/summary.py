@@ -45,7 +45,8 @@ METRICS = [('nodes_without_lower_neighbour', 'Nós sem vizinho mais baixo', 'n')
            ('step', 'Degrau entre as margens', 'h'),
            ('path_on_trace_pct', 'Caminho da água sobre o rio (%)', 'pct'),
            ('river_on_stream_pct', 'Leito na rede de canais (%)', 'pct'),
-           ('river_basin_pct', 'Bacia do rio (% do terreno)', 'pct')]
+           ('river_basin_pct', 'Bacia do rio (% do terreno)', 'pct'),
+           ('pit_drained_pct', 'Terreno que drena para poças (%)', 'pct')]
 CRITERION = ['path_on_trace_pct', 'river_on_stream_pct', 'river_basin_pct']  # todas >= baseline
 
 

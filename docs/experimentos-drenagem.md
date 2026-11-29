@@ -118,6 +118,42 @@ Rodada: A e B, com D = 2, perfis baixo e terreno, sementes 239–243 (20 execuç
 
 **Hipótese de mecanismo testada:** a bacia de D = 2 é pequena porque nada faz o terreno ao redor crescer **a partir do rio** depois do entalhe. Se A aumentar a bacia mantendo o entalhe, a hipótese ganha força. Se a bacia não subir, a água está escapando por outro caminho (por exemplo, pela própria faixa), e os mapas de drenagem devem mostrar onde.
 
-### Resultados
+### Resultados (29/11/2026)
 
-(preenchido depois de rodar)
+Rodada: 20 execuções com `APPISO_BUILD_SUBDIR=build-experimentos bash scripts/experiment-band.sh`, código do commit `d108a89`. Antes da rodada, uma regressão confirmou que, sem a opção, D = 2 semente 239 sai idêntico ao publicado, nó a nó. Nenhuma ativação forçada. A faixa tem cerca de 110 nós em A e cerca de 245 em B.
+
+**Resultado não previsto: as faixas criaram poças.**
+
+| Variante | Poças por execução (sementes 239–243) | Todas na faixa? | Terreno que drena para poças (perfil baixo) |
+|---|---|---|---|
+| A (20–40 m, +1) | 17, 13, 22, 17, 19 | sim | 24,1% |
+| B (60–100 m, +0) | 43, 42, 42, 44, 48 | sim | 68,1% |
+
+Isso quebra a garantia do artigo-base: todo nó com um vizinho mais baixo, sem bacias endorreicas. Com isso, falha uma das travas do critério. O `drainage.py` passou a registrar as poças (a água para nelas) em vez de interromper a análise. Nas execuções sem poças, os valores não mudaram (conferido: 0 diferenças nas colunas existentes).
+
+**Previsão × resultado:**
+
+| Medida (perfil baixo) | D = 2 | A previsto | A real | B previsto | B real |
+|---|---|---|---|---|---|
+| Entalhe (%) | 85,9 | 70–90 | **26,3** ❌ | 40–80 | 40,3 ✅ (no limite) |
+| Bacia do rio (%) | 32,7 | 32,7–52,8 | **21,8** ❌ | 25–45 | **4,6** ❌ |
+| Passa no critério? | não | não | não ✅ (bacia e trava de poças) | não | não ✅ (bacia e trava de poças) |
+
+Perfil terreno:
+- **A:** entalhe 31,9% (D = 2: 36,7%), bacia 23,1% (D = 2: 23,3%), 15,3% do terreno drenando para poças.
+- **B:** entalhe 0,4%, bacia 4,6%, 59,5% do terreno drenando para poças.
+
+A hipótese de mecanismo não pôde ser testada como planejado: a faixa piorou a bacia em vez de melhorar, porque a água para nas poças antes de chegar ao rio.
+
+**Conferência nas imagens** (semente 239, perfil baixo; terreno + escoamento, faixa em laranja, poças em vermelho):
+- **A:** os afluentes do leste terminam nas poças da faixa, ao lado do rio, sem entrar nele.
+- **B:** a faixa em U, a 60–100 m, é uma fileira de poças que recolhe as encostas dos dois lados; quase nenhuma água chega ao rio.
+- **D = 2:** os afluentes chegam ao rio na parte de baixo.
+
+**Por que as poças aparecem (análise feita depois de rodar):** um nó da faixa recebe a senha quando o contador atinge o alvo dele. Se nesse momento nenhum vizinho tem senha ainda, ele fica com a senha **menor que a de todos os vizinhos**, ou seja, vira uma poça. O leito não tem esse problema por construção: é uma corrente que começa na costa e tem alvos crescentes da foz para a nascente, então o vizinho a jusante de cada nó do leito já tem senha menor. A faixa não está ligada a nada mais baixo. A garantia do artigo vale para um crescimento que **sempre parte de nós já definidos**. Qualquer semente isolada, ativada só pelo contador, pode quebrá-la.
+
+**Por que o entalhe de A caiu:** a faixa fixa as margens (20–40 m) exatamente 1 nível acima do leito, e a parte de 40–60 m nasce dela com senhas logo em seguida, ou seja, no mesmo nível. A média das margens fica em torno de 1 nível acima do leito, bem no limiar da medida. Basta um nó um pouco mais baixo para o leito deixar de contar como entalhado. Esse risco tinha sido apontado na previsão, mas o tamanho do efeito não.
+
+**Lição para o próximo desenho:** qualquer semente nova precisa estar **ligada a algo mais baixo** quando for ativada, como acontece com o leito. Caminhos possíveis, que ainda dependem de decisão:
+- ativar um nó da faixa só quando ele já tiver um vizinho com senha (sementes "ancoradas");
+- ligar a faixa ao leito por corredores transversais com alvos crescentes, do leito para a faixa.

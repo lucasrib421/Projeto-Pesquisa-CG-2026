@@ -37,13 +37,19 @@ def flow(run_dir):
     pos = {i: (float(r['x']), float(r['y'])) for i, r in nodes.items()}
     coast = {i for i, r in nodes.items() if r['coast'] == '1'}
     down = {}
+    pits = []
     for i in nodes:
         if i in coast:
             continue
         j = min(neigh[i], key=lambda k: rank[k])
         if rank[j] >= rank[i]:
-            sys.exit(f'{run_dir}: nó {i} sem vizinho mais baixo; a regra de escoamento não se aplica')
+            # Poça: nenhum vizinho mais baixo. Nos modos do artigo isso não acontece (garantia do grafo);
+            # quando acontece (ex.: faixa semeada do experimento 2), a água para ali e não chega à costa.
+            pits.append(i)
+            continue
         down[i] = j
+    if pits:
+        print(f'AVISO {run_dir}: {len(pits)} poças (nós sem vizinho mais baixo); a água para nelas', file=sys.stderr)
     acc = {i: 1 for i in nodes}
     upstream = {i: [] for i in nodes}
     for i in sorted(down, key=lambda k: -rank[k]):
@@ -70,8 +76,19 @@ def run_drainage(run_dir):
             top = max(ups)
             strahler[i] = top + 1 if ups.count(top) >= 2 else top
 
+    # Poças e a parte do terreno cuja água termina nelas (0 nos modos do artigo)
+    pits = [i for i in nodes if i not in coast and i not in down]
+    to_pit = 0
+    for i in nodes:
+        if i in coast:
+            continue
+        k = i
+        while k in down:
+            k = down[k]
+        to_pit += k not in coast
     m = {'mode': run_dir.parent.name, 'seed': int(run_dir.name.split('-')[1]), 'land_nodes': land,
-         'stream_nodes_pct': 100.0 * sum(1 for i in nodes if i not in coast and acc[i] >= STREAM_MIN) / land}
+         'stream_nodes_pct': 100.0 * sum(1 for i in nodes if i not in coast and acc[i] >= STREAM_MIN) / land,
+         'pit_nodes': len(pits), 'pit_drained_pct': 100.0 * to_pit / land}
 
     if river:
         river_set = set(river)
@@ -137,7 +154,8 @@ COLS = [('reach_mouth_pct', 'Água do leito chega à foz (%)', 1),
         ('river_basin_pct', 'Bacia do rio (% do terreno)', 1),
         ('mouth_area_pct', 'Área drenada na foz (% do terreno)', 1),
         ('mouth_strahler', 'Ordem de Strahler na foz', 1),
-        ('stream_nodes_pct', 'Rede de canais (% do terreno)', 1)]
+        ('stream_nodes_pct', 'Rede de canais (% do terreno)', 1),
+        ('pit_drained_pct', 'Terreno que drena para poças (%)', 1)]
 
 
 def main():

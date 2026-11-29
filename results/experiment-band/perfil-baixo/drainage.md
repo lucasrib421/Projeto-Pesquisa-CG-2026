@@ -1,0 +1,8 @@
+# Drenagem
+
+Média ± desvio padrão entre sementes. Rede de canais: nós com área drenada ≥ 30 nós. "Sobre o rio": a até 20 m do traçado. "Foz": costa a até 30 m da foz desenhada.
+
+| Modo | Execuções | Água do leito chega à foz (%) | Caminho da água sobre o rio (%) | Leito na rede de canais (%) | Bacia do rio (% do terreno) | Área drenada na foz (% do terreno) | Ordem de Strahler na foz | Rede de canais (% do terreno) | Terreno que drena para poças (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| faixa-20-40-n1 | 5 | 100.0 ± 0.0 | 99.8 ± 0.4 | 77.0 ± 11.7 | 21.8 ± 6.9 | 23.0 ± 9.1 | 2.6 ± 0.5 | 11.3 ± 0.7 | 24.1 ± 9.2 |
+| faixa-60-100-n0 | 5 | 100.0 ± 0.0 | 99.8 ± 0.4 | 66.7 ± 3.5 | 4.6 ± 0.1 | 4.7 ± 0.1 | 1.0 ± 0.0 | 9.7 ± 0.5 | 68.1 ± 3.1 |

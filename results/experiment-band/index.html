@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimento do rio</title>
+<style>
+:root { --bg:#f6f3ec; --fg:#1f2a2e; --muted:#5f6b66; --line:#ddd6c8; --card:#fdfbf6; --river:#00a37a; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1f2a2e; --fg:#f6f3ec; --muted:#bfcbc6; --line:#3a474c; --card:#26343a; --river:#3fd6a8; } }
+body { background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; margin:0; padding:16px; }
+h1 { margin:0 0 4px; font-size:24px; } .muted { color:var(--muted); } .ptitle { font-size:18px; margin:16px 0 4px; }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin:16px 0; position:sticky; top:0; background:var(--bg); padding:8px 0; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th,td { border:1px solid var(--line); padding:6px 8px; text-align:left; }
+.tablewrap { overflow-x:auto; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+.col { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.col h2 { margin:0; font-size:20px; } .col h3 { font-size:14px; margin:12px 0 4px; color:var(--muted); }
+.desc { margin:4px 0 0; font-size:14px; color:var(--muted); }
+.pic { position:relative; } img { width:100%; display:block; border-radius:6px; } .isos { background:#fff; }
+.river { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.river polyline { fill:none; stroke:var(--river); stroke-width:5; stroke-dasharray:14 8; opacity:.95; }
+body.hide-river .river { display:none; }
+</style></head><body>
+<h1>Experimento do rio</h1>
+<p class="muted">Mesma máscara, histograma e ~3000 partículas em todos os modos. Alturas normalizadas em [0, 1].
+Perfil alto: leito de 0 a 0,40; perfil baixo: leito de 0 a 0,15. Gerado por scripts/compare_page.py.</p>
+<h2 class="ptitle">perfil-baixo</h2><div class="tablewrap"><table><thead><tr><th>Modo</th><th>Execuções</th><th>Nós sem vizinho mais baixo</th><th>Erro médio no leito</th><th>Erro máximo no leito</th><th>Piso de quantização</th><th>Abaixo das margens imediatas, por senha (%)</th><th>Abaixo das margens imediatas, por altura (%)</th><th>Crescimento (ms)</th></tr></thead><tbody><tr><td>faixa-20-40-n1</td><td>5</td><td>18 ± 3</td><td>0.023 ± 0.000</td><td>0.045 ± 0.001</td><td>0.023 ± 0.000</td><td>97.1 ± 1.8</td><td>85.6 ± 3.6</td><td>12 ± 1</td></tr><tr><td>faixa-60-100-n0</td><td>5</td><td>44 ± 2</td><td>0.023 ± 0.000</td><td>0.045 ± 0.001</td><td>0.023 ± 0.000</td><td>97.1 ± 1.8</td><td>83.1 ± 2.6</td><td>17 ± 2</td></tr><tr><td>Modo</td><td>Execuções</td><td>Isolinhas que cruzam o rio</td><td>Leito entalhado nos dois lados (%)</td><td>Margem esquerda − leito</td><td>Margem direita − leito</td><td>Assimetria (esquerda − direita)</td></tr><tr><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td></tr><tr><td>faixa-20-40-n1</td><td>5</td><td>2.0 ± 0.0</td><td>26.3 ± 7.6</td><td>0.093 ± 0.004</td><td>0.091 ± 0.002</td><td>0.001 ± 0.002</td></tr><tr><td>faixa-60-100-n0</td><td>5</td><td>2.0 ± 0.0</td><td>40.3 ± 7.7</td><td>0.092 ± 0.008</td><td>0.096 ± 0.019</td><td>-0.004 ± 0.023</td></tr><tr><td>Modo</td><td>Execuções</td><td>0–30 m</td><td>30–60 m</td><td>60–100 m</td><td>100–150 m</td><td>150–250 m</td></tr><tr><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td></tr><tr><td>faixa-20-40-n1</td><td>5</td><td>0.138 ± 0.001</td><td>0.177 ± 0.006</td><td>0.237 ± 0.011</td><td>0.282 ± 0.008</td><td>0.336 ± 0.009</td></tr><tr><td>faixa-60-100-n0</td><td>5</td><td>0.168 ± 0.005</td><td>0.135 ± 0.009</td><td>0.090 ± 0.002</td><td>0.210 ± 0.007</td><td>0.345 ± 0.005</td></tr></tbody></table></div><h2 class="ptitle">perfil-terreno</h2><div class="tablewrap"><table><thead><tr><th>Modo</th><th>Execuções</th><th>Nós sem vizinho mais baixo</th><th>Erro médio no leito</th><th>Erro máximo no leito</th><th>Piso de quantização</th><th>Abaixo das margens imediatas, por senha (%)</th><th>Abaixo das margens imediatas, por altura (%)</th><th>Crescimento (ms)</th></tr></thead><tbody><tr><td>faixa-20-40-n1</td><td>5</td><td>10 ± 4</td><td>0.024 ± 0.000</td><td>0.044 ± 0.001</td><td>0.024 ± 0.000</td><td>97.1 ± 1.8</td><td>68.3 ± 9.0</td><td>10 ± 0</td></tr><tr><td>faixa-60-100-n0</td><td>5</td><td>37 ± 3</td><td>0.024 ± 0.000</td><td>0.044 ± 0.001</td><td>0.024 ± 0.000</td><td>89.2 ± 7.9</td><td>33.3 ± 11.2</td><td>11 ± 0</td></tr><tr><td>Modo</td><td>Execuções</td><td>Isolinhas que cruzam o rio</td><td>Leito entalhado nos dois lados (%)</td><td>Margem esquerda − leito</td><td>Margem direita − leito</td><td>Assimetria (esquerda − direita)</td></tr><tr><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td></tr><tr><td>faixa-20-40-n1</td><td>5</td><td>4.0 ± 0.0</td><td>31.9 ± 5.6</td><td>0.092 ± 0.002</td><td>0.065 ± 0.006</td><td>0.027 ± 0.005</td></tr><tr><td>faixa-60-100-n0</td><td>5</td><td>4.0 ± 0.0</td><td>0.4 ± 1.0</td><td>0.026 ± 0.011</td><td>0.013 ± 0.008</td><td>0.013 ± 0.016</td></tr><tr><td>Modo</td><td>Execuções</td><td>0–30 m</td><td>30–60 m</td><td>60–100 m</td><td>100–150 m</td><td>150–250 m</td></tr><tr><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td><td>---</td></tr><tr><td>faixa-20-40-n1</td><td>5</td><td>0.269 ± 0.006</td><td>0.280 ± 0.007</td><td>0.285 ± 0.010</td><td>0.305 ± 0.007</td><td>0.330 ± 0.003</td></tr><tr><td>faixa-60-100-n0</td><td>5</td><td>0.241 ± 0.010</td><td>0.226 ± 0.006</td><td>0.226 ± 0.001</td><td>0.240 ± 0.006</td><td>0.319 ± 0.008</td></tr></tbody></table></div>
+<div class="controls">
+  <label>Perfil <select id="profile"><option value="perfil-baixo">perfil-baixo</option><option value="perfil-terreno">perfil-terreno</option></select></label>
+  <label>Semente <select id="seed"></select></label>
+  <label><input type="checkbox" id="river" checked> Mostrar o traçado do rio (tracejado)</label>
+</div>
+<div class="grid"></div>
+<script>
+function update() {
+  const p = document.getElementById('profile').value, s = document.getElementById('seed').value;
+  document.querySelectorAll('img[data-mode]').forEach(i => { i.src = p + '/' + i.dataset.mode + '/seed-' + s + '/' + i.dataset.file; });
+}
+document.getElementById('profile').addEventListener('change', update);
+document.getElementById('seed').addEventListener('change', update);
+document.getElementById('river').addEventListener('change', e => document.body.classList.toggle('hide-river', !e.target.checked));
+update();
+</script>
+</body></html>
