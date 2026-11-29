@@ -20,7 +20,7 @@ A compilação requer Pandoc e Tectonic no host (verificados: 3.9.0.2 e 0.17.0).
 
 ## Revisão que falta
 
-A equipe deve revisar autoria, filiação, pergunta, descrição da implementação e limites das conclusões, além de preparar a disponibilização dos artefatos e o envio. A versão está marcada como candidata; o professor não foi incluído como autor. Nenhuma publicação remota, envio ou cadastro externo foi realizado.
+A equipe deve revisar autoria, filiação, pergunta, descrição da implementação e limites das conclusões, além de preparar a disponibilização dos artefatos e o envio. A versão está marcada como candidata; o professor não foi incluído como autor. As branches foram publicadas no GitHub em 29/11, incluindo este candidato. Não houve envio ao professor nem cadastro externo. Ver ../docs/publicacao-2026-11-29.md.
 
 A narrativa principal é a extensão do colega e sua avaliação no grafo e no campo. O protótipo de margens recusado é um resultado secundário. Não afirmar que a referência foi superada, que houve ganho de tempo ou que o curso final é fisicamente drenável.
 

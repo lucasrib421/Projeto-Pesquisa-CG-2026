@@ -1,6 +1,6 @@
 # Camada mise isolada sobre a base do colega
 
-Branch local `entrega/mise-colega`, commit `cf8cd6b`, worktree `../../entrega-mise-local`. Base: `8de54ec`. A branch compartilha o histórico da cópia de investigação, sem remoto; não é um fork publicado. O checkout original permaneceu intocado.
+Branch local `entrega/mise-colega`, commit `cf8cd6b`, worktree `../../entrega-mise-local`. Base: `8de54ec`. A branch compartilha o histórico da cópia de investigação. Ambas foram publicadas no repositório da equipe em 29/11, sem criar um fork. O checkout original permaneceu intocado.
 
 O patch `mise-colega.patch` contém apenas essa camada: scripts/mise/Docker/documentação e o ajuste de build do header Qt. Não altera `.cpp`, entradas ou resultados publicados. Não contém o protótipo recusado, exportador do campo ou as métricas adicionais. A investigação e seus dados permanecem na branch `docs/viabilidade-curso-dagua`.
 

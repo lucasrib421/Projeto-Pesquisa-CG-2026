@@ -4,7 +4,7 @@ Revisão local de 18/11/2026. Este documento fixa o foco da investigação nesta
 
 ## Checkpoint atual — fechamento de 24/11/2026
 
-Congeladas novas intervenções de geometria para priorizar a entrega de 29/11. O protótipo de margens permanece recusado, mas instrumentação e correções continuam válidas. O usuário esclareceu que não há modelo específico: foi adotada diagramação acadêmica local, em duas colunas. Artigo compilado com nove páginas e revisão visual, ainda candidato à revisão da equipe. Fontes em [paper/artigo.md](../paper/artigo.md); compilação via `mise run artigo`. A antiga espera pelo modelo não se aplica mais. Não foi dada autorização de publicação.
+Congeladas novas intervenções de geometria para priorizar a entrega de 29/11. O protótipo de margens permanece recusado, mas instrumentação e correções continuam válidas. O usuário esclareceu que não há modelo específico: foi adotada diagramação acadêmica local, em duas colunas. Artigo compilado com nove páginas e revisão visual, ainda candidato à revisão da equipe. Fontes em [paper/artigo.md](../paper/artigo.md); compilação via `mise run artigo`. A antiga espera pelo modelo não se aplica mais. A publicação foi posteriormente autorizada e executada em 29/11; ver [registro](publicacao-2026-11-29.md).
 
 Criada branch `entrega/mise-colega` sobre `8de54ec`, em worktree independente `../entrega-mise-local`: mise/Docker e ajustes de build, sem mudanças nos geradores. Compilada e conferida em dois casos normais. Essa branch não produz as métricas de superfície; preservar a investigação para reproduzir os dados do artigo. [Fechamento e versões](fechamento-2026-11-29.md), [entregas](../artifacts/entrega-2026-11-24/README.md).
 
