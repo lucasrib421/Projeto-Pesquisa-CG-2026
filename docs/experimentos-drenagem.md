@@ -189,3 +189,43 @@ Variantes: `pente-20-40-n1` (A + corredores) e `pente-60-100-n0` (B + corredores
   - Bacia: sobe muito em relação a B (4,6%). O terreno fora da faixa nasce dela, como o vale do mapa P na referência, e a faixa drena pelos corredores até o leito. Previsão: **40 a 65%**.
   - Critério: **pode passar.** A trava de entalhe exige só "maior ou igual ao da referência", que é 0%. Se passar, a leitura correta é que o critério aceita uma variante que capta como a referência mas sem entalhe: isso aponta uma fraqueza do critério, não uma solução para a troca.
 - **Perfil terreno:** as mesmas direções, com efeitos menores no entalhe.
+
+### Resultados (29/11/2026)
+
+Rodada: 20 execuções, com `APPISO_BUILD_SUBDIR=build-experimentos VARIANTS='pente-20-40-n1:20,40,1,50 pente-60-100-n0:60,100,0,50' bash scripts/experiment-band.sh`, código do commit `7a91df0`.
+
+Conferido antes de rodar:
+- sem a opção, D = 2 sai idêntico ao publicado;
+- com `20,40,1`, a semente 239 sai idêntica ao experimento 2.
+
+Na rodada, nenhuma ativação forçada. Corredores:
+- A: cerca de 16 nós;
+- B: cerca de 60 nós, com 0 a 2 nós não alcançados por execução.
+
+Em B, a cadeia ao longo da faixa empurrou alguns alvos até cerca de 600 senhas acima do desejado, ou seja, até cerca de 2 níveis; os valores ficam registrados em `run_info.txt`, no campo `band_max_target_shift`. Isso decorre da regra fixada antes de rodar, não de um ajuste.
+
+**Previsão × resultado:**
+
+| Medida | D = 2 | A + pente previsto | A + pente real | B + pente previsto | B + pente real |
+|---|---|---|---|---|---|
+| Poças | 0 | 0 | **0** ✅ | 0 | **0** ✅ |
+| Entalhe, perfil baixo (%) | 85,9 | 20–40 | 30,9 ✅ | 0–30 | 3,6 ✅ |
+| Bacia, perfil baixo (%) | 32,7 | 35–55 | 47,0 ✅ | 40–65 | 62,3 ✅ |
+| Critério, perfil baixo | não | provavelmente não | **não** ✅ (bacia −5,8 p.p.) | pode passar | **passa** ✅ (bacia +9,5 p.p.; acima da referência em 4 de 5 sementes) |
+| Entalhe, perfil terreno (%) | 36,7 | menor | 24,9 ✅ | menor | 0,4 ✅ |
+| Bacia, perfil terreno (%) | 23,3 | maior | 39,6 ✅ | maior | 50,3 ✅ |
+| Critério, perfil terreno | não | — | não (−13,2 p.p.) | — | não (−2,6 p.p.; 3 de 5 sementes abaixo) |
+
+Todas as previsões se confirmaram.
+
+**`pente-60-100-n0` é a primeira variante a passar no critério (perfil baixo).** Ela passa com entalhe de 3,6%, como a previsão antecipava. A trava de entalhe ("maior ou igual ao da referência") vale 0% e não impede uma variante que capta como a referência sem entalhar. Leitura correta: os corredores **resolvem a captação**, mas não a troca. O critério precisa de uma trava de entalhe mais forte, a ser fixada antes de novos experimentos e nunca aplicada retroativamente a este.
+
+**O pente desloca a fronteira da troca.** Comparando com a curva do atraso (experimento 1) no mesmo entalhe:
+- **A + pente** (entalhe 30,9%) capta 47,0%. Na curva do atraso, esse entalhe fica entre D = 0,5 (18,8% / 43,6%) e D = 0,75 (47,5% / 42,2%), com bacia de cerca de 43%. Ganho: cerca de **+4 p.p.**
+- **B + pente** (entalhe 3,6%) capta 62,3%. Perto de D = 0 (0,4% / 49,2%) a curva dá cerca de 48%. Ganho: cerca de **+14 p.p.**, e acima da própria referência.
+
+**Conferência nas imagens** (semente 239, perfil baixo; faixa em laranja, corredores em verde):
+- **A + pente:** os afluentes do leste agora atravessam a faixa e chegam ao rio. Sem corredores, eles terminavam nas poças.
+- **B + pente:** a faixa em U recolhe as encostas, e a água desce pelos corredores até o leito. Os "dentes" do pente aparecem como linhas de escoamento. O interior da faixa fica baixo e plano, por isso não há entalhe.
+
+**Leitura do mecanismo:** a hipótese do experimento 2 ganha força. A bacia de D = 2 é pequena porque nada liga o relevo ao redor ao leito. Ligações com alvos crescentes do leito para fora fazem a água chegar ao rio. O entalhe, porém, depende de as margens ficarem bem acima do leito, e nas duas variantes as margens ficam perto do nível do leito: no limiar (A) ou na mesma caixa (B).

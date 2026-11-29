@@ -21,6 +21,8 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Canal (nunca espalha) | 0 | 0,023 | 85,9 | -0,024 | 0,067 | 99,8 | 82,8 | 12,5 | 0,0 |
 | D = 2 + faixa 20–40 m, +1 caixa | 18 | 0,023 | 26,3 | 0,128 | -0,078 | 99,8 | 77,0 | 21,8 | 24,1 |
 | D = 2 + faixa 60–100 m, +0 caixa | 44 | 0,023 | 40,3 | 0,134 | -0,083 | 99,8 | 66,7 | 4,6 | 68,1 |
+| D = 2 + pente 20–40 m, +1 caixa | 0 | 0,023 | 30,9 | 0,135 | -0,077 | 99,8 | 85,7 | 47,0 | 0,0 |
+| D = 2 + pente 60–100 m, +0 caixa | 0 | 0,023 | 3,6 | 0,160 | -0,096 | 99,8 | 75,7 | 62,3 | 0,0 |
 
 ## Diferença para o controle (mesmas sementes)
 
@@ -40,6 +42,8 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Canal (nunca espalha) | +85,0 p.p. | +61,8 p.p. | +63,1 p.p. | -20,2 p.p. | +0,0 p.p. |
 | D = 2 + faixa 20–40 m, +1 caixa | +25,4 p.p. | +61,8 p.p. | +57,4 p.p. | -10,9 p.p. | +24,1 p.p. |
 | D = 2 + faixa 60–100 m, +0 caixa | +39,5 p.p. | +61,8 p.p. | +47,0 p.p. | -28,2 p.p. | +68,1 p.p. |
+| D = 2 + pente 20–40 m, +1 caixa | +30,1 p.p. | +61,8 p.p. | +66,0 p.p. | +14,3 p.p. | +0,0 p.p. |
+| D = 2 + pente 60–100 m, +0 caixa | +2,8 p.p. | +61,8 p.p. | +56,0 p.p. | +29,5 p.p. | +0,0 p.p. |
 
 ## Diferença para a baseline (mesmas sementes)
 
@@ -59,6 +63,8 @@ Média entre as sementes 239, 240, 241, 242, 243. Alturas normalizadas em [0, 1]
 | Canal (nunca espalha) | +85,9 p.p. | -0,185 | +0,152 | +14,8 p.p. | +32,4 p.p. | -40,3 p.p. | +0,0 p.p. |
 | D = 2 + faixa 20–40 m, +1 caixa | +26,3 p.p. | -0,033 | +0,008 | +14,8 p.p. | +26,7 p.p. | -31,0 p.p. | +24,1 p.p. |
 | D = 2 + faixa 60–100 m, +0 caixa | +40,3 p.p. | -0,027 | +0,003 | +14,8 p.p. | +16,3 p.p. | -48,2 p.p. | +68,1 p.p. |
+| D = 2 + pente 20–40 m, +1 caixa | +30,9 p.p. | -0,027 | +0,009 | +14,8 p.p. | +35,3 p.p. | -5,8 p.p. | +0,0 p.p. |
+| D = 2 + pente 60–100 m, +0 caixa | +3,6 p.p. | -0,001 | -0,011 | +14,8 p.p. | +25,3 p.p. | +9,5 p.p. | +0,0 p.p. |
 
 ## Critério de validação (fixado antes de rodar a drenagem)
 
@@ -79,6 +85,8 @@ Passa se as três métricas de drenagem forem, em média, pelo menos iguais às 
 | Canal (nunca espalha) | +14,8 p.p. | +32,4 p.p. | -40,3 p.p. | 5 de 5 | ok | não passa |
 | D = 2 + faixa 20–40 m, +1 caixa | +14,8 p.p. | +26,7 p.p. | -31,0 p.p. | 5 de 5 | falha | não passa |
 | D = 2 + faixa 60–100 m, +0 caixa | +14,8 p.p. | +16,3 p.p. | -48,2 p.p. | 5 de 5 | falha | não passa |
+| D = 2 + pente 20–40 m, +1 caixa | +14,8 p.p. | +35,3 p.p. | -5,8 p.p. | 5 de 5 | ok | não passa |
+| D = 2 + pente 60–100 m, +0 caixa | +14,8 p.p. | +25,3 p.p. | +9,5 p.p. | 1 de 5 | ok | passa |
 
 ## Variação relativa à baseline (para o texto)
 
@@ -98,3 +106,5 @@ Passa se as três métricas de drenagem forem, em média, pelo menos iguais às 
 | Canal (nunca espalha) | +17% | +64% | -76% |
 | D = 2 + faixa 20–40 m, +1 caixa | +17% | +53% | -59% |
 | D = 2 + faixa 60–100 m, +0 caixa | +17% | +32% | -91% |
+| D = 2 + pente 20–40 m, +1 caixa | +17% | +70% | -11% |
+| D = 2 + pente 60–100 m, +0 caixa | +17% | +50% | +18% |
