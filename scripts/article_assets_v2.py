@@ -192,6 +192,13 @@ def numbers(graph, field, counts):
     rest = [v for t, v in fech.items() if t != worst]
     m['VPerdaFechadoMin'], m['VPerdaFechadoMax'] = br(min(rest), 0), br(max(rest), 0)
     m['VPerdaFechadoPior'], m['VPerdaFechadoPiorNome'] = br(fech[worst], 0), TRACE_NAMES[worst].lower()
+    # variações relativas (pedido do Checkpoint 2: além dos p.p., a porcentagem relativa nas medidas principais)
+    rel = lambda new, old: br(abs(new / old - 1) * 100, 0)
+    vb = lambda c: v(c, 'river_basin_pct')
+    m['VBaciaDdoisMenosRefPP'] = br(vb('channel-d2') - vb('baseline'), 1, True)
+    m['VBaciaDdoisRel'] = rel(vb('channel-d2'), vb('baseline'))
+    m['VMaisDoisSobreDdoisRel'] = rel(vb('pente-20-40-n2'), vb('channel-d2'))
+    m['VPenteBCampoRel'] = rel(fb('original', 'pente-60-100-n0'), vb('pente-60-100-n0'))
     terr = {r['variant']: r for r in csv.DictReader(open(SUM / 'perfil-terreno.csv', encoding='utf-8'))}
     m['VTravaTerreno'] = br(float(terr['channel-d2']['riverbed_incised_both_pct']) / 2)
     m['VExecucoes'] = str(sum(1 for _ in (REPO / 'results').glob('experiment-*/perfil-*/*/seed-*/run_info.txt')))
@@ -200,6 +207,10 @@ def numbers(graph, field, counts):
     m['VEntalheDdoisRiosMax'] = br(max(float(graph[t]['channel-d2']['riverbed_incised_both_pct']) for t in rivers))
     m['VEntalheMaisDoisRiosMin'] = br(min(float(graph[t]['pente-20-40-n2']['riverbed_incised_both_pct']) for t in rivers))
     m['VEntalheMaisDoisRiosMax'] = br(max(float(graph[t]['pente-20-40-n2']['riverbed_incised_both_pct']) for t in rivers))
+    # versões com ponto decimal para o Abstract em inglês
+    for k in ['VEntalheDdois', 'VBaciaRef', 'VBaciaDdois', 'VBaciaDdoisRel', 'VEntalheMaisDois', 'VBaciaMaisDois',
+              'VCorrSemFaixa', 'VBaciaPenteB', 'VBaciaCampoPenteB']:
+        m[k + 'En'] = m[k].replace('{,}', '.')
     text = HEADER + ''.join(f'\\newcommand{{\\{k}}}{{{x}}}\n' for k, x in m.items())
     (OUT / 'numeros.tex').write_text(text, encoding='utf-8')
 

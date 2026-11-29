@@ -153,26 +153,30 @@ Claros\par}
 \noindent\textbf{Resumo.}
 A síntese de terrenos por iso-contornos controla o relevo por curvas,
 histograma de elevações e mapas de probabilidade, mas não impõe a cota
-de cada ponto de um rio. Estendemos o AppIso para prescrever um leito
-com cotas e atrasar sua propagação no crescimento, e investigamos se
-esse leito pode ao mesmo tempo ficar entalhado e recolher a água do
-relevo ao redor. Em doze experimentos com previsões registradas antes de
-cada rodada, em sete traçados e cinco sementes, medimos a drenagem no
-grafo e no campo interpolado, com depressões preenchidas. O atraso troca
-captação por entalhe: com atraso de duas classes (D2), o leito fica
-entalhado em \VEntalheDdois{}\% dos nós, mas a bacia do rio cai de
-\VBaciaRef{}\% do terreno na referência para \VBaciaDdois{}\%. Propomos
-faixas de nós semeadas no crescimento, ligadas ao leito por corredores
-com alvos crescentes, regra que impede poças. Uma faixa dois níveis
-acima do leito entalha \VEntalheMaisDois{}\% e capta
-\VBaciaMaisDois{}\%, superando D2 nas duas medidas em todos os traçados
-testados. O pente duplo chega à referência no grafo em um traçado, mas
-não se repete nos demais. No terreno interpolado, grafo e campo
-concordam nas variantes sem faixa baixa (correlação \VCorrSemFaixa{}); a
-captação das faixas baixas, porém, era um efeito do grafo, e a do pente
-B cai \VDifCampoPenteB{} p.p. Nenhuma variante satisfaz de forma robusta
-o critério no terreno: nesta família de métodos, entalhe e captação
-permanecem em compromisso.
+de cada ponto de um rio. Estendemos a implementação do método para
+prescrever um leito com cotas e atrasar sua propagação no crescimento do
+relevo, e investigamos se esse leito pode ao mesmo tempo ficar entalhado
+e recolher a água do terreno ao redor. Em doze experimentos com
+previsões registradas antes de cada rodada, em sete traçados e cinco
+sementes, medimos a drenagem no grafo de crescimento e no terreno
+interpolado, com depressões preenchidas como em sistemas de informação
+geográfica. O atraso troca captação por entalhe: atrasando o leito em
+duas classes de elevação, ele fica entalhado em \VEntalheDdois{}\% dos
+nós, mas a parte do terreno que drena para ele cai de \VBaciaRef{}\%, no
+rio do método original, para \VBaciaDdois{}\%, ou \VBaciaDdoisRel{}\% a
+menos. Propomos faixas de nós semeadas no crescimento, ligadas ao leito
+por corredores com alvos crescentes, regra que impede depressões
+fechadas. Uma faixa dois níveis acima do leito entalha
+\VEntalheMaisDois{}\% e capta \VBaciaMaisDois{}\%, superando o atraso
+nas duas medidas, no grafo, em todos os traçados testados. Combinar uma
+faixa alta junto ao leito com uma faixa baixa mais distante alcança, no
+grafo, a captação do rio original em um traçado, mas não nos demais. No
+terreno interpolado, grafo e terreno concordam nas variantes sem faixa
+baixa (correlação \VCorrSemFaixa{}); já a captação de uma faixa baixa
+ligada ao leito era um efeito do grafo e cai de \VBaciaPenteB{}\% para
+\VBaciaCampoPenteB{}\% do terreno. Nenhuma variante alcança as duas
+metas no terreno de forma robusta: nesta família de métodos, entalhe e
+captação permanecem em compromisso.
 
 \vspace{3pt}
 \noindent\textbf{Palavras-chave:} Computação Gráfica; síntese de
@@ -182,26 +186,31 @@ terrenos; iso-contornos; autoria de rios; drenagem.
 \noindent\textbf{Abstract.}
 Iso-contour terrain synthesis controls relief through curves, an
 elevation histogram and probability maps, but it does not impose the
-elevation of each point of a river. We extend AppIso to prescribe a
-riverbed with elevations and to delay its propagation during growth, and
-we investigate whether such a bed can be incised and, at the same time,
-collect water from the surrounding relief. In twelve experiments with
-predictions registered before each run, over seven traces and five
-seeds, we measure drainage both on the growth graph and on the
-interpolated height field, with depressions filled. The delay trades
-catchment for incision: with a two-class delay (D2) the bed is incised
-at \VEntalheDdois{}\% of its nodes, but the river basin drops from
-\VBaciaRef{}\% of the terrain for the reference to \VBaciaDdois{}\%. We
-propose bands of nodes seeded during growth and linked to the bed by
-corridors with increasing targets, a rule that prevents pits. A band two
-levels above the bed reaches \VEntalheMaisDois{}\% incision and
-\VBaciaMaisDois{}\% catchment, beating D2 on both measures on every
-trace tested. A double comb matches the reference on the graph on one
-trace, but not on the others. On the interpolated terrain, graph and
-field agree for variants without a low band (correlation
-\VCorrSemFaixa{}), whereas the catchment of low bands was a graph
-artefact. No variant robustly meets the terrain criterion: in this
-family of methods, incision and catchment remain in a trade-off.
+elevation of each point of a river. We extend the method's
+implementation to prescribe a riverbed with elevations and to delay its
+propagation during relief growth, and we investigate whether such a bed
+can be incised and, at the same time, collect water from the surrounding
+terrain. In twelve experiments with predictions registered before each
+run, over seven traces and five seeds, we measure drainage both on the
+growth graph and on the interpolated terrain, with depressions filled as
+in geographic information systems. The delay trades catchment for
+incision: delaying the bed by two elevation classes incises it at
+\VEntalheDdoisEn{}\% of its nodes, but the share of the terrain draining
+into it drops from \VBaciaRefEn{}\% for the original method's river to
+\VBaciaDdoisEn{}\%, i.e.~\VBaciaDdoisRelEn{}\% less. We propose bands of
+nodes seeded during growth and linked to the bed by corridors with
+increasing targets, a rule that prevents closed depressions. A band two
+levels above the bed reaches \VEntalheMaisDoisEn{}\% incision and
+\VBaciaMaisDoisEn{}\% catchment, beating the delay on both measures, on
+the graph, on every trace tested. Combining a high band next to the bed
+with a low band farther away matches the original river's catchment on
+the graph on one trace, but not on the others. On the interpolated
+terrain, graph and terrain agree for variants without a low band
+(correlation \VCorrSemFaixaEn{}), whereas the catchment of a low band
+linked to the bed was a graph artefact, dropping from
+\VBaciaPenteBEn{}\% to \VBaciaCampoPenteBEn{}\% of the terrain. No
+variant robustly reaches both goals on the terrain: in this family of
+methods, incision and catchment remain in a trade-off.
 
 \vspace{3pt}
 \noindent\textbf{Keywords:} Computer Graphics; terrain synthesis;
@@ -420,20 +429,46 @@ por scripts em Python, só com a biblioteca padrão, e inseridos
 automaticamente. Com a semente de dispersão do Qt fixada, a mesma
 semente produz o mesmo grafo e os mesmos ranks.
 
-As \VExecucoes{} execuções foram geradas em um AMD Ryzen 7 5700X com
-WSL2/Ubuntu 26.04, Qt 6.10.2, GCC 15.2 e CMake 4.2.3, a cerca de 8 s
-cada. As 395 execuções dos experimentos de drenagem foram regeneradas a
-partir de seus registros e comparadas nó a nó com as originais: 395
-idênticas. Código, entradas, sementes, resultados, previsões de cada
-experimento e instruções de reprodução estão em
-\url{https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026};
-ferramentas de IA auxiliaram leitura, implementação, revisão e redação,
-e seu uso está descrito no README.
+As \VExecucoes{} execuções de drenagem foram geradas em um AMD Ryzen 7
+5700X com WSL2/Ubuntu 26.04, Qt 6.10.2, GCC 15.2 e CMake 4.2.3, a cerca
+de 8 s cada. Os 60 casos da avaliação anterior de erro nos nós e no
+campo (Figura \ref{fig:erro}) foram gerados em um computador Mac arm64,
+em contêiner Ubuntu 26.04 com as mesmas versões de Qt e CMake; nos casos
+conferidos, as duas máquinas produzem nós, ranks e cotas idênticos. As
+395 execuções dos experimentos de drenagem foram regeneradas a partir de
+seus registros e comparadas nó a nó com as originais: 395 idênticas.
+Código, entradas, sementes, resultados, previsões de cada experimento e
+instruções de reprodução estão em
+\url{https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026}, na branch
+\texttt{experimentos-drenagem}; ferramentas de IA auxiliaram leitura,
+implementação, revisão e redação, e seu uso está descrito no README.
 
 \section{Metodologia Experimental}\label{metodologia-experimental}
 
-\subsection{Cenário, traçados e
-condições}\label{cenuxe1rio-trauxe7ados-e-condiuxe7uxf5es}
+\subsection{Questão experimental}\label{questuxe3o-experimental}
+
+Verificamos se alguma variante com faixas semeadas obtém, ao mesmo
+tempo, entalhe de pelo menos metade do de D2 e captação pelo menos igual
+à do rio do método original, sem criar poças e sem piorar o erro de cota
+do leito; se isso se repete em outros traçados; e se as conclusões
+tiradas no grafo valem no terreno interpolado. Cada experimento
+respondeu a uma parte dessa questão, e seu resultado decidiu o desenho
+do seguinte.
+
+\subsection{Baseline e variantes}\label{baseline-e-variantes}
+
+A \textbf{referência} é o método original com o rio sugerido pelo mapa
+de probabilidade, como na Figura 11 do artigo-base; cada traçado tem seu
+mapa, construído pela mesma receita antes de qualquer resultado. O
+\textbf{controle} usa probabilidade uniforme e nenhum rio. As variantes
+da proposta são o leito prescrito com atraso de D0 a D4 e sem liberação,
+e as faixas da Seção 3.2, todas com o leito em D2. Toda comparação usa
+as sementes 239 a 243, que produzem o mesmo grafo em todas as condições;
+histograma, máscara e discretização não mudam. A Tabela
+\ref{tab:experimentos} lista os doze experimentos, com as variantes
+introduzidas em cada um.
+
+\subsection{Dados, modelos ou cenas}\label{dados-modelos-ou-cenas}
 
 Usamos a máscara e o histograma da Figura 11 do artigo-base, com cerca
 de 3.000 nós em uma caixa de 1.000 m, e o perfil ``baixo'', com o leito
@@ -466,18 +501,14 @@ idênticos.
 \label{fig:tracados}
 \end{figure}
 
-Cada traçado tem seu mapa de probabilidade para a referência, construído
-pela mesma receita antes de qualquer resultado.
+São 395 execuções novas: cinco sementes por condição e traçado. As
+sementes variam a realização do cenário e não equivalem a bacias
+independentes.
 
-A \textbf{referência} é o método original com o rio sugerido pelo mapa
-de probabilidade; o \textbf{controle} usa probabilidade uniforme e
-nenhum rio. Toda comparação usa as sementes 239 a 243, que produzem o
-mesmo grafo em todas as condições. As sementes variam a realização do
-cenário e não equivalem a bacias independentes.
+\subsection{Métricas e protocolo}\label{muxe9tricas-e-protocolo}
 
-\subsection{Drenagem no grafo}\label{drenagem-no-grafo}
-
-Cada nó fora da costa envia sua água ao vizinho de menor rank,
+\textbf{Drenagem no grafo.} Cada nó fora da costa envia sua água ao
+vizinho de menor rank,
 \(r(i) = \operatorname{arg\,min}_{j \in N(i)} \operatorname{rank}(j)\),
 e a acumulação é \(A(i) = 1 + \sum_{j : r(j) = i} A(j)\)
 \autocite{ocallaghan1984}. Sendo \(L\) os nós de terra e \(R\) os do
@@ -495,25 +526,21 @@ baixo), o erro de cota do leito e o \textbf{entalhe}: a fração dos nós
 do leito cuja cota fica pelo menos uma classe abaixo da média das duas
 margens, entre 20 e 60 m.
 
-\subsection{Drenagem no terreno
-interpolado}\label{drenagem-no-terreno-interpolado}
+\textbf{Drenagem no terreno interpolado.} O grafo tem só doze alturas; o
+terreno visto é o campo interpolado, com cerca de 2 m por amostra. No
+campo, o mar é a saída. Preenchemos as depressões por inundação
+priorizada com \(\varepsilon\) \autocite{barnes2014}: a partir do mar,
+cada amostra de terra é elevada, se preciso, até ficar \(\varepsilon\)
+acima da vizinha pela qual é alcançada, de modo que toda amostra tem
+descida estrita até o mar. A direção é a D8 de maior declive
+\autocite{ocallaghan1984}; o rio no campo são as amostras a até 6 m da
+linha do leito. A bacia e o caminho sobre o traçado são definidos como
+no grafo; a fração de terra que estava em depressões é registrada.
 
-O grafo tem só doze alturas; o terreno visto é o campo interpolado, com
-cerca de 2 m por amostra. No campo, o mar é a saída. Preenchemos as
-depressões por inundação priorizada com \(\varepsilon\)
-\autocite{barnes2014}: a partir do mar, cada amostra de terra é elevada,
-se preciso, até ficar \(\varepsilon\) acima da vizinha pela qual é
-alcançada, de modo que toda amostra tem descida estrita até o mar. A
-direção é a D8 de maior declive \autocite{ocallaghan1984}; o rio no
-campo são as amostras a até 6 m da linha do leito. A bacia e o caminho
-sobre o traçado são definidos como no grafo; a fração de terra que
-estava em depressões é registrada.
-
-\subsection{Critérios e protocolo}\label{crituxe9rios-e-protocolo}
-
-Cada experimento teve desenho, previsões numéricas e definição de
-``resultado bom'' registrados em commit antes de rodar. Os critérios
-evoluíram, e as mudanças foram registradas antes de serem usadas:
+\textbf{Critérios e protocolo.} Cada experimento teve desenho, previsões
+numéricas e definição de ``resultado bom'' registrados em commit antes
+de rodar. Os critérios evoluíram, e as mudanças foram registradas antes
+de serem usadas:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -534,20 +561,21 @@ evoluíram, e as mudanças foram registradas antes de serem usadas:
   experimentos posteriores o testam de fato.
 \end{enumerate}
 
-As tabelas trazem médias das cinco sementes; diferenças em pontos
-percentuais (p.p.). Não realizamos testes de superioridade estatística.
+As tabelas trazem médias das cinco sementes, e as diferenças entre
+condições aparecem em pontos percentuais (p.p.), a diferença direta
+entre duas porcentagens. No texto, para a bacia, a medida principal,
+damos também a variação relativa: a bacia de D2 passar de \VBaciaRef{}\%
+para \VBaciaDdois{}\% é uma diferença de \VBaciaDdoisMenosRefPP{} p.p.,
+ou \VBaciaDdoisRel{}\% a menos. Não realizamos testes de superioridade
+estatística.
 
-\subsection{Sequência dos
-experimentos}\label{sequuxeancia-dos-experimentos}
-
-Os experimentos foram encadeados: cada resultado decidiu o desenho do
-seguinte (Tabela \ref{tab:experimentos}). Toda variante nova foi rodada
-primeiro no traçado original e, se promissora, nos demais. Os
-experimentos 10 e 11 não geraram terrenos novos: mediram no campo as
-execuções já existentes, regenerando antes, quando faltava, o campo das
-execuções antigas, com nós conferidos idênticos. A Tabela
-\ref{tab:previsoes} traz uma seleção das previsões registradas e de seus
-resultados, discutida na Seção 7.
+\textbf{Sequência.} Os experimentos foram encadeados (Tabela
+\ref{tab:experimentos}). Toda variante nova foi rodada primeiro no
+traçado original e, se promissora, nos demais. Os experimentos 10 e 11
+não geraram terrenos novos: mediram no campo as execuções já existentes,
+regenerando antes, quando faltava, o campo das execuções antigas, com
+nós conferidos idênticos. A Tabela \ref{tab:previsoes} traz uma seleção
+das previsões registradas e de seus resultados, discutida na Seção 7.
 
 \begin{table*}[tb]
 \caption{Sequência dos doze experimentos de drenagem. Execuções: terrenos novos gerados no experimento (5 sementes por condição e traçado). Desenho e previsões de cada linha foram registrados antes de rodar.}
@@ -625,7 +653,7 @@ reconstruído. A partir daqui, o foco é a drenagem.
 \begin{figure*}[tb]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/erro-nos-campo.pdf}
-\caption{Erro do leito em duas representações, perfil baixo, no traçado original e no segundo traçado (avaliação anterior). Barras de erro: desvio padrão entre cinco sementes. O ganho nodal não implica menor erro do campo.}
+\caption{Erro do leito em duas representações, perfil baixo, no traçado original e no segundo traçado (avaliação anterior; no gráfico, ``Novo traçado'' é o segundo traçado). Barras de erro: desvio padrão entre cinco sementes. O ganho nodal não implica menor erro do campo.}
 \label{fig:erro}
 \end{figure*}
 
@@ -712,13 +740,14 @@ duplo}\label{margens-impostas-e-o-pente-duplo}
 Elevar a faixa interna para duas classes acima do leito (pente \(+2\),
 experimento 5) levou o entalhe a \VEntalheMaisDois{}\%, acima da faixa
 prevista de 60 a 85\%, com bacia de \VBaciaMaisDois{}\%: mais entalhe e
-mais captação que D2. A faixa impõe margens altas inclusive junto à foz,
-onde o terreno natural não permitia. Nos cinco rios sintéticos
-(experimento 6), o entalhe de D2 variou de \VEntalheDdoisRiosMin{}\% a
-\VEntalheDdoisRiosMax{}\%, enquanto o do pente \(+2\) ficou entre
-\VEntalheMaisDoisRiosMin{}\% e \VEntalheMaisDoisRiosMax{}\%; o pente
-\(+2\) superou D2 nas duas medidas em todos os rios, mas o ganho de
-bacia foi de apenas 1 a 4 p.p.
+mais captação que D2, com bacia \VMaisDoisSobreDdoisRel{}\% maior. A
+faixa impõe margens altas inclusive junto à foz, onde o terreno natural
+não permitia. Nos cinco rios sintéticos (experimento 6), o entalhe de D2
+variou de \VEntalheDdoisRiosMin{}\% a \VEntalheDdoisRiosMax{}\%,
+enquanto o do pente \(+2\) ficou entre \VEntalheMaisDoisRiosMin{}\% e
+\VEntalheMaisDoisRiosMax{}\%; no grafo, o pente \(+2\) superou D2 nas
+duas medidas em todos os rios, mas o ganho de bacia foi de apenas 1 a 4
+p.p.
 
 O pente duplo (experimento 7) junta a faixa interna, para o entalhe, e a
 externa, para a captação. No traçado original, teve entalhe de
@@ -810,8 +839,10 @@ condição); a fração de terra em depressões fica entre \VDepMin{}\% e
 \VDepMax{}\%. Previmos de 5 a 30\% de depressões e correlação de pelo
 menos 0,70 em todos os pares; com as faixas baixas incluídas, a
 correlação cai para \VCorrTodos{} em \VCorrTodosN{} pares. No pente B, a
-bacia no campo é \VDifCampoPenteB{} p.p. menor que no grafo; no pente
-duplo, \VDifCampoDuplo{} p.p.
+bacia no campo difere da do grafo em \VDifCampoPenteB{} p.p., em média
+nos traçados; no original, cai de \VBaciaPenteB{}\% para
+\VBaciaCampoPenteB{}\%, \VPenteBCampoRel{}\% a menos. No pente duplo, a
+diferença média é de \VDifCampoDuplo{} p.p.
 
 A Figura \ref{fig:campo} repete, no campo, as condições da Figura
 \ref{fig:grafo}: referência, D2 e pente \(+2\) mantêm o desenho da rede,
@@ -967,11 +998,11 @@ mesmo tempo, recolher a água do relevo ao redor tão bem quanto o rio do
 método original. O atraso da propagação troca captação por entalhe, e D2
 é o ponto em que o entalhe medido satura. Faixas semeadas ligadas ao
 leito por corredores com alvos crescentes preservam a ausência de poças
-e deslocam a troca: o pente \(+2\) supera D2 nas duas medidas em todos
-os traçados testados, e o pente duplo chega à referência no grafo em um
-traçado. No terreno interpolado, porém, a captação das faixas baixas era
-um efeito do grafo, e nenhuma variante satisfaz de forma robusta o
-critério no terreno.
+e deslocam a troca: no grafo, o pente \(+2\) supera D2 nas duas medidas
+em todos os traçados testados, e o pente duplo chega à referência no
+grafo em um traçado. No terreno interpolado, porém, a captação das
+faixas baixas era um efeito do grafo, e nenhuma variante satisfaz de
+forma robusta o critério no terreno.
 
 A resposta à pergunta, nas condições avaliadas, é negativa: nesta
 família de métodos, em que as faixas são semeadas durante o crescimento,
