@@ -821,6 +821,7 @@ Por execução, sobre o `field.bin` e a máscara de terra (`domain.bin`):
    - rio na rede de canais: fração dos pontos do rio com acumulação de pelo menos 1% dos pontos de terra, a mesma proporção dos 30 nós no grafo;
    - bacia do rio: fração dos pontos de terra cujo caminho passa por um ponto do rio antes do mar.
 7. **Medida descritiva:** fração da terra que estava dentro de depressões, isto é, que precisou ser elevada. Mostra o tamanho do problema das poças, sem entrar nas comparações.
+   - **Correção de nome (29/11/2026, achada pelo teste `tests/test_field_drainage.py`):** a medida conta também áreas planas, que o ε eleva para criar a descida. Passou a se chamar "terra elevada pelo preenchimento" (`raised_pct` no CSV, antes `depression_pct`). Os valores não mudaram; nas variantes com faixa, que têm áreas de uma altura só, parte do número vem dos planos.
 
 **Condições** (perfil baixo, sementes 239–243), nos 7 traçados: controle, referência, D = 2, pente B, pente +2 (não existe no segundo traçado), pente duplo e pente duplo fechado.
 
@@ -874,7 +875,7 @@ Diferença campo − grafo, média por condição:
 
 | Previsão | Resultado |
 |---|---|
-| 1. Terra em depressões antes do preenchimento: 5 a 30% | ❌ de 0,4 a 4,4%. Menos de 1% em controle, referência, D = 2 e pente +2; de 1 a 4% nas variantes com faixa baixa. |
+| 1. Terra em depressões antes do preenchimento: 5 a 30% | ❌ de 0,4 a 4,4% de terra elevada pelo preenchimento (inclui áreas planas; ver a correção de nome acima). Menos de 1% em controle, referência, D = 2 e pente +2; de 1 a 4% nas variantes com faixa baixa. |
 | 2a. D = 2 abaixo da referência em ≥ 6 de 7 | 7 de 7 ✅ |
 | 2b. Pente +2 acima de D = 2 em ≥ 4 de 6 | 5 de 6 ✅ |
 | 2c. Pente duplo mais perto da referência que D = 2 em ≥ 6 de 7 | 7 de 7 ✅ |

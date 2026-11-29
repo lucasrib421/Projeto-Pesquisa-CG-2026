@@ -5,13 +5,13 @@
     "latexmk": "Latexmk, John Collins, 15 June 2025. Version 4.87"
   },
   "sha256": {
-    "paper/artigo-v2.md": "54d759ea8af9ecb3916bec2e5ab7c1488c0857eb15fce1081c6edab0c366037b",
-    "paper/artigo-v2.tex": "d9792b3a2f53a57f26a54dac6f5d4a2f4e5942ff942d50036b686441767d635c",
+    "paper/artigo-v2.md": "5a47859bf69f726ad86b98c3d42927acb565a13651343d16db7e8869b39bea9a",
+    "paper/artigo-v2.tex": "cfef1b4a023787ff108028f30d286080138a3f8ff17fdd09a21f1ac85b708b06",
     "paper/modelo-cg2026.tex": "10458fe2b32ce9e7a40ffbc7221db5d66bb8cb6a1bda95eda148d83a26c26d1d",
     "paper/referencias.bib": "a400ed88ca52188ffab6836fe2348c35895a36264e98b0edd97e28e84e0bd055",
     "scripts/build_article_v2.py": "0b830fe5f12dc275113b9c605c333bc4f4b009e8b0d7b83a84f08ea5f93dd01a",
-    "scripts/article_assets_v2.py": "7386cce9d945bf2256781bb6264c656e926d8d10a05125c22e7b6db7a66e79d4",
-    "output/pdf/artigo-v2.pdf": "1a92e217ba1cb51a0c38e6361a283ea4cfc685ec1eaeee629fd7bc783bf6c4d0",
+    "scripts/article_assets_v2.py": "7b3ee9b416431483735855dcfbf23b027cb2f02f4185a8ea3bca8d558bd9f34e",
+    "output/pdf/artigo-v2.pdf": "9e434c1abadc48e2a7bc6498940c232a01a8c561b434c0e713de1da6a7d93af1",
     "paper/gerado-v2/fig-campo-ddois.tex": "ba503f4452f58c46fa90f8ff268444039fe417fc35c69aa683afa57438bf6668",
     "paper/gerado-v2/fig-campo-duplo.tex": "89e4c7c361bb1f0737a99fa2d2a9e9bba9a676e4de5013aef18b017929cb2fa7",
     "paper/gerado-v2/fig-campo-maisdois.tex": "3666e52e12354d4c177c0db05d29907e6fbb218694fb3b844568189e86ff90b4",

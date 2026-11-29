@@ -12,7 +12,7 @@ Perfil baixo, média das sementes 239–243. Depressões preenchidas (priority-f
 | rio-4 | 9,1 / 11,6 | 53,9 / 54,1 | 26,8 / 28,5 | 33,1 / 60,9 | 28,1 / 30,3 | 36,8 / 53,2 | 48,5 / 52,8 |
 | rio-5 | 34,9 / 36,1 | 67,5 / 71,7 | 43,2 / 47,7 | 13,5 / 70,4 | 48,8 / 51,6 | 61,3 / 68,2 | 64,7 / 69,0 |
 
-## Terra em depressões antes do preenchimento (%)
+## Terra elevada pelo preenchimento: depressões e áreas planas (%)
 
 | Traçado | Controle | Referência | D = 2 | Pente B | Pente +2 | Pente duplo | Duplo fechado |
 |---|---|---|---|---|---|---|---|

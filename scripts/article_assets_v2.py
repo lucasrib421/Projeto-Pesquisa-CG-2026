@@ -52,7 +52,7 @@ def load():
     graph = {t: {r['variant']: r for r in csv.DictReader(open(SUM / f, encoding='utf-8'))} for t, f in GRAPH.items()}
     field = defaultdict(lambda: defaultdict(list))
     for r in csv.DictReader(open(SUM / 'drenagem-campo.csv', encoding='utf-8')):
-        for k in ('field_basin_pct', 'field_path_on_trace_pct', 'depression_pct'):
+        for k in ('field_basin_pct', 'field_path_on_trace_pct', 'raised_pct'):
             field[(r['trace'], r['condition'])][k].append(float(r[k]))
     return graph, field
 
@@ -134,7 +134,7 @@ def numbers(graph, field, counts):
     fb = lambda t, c: statistics.mean(field[(t, c)]['field_basin_pct'])
     traces = list(GRAPH)
     diff = lambda c: statistics.mean(fb(t, c) - float(graph[t][c]['river_basin_pct']) for t in traces if c in graph[t] and field[(t, c)]['field_basin_pct'])
-    dep = lambda cs: [statistics.mean(field[(t, c)]['depression_pct']) for c in cs for t in traces if field[(t, c)]['depression_pct']]
+    dep = lambda cs: [statistics.mean(field[(t, c)]['raised_pct']) for c in cs for t in traces if field[(t, c)]['raised_pct']]
     gb = lambda t, c: float(graph[t][c]['river_basin_pct'])
     inc = lambda t, c: float(graph[t][c]['riverbed_incised_both_pct'])
     have = lambda c: [t for t in traces if c in graph[t] and field[(t, c)]['field_basin_pct']]

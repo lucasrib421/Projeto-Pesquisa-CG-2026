@@ -1,4 +1,4 @@
-trace,condition,seed,graph_basin_pct,run,land_cells,river_cells,depression_pct,field_basin_pct,field_path_on_trace_pct,field_river_on_stream_pct,no_receiver_cells
+trace,condition,seed,graph_basin_pct,run,land_cells,river_cells,raised_pct,field_basin_pct,field_path_on_trace_pct,field_river_on_stream_pct,no_receiver_cells
 original,control,239,31.047553411440386,results/experiment-river/perfil-baixo/control/seed-239,189800,2452,0.458377239199157,27.528451001053742,25.356739036089603,3.5481239804241436,0
 original,control,240,35.00848896434635,results/experiment-river/perfil-baixo/control/seed-240,189800,2410,0.41622760800842995,31.925711275026345,40.779689899442815,2.2821576763485476,0
 original,control,241,29.401767505098572,results/experiment-river/perfil-baixo/control/seed-241,189800,2476,0.5042149631190727,21.942571127502635,34.56403375613441,1.494345718901454,0

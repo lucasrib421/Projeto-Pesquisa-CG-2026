@@ -60,8 +60,8 @@ class FillAndRoute(unittest.TestCase):
 
     def test_flat_area_drains_and_counts_as_raised(self):
         # Comportamento atual, registrado de propósito: num plano, o preenchimento com epsilon eleva os pontos
-        # que não tocam o mar, e eles entram em depression_pct ("precisou ser elevada"), embora não sejam
-        # depressões fechadas.
+        # que não tocam o mar, e eles entram em raised_pct ("terra elevada pelo preenchimento"), que por isso
+        # conta depressões e áreas planas.
         z0, land = grid(lambda i, j: 0 if i == 0 else 1)
         z, rec, acc, filled = self.assert_all_drain(z0, land)
         self.assertEqual(filled, sum(land) - NY)

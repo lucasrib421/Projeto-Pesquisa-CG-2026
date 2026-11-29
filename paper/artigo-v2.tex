@@ -535,7 +535,9 @@ acima da vizinha pela qual é alcançada, de modo que toda amostra tem
 descida estrita até o mar. A direção é a D8 de maior declive
 \autocite{ocallaghan1984}; o rio no campo são as amostras a até 6 m da
 linha do leito. A bacia e o caminho sobre o traçado são definidos como
-no grafo; a fração de terra que estava em depressões é registrada.
+no grafo; registramos também a fração de terra que o preenchimento
+elevou, em depressões fechadas ou em áreas planas, que o \(\varepsilon\)
+eleva para criar a descida.
 
 \textbf{Critérios e protocolo.} Cada experimento teve desenho, previsões
 numéricas e definição de ``resultado bom'' registrados em commit antes
@@ -624,7 +626,7 @@ Exp. & Previsão registrada & Resultado & Acertou? \\
 7 & Pente duplo na fronteira do critério revisado & passa, com folga de 1,1 p.p. & sim \\
 8 & Pente duplo passa em no máximo 2 de 6 traçados & 0 de 6 & sim \\
 9 & Duplo fechado: entalhe de 45 a 80\% & 34 a 53\% & não \\
-10 & De 5 a 30\% da terra em depressões & de 0,4 a \VDepBandaMax{}\% & não \\
+10 & De 5 a 30\% da terra em depressões & de 0,4 a \VDepBandaMax{}\% elevada, com áreas planas & não \\
 10 & Correlação da bacia entre grafo e campo de pelo menos 0,70 & \VCorrTodos{} (\VCorrSemFaixa{} sem faixa baixa) & não \\
 10 & D2 abaixo da referência no campo em pelo menos 6 de 7 traçados & 7 de 7 & sim \\
 11 & Nenhuma variante passa no terreno em mais de 2 de 7 traçados & no máximo 1 & sim \\
@@ -835,12 +837,12 @@ Medir no campo (experimento 10) separou dois grupos. Para controle,
 referência, D2 e pente \(+2\), a bacia no campo acompanha a do grafo,
 com diferença média de \VDifCampoRef{} a \VDifCampoMaisDois{} p.p. e
 correlação de \VCorrSemFaixa{} em \VCorrSemFaixaN{} pares (traçado,
-condição); a fração de terra em depressões fica entre \VDepMin{}\% e
-\VDepMax{}\%. Previmos de 5 a 30\% de depressões e correlação de pelo
-menos 0,70 em todos os pares; com as faixas baixas incluídas, a
-correlação cai para \VCorrTodos{} em \VCorrTodosN{} pares. No pente B, a
-bacia no campo difere da do grafo em \VDifCampoPenteB{} p.p., em média
-nos traçados; no original, cai de \VBaciaPenteB{}\% para
+condição); a fração de terra elevada pelo preenchimento fica entre
+\VDepMin{}\% e \VDepMax{}\%. Previmos de 5 a 30\% de terra em depressões
+e correlação de pelo menos 0,70 em todos os pares; com as faixas baixas
+incluídas, a correlação cai para \VCorrTodos{} em \VCorrTodosN{} pares.
+No pente B, a bacia no campo difere da do grafo em \VDifCampoPenteB{}
+p.p., em média nos traçados; no original, cai de \VBaciaPenteB{}\% para
 \VBaciaCampoPenteB{}\%, \VPenteBCampoRel{}\% a menos. No pente duplo, a
 diferença média é de \VDifCampoDuplo{} p.p.
 
@@ -971,9 +973,10 @@ O protocolo de previsões registradas ajudou a separar resultados de
 interpretações (Tabela \ref{tab:previsoes}). As previsões sobre direções
 e ordenações (quem supera quem, quem passa) acertaram na maioria; as que
 falharam foram, quase sempre, sobre mecanismos ainda não observados: as
-poças das faixas soltas, o teto do entalhe, o tamanho das depressões, a
-correlação entre grafo e campo e o custo dos corredores para a parede
-interna. Cada falha virou a pergunta do experimento seguinte.
+poças das faixas soltas, o teto do entalhe, o tamanho da área elevada
+pelo preenchimento, a correlação entre grafo e campo e o custo dos
+corredores para a parede interna. Cada falha virou a pergunta do
+experimento seguinte.
 
 Os critérios mudaram duas vezes, sempre antes de serem aplicados a
 variantes novas, e o critério no terreno foi definido depois de ver

@@ -9,7 +9,8 @@ Por execução:
   4. rio no campo = pontos a até 6 m da linha que liga os nós do leito do grafo, em ordem;
   5. medidas: caminho sobre o traçado (fração do percurso, de cada ponto do rio até o mar, a até 20 m do rio),
      rio na rede de canais (pontos do rio com acumulação >= 1% dos pontos de terra) e bacia do rio (pontos de terra
-     cujo caminho passa pelo rio antes do mar); descritiva: fração da terra que estava em depressões.
+     cujo caminho passa pelo rio antes do mar); descritiva: fração da terra elevada pelo preenchimento (raised_pct): depressões fechadas e também áreas
+     planas, que o epsilon eleva para criar a descida.
 
 Uso: python3 scripts/field_drainage.py            (todas as condições dos 7 traçados, perfil baixo; ~minutos)
      python3 scripts/field_drainage.py pasta-de-execução [--svg]   (uma execução; --svg desenha a rede no campo)
@@ -62,7 +63,7 @@ def fill_and_route(nx, ny, dx, dy, z0, land):
 
     z0: alturas em ordem de linha (c = j*nx + i); land: 1 para terra, 0 para mar.
     Devolve (z preenchido, receptor D8 de cada ponto, acumulação, pontos de terra do mais baixo ao mais alto,
-    quantos pontos estavam em depressões)."""
+    quantos pontos o preenchimento elevou: depressões e também áreas planas)."""
     n = nx * ny
     lo, hi = min(z0), max(z0)
     eps = 1e-6 * (hi - lo)
@@ -155,7 +156,7 @@ def analyse(run_dir, want_svg=False):
         on_trace.append(inside / steps)
     thr = STREAM_FRAC * land_n
     res = {'run': str(run_dir.relative_to(REPO)), 'land_cells': land_n, 'river_cells': len(river),
-           'depression_pct': 100.0 * filled_count / land_n, 'field_basin_pct': basin,
+           'raised_pct': 100.0 * filled_count / land_n, 'field_basin_pct': basin,
            'field_path_on_trace_pct': 100.0 * statistics.mean(on_trace) if on_trace else 0.0,
            'field_river_on_stream_pct': 100.0 * sum(acc[c] >= thr for c in river) / len(river) if river else 0.0,
            'no_receiver_cells': sum(1 for c in order if rec[c] < 0)}
@@ -263,10 +264,10 @@ def write_md(rows):
             fb, gb = mean(tr, c, 'field_basin_pct'), mean(tr, c, 'graph_basin_pct')
             cells.append('—' if fb is None else f'{br(fb)} / {br(gb)}')
         md.append(f'| {tr} | ' + ' | '.join(cells) + ' |')
-    md += ['\n## Terra em depressões antes do preenchimento (%)\n',
+    md += ['\n## Terra elevada pelo preenchimento: depressões e áreas planas (%)\n',
            '| Traçado | ' + ' | '.join(names[c] for c in conds) + ' |', '|---|' + '---|' * len(conds)]
     for tr in traces:
-        md.append(f'| {tr} | ' + ' | '.join('—' if mean(tr, c, 'depression_pct') is None else br(mean(tr, c, 'depression_pct'))
+        md.append(f'| {tr} | ' + ' | '.join('—' if mean(tr, c, 'raised_pct') is None else br(mean(tr, c, 'raised_pct'))
                                             for c in conds) + ' |')
     md += ['\n## Caminho sobre o traçado e rio na rede de canais, no campo (%)\n',
            '| Traçado | ' + ' | '.join(names[c] for c in conds) + ' |', '|---|' + '---|' * len(conds)]
