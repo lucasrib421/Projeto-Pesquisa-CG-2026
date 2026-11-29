@@ -57,7 +57,9 @@ label { display:inline-flex; gap:8px; align-items:center; cursor:pointer; }
 .badges b { font-size:15px; } .badges span { color:var(--muted); }
 .viewer { position:relative; }
 .viewer .pic { display:none; }
-.viewer[data-view="0"] .pic:nth-of-type(1), .viewer[data-view="1"] .pic:nth-of-type(2) { display:block; }
+.viewer[data-view="0"] .pic:nth-of-type(1), .viewer[data-view="1"] .pic:nth-of-type(2), .viewer[data-view="2"] .pic:nth-of-type(3) { display:block; }
+.pic img.drain { position:absolute; inset:0; height:100%; }
+.figure { max-width:680px; margin:16px auto 0; } .figure img { width:100%; display:block; border:1px solid var(--line); border-radius:12px; background:#fff; }
 .pic { position:relative; } .pic img { width:100%; aspect-ratio:1; display:block; border-radius:8px; } .isos { background:#fff; }
 .nav { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:8px; }
 .nav button { width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--fg);
@@ -80,6 +82,16 @@ tr.best th, tr.best td { background:var(--best); font-weight:600; }
 dl.metrics { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:4px 24px; font-size:14px; margin-top:16px; }
 dl.metrics dt { font-weight:600; margin-top:8px; } dl.metrics dd { margin:0; color:var(--muted); }
 
+.diffs { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:16px; }
+.diff { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.diff h3 { font-size:17px; margin:4px 0 6px; } .diff p { margin:0; font-size:15px; }
+.status { display:inline-block; font-size:12px !important; font-weight:600; text-transform:uppercase; letter-spacing:1px;
+           padding:2px 8px; border-radius:6px; }
+.status.done { background:var(--best); color:var(--river); } .status.open { background:var(--chip); color:var(--accent); }
+.timeline { list-style:none; padding:0; margin:16px 0 0; border-left:3px solid var(--accent); }
+.timeline li { display:grid; grid-template-columns:110px 1fr auto; gap:4px 16px; padding:10px 0 10px 16px; border-bottom:1px solid var(--line); }
+.timeline .when { font-weight:600; color:var(--accent); } .timeline .who { color:var(--muted); font-size:14px; }
+@media (max-width:640px) { .timeline li { grid-template-columns:1fr; } }
 .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-top:16px; }
 .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
 .box h3 { margin:0 0 8px; font-size:18px; } .box ul { margin:0; padding-left:20px; } .box li { margin:4px 0; }
@@ -107,7 +119,7 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
 <section class="summary" aria-label="Resumo">
   <div><h3>O problema</h3><p>O artigo de Huftier et al. (2026) gera terrenos a partir de curvas de nível, mas os autores apontam que <b>rios continuam difíceis</b>: só podem ser sugeridos pintando um mapa de probabilidade.</p></div>
   <div><h3>A proposta</h3><p>Deixar o usuário <b>desenhar o rio e dizer a altura do leito</b>. Os pontos do rio passam a ser pontos de partida do crescimento que gera o terreno, cada um na altura pedida.</p></div>
-  <div><h3>O resultado</h3><p>A altura do leito passa a ser controlada, sem criar poças. Com um <b>atraso de 2 níveis</b>, o rio forma um canal dentro de um vale: 86% do leito fica abaixo das duas margens.</p></div>
+  <div><h3>O resultado</h3><p>A altura do leito passa a ser controlada, sem criar poças. Com um <b>atraso de 2 níveis</b>, o rio forma um canal dentro de um vale: 86% do leito fica abaixo das duas margens. Mas, pela drenagem, esse vale <b>não capta mais água</b> que o terreno natural: há uma troca entre forma e captação.</p></div>
 </section>
 
 <h2>Como o algoritmo do artigo funciona</h2>
@@ -124,9 +136,10 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
   <span>Isolinhas: <i class="ramp"></i> baixo → alto (branco = mar)</span>
   <span>Terreno: <i class="gray"></i> baixo → alto (preto = mar)</span>
   <span><i class="dash"></i> traçado do rio</span>
+  <span>Drenagem: linhas azuis = caminho da água (mais grossa = mais água)</span>
   <label><input type="checkbox" id="river" checked> mostrar traçado</label>
   <span>Ver em todos: <span class="switch" role="group" aria-label="Ver em todos os métodos">
-    <button type="button" data-all="0" aria-pressed="true">Isolinhas</button><button type="button" data-all="1" aria-pressed="false">Terreno</button>
+    <button type="button" data-all="0" aria-pressed="true">Isolinhas</button><button type="button" data-all="1" aria-pressed="false">Terreno</button><button type="button" data-all="2" aria-pressed="false">Drenagem</button>
   </span></span>
 </div>
 <div class="methods">
@@ -137,6 +150,7 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
   <div class="viewer" data-view="0">
     <div class="pic"><img src="results/experiment-river/perfil-baixo/baseline/seed-239/isos.svg" alt="Isolinhas: Método original" class="isos" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
     <div class="pic"><img src="results/experiment-river/perfil-baixo/baseline/seed-239/terrain.png" alt="Terreno: Método original" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
+    <div class="pic"><img src="results/experiment-river/perfil-baixo/baseline/seed-239/terrain.png" alt="" loading="lazy"><img class="drain" src="results/experiment-river/perfil-baixo/baseline/seed-239/drainage.svg" alt="Drenagem: Método original" loading="lazy"></div>
     <div class="nav">
       <button type="button" class="prev" aria-label="Imagem anterior">‹</button>
       <span class="label" aria-live="polite">Isolinhas</span>
@@ -153,6 +167,7 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
   <div class="viewer" data-view="0">
     <div class="pic"><img src="results/experiment-delay/perfil-baixo/control/seed-239/isos.svg" alt="Isolinhas: Controle" class="isos" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
     <div class="pic"><img src="results/experiment-delay/perfil-baixo/control/seed-239/terrain.png" alt="Terreno: Controle" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
+    <div class="pic"><img src="results/experiment-delay/perfil-baixo/control/seed-239/terrain.png" alt="" loading="lazy"><img class="drain" src="results/experiment-delay/perfil-baixo/control/seed-239/drainage.svg" alt="Drenagem: Controle" loading="lazy"></div>
     <div class="nav">
       <button type="button" class="prev" aria-label="Imagem anterior">‹</button>
       <span class="label" aria-live="polite">Isolinhas</span>
@@ -169,6 +184,7 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
   <div class="viewer" data-view="0">
     <div class="pic"><img src="results/experiment-delay/perfil-baixo/channel-dnever/seed-239/isos.svg" alt="Isolinhas: Canal que nunca espalha" class="isos" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
     <div class="pic"><img src="results/experiment-delay/perfil-baixo/channel-dnever/seed-239/terrain.png" alt="Terreno: Canal que nunca espalha" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
+    <div class="pic"><img src="results/experiment-delay/perfil-baixo/channel-dnever/seed-239/terrain.png" alt="" loading="lazy"><img class="drain" src="results/experiment-delay/perfil-baixo/channel-dnever/seed-239/drainage.svg" alt="Drenagem: Canal que nunca espalha" loading="lazy"></div>
     <div class="nav">
       <button type="button" class="prev" aria-label="Imagem anterior">‹</button>
       <span class="label" aria-live="polite">Isolinhas</span>
@@ -185,6 +201,7 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
   <div class="viewer" data-view="0">
     <div class="pic"><img src="results/experiment-delay/perfil-baixo/channel-d2/seed-239/isos.svg" alt="Isolinhas: Canal com atraso D = 2" class="isos" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
     <div class="pic"><img src="results/experiment-delay/perfil-baixo/channel-d2/seed-239/terrain.png" alt="Terreno: Canal com atraso D = 2" loading="lazy"><svg viewBox="0 0 1000 1000" class="river" aria-hidden="true"><polyline points="531.7,371.6 531.7,391.1 502.4,430.2 500.5,449.7 506.3,469.2 518.1,488.8 528.8,508.3 537.6,527.8 543.5,547.4 546.4,566.9 550.3,586.4 552.2,606.0 554.2,625.5 556.2,645.0 557.1,664.6 560.1,684.1 563.0,703.6 567.9,723.1 571.8,742.7 569.8,762.2 573.7,781.7 529.8,801.3 516.1,820.8 497.6,840.3 441.9,859.9 429.2,879.4"/></svg></div>
+    <div class="pic"><img src="results/experiment-delay/perfil-baixo/channel-d2/seed-239/terrain.png" alt="" loading="lazy"><img class="drain" src="results/experiment-delay/perfil-baixo/channel-d2/seed-239/drainage.svg" alt="Drenagem: Canal com atraso D = 2" loading="lazy"></div>
     <div class="nav">
       <button type="button" class="prev" aria-label="Imagem anterior">‹</button>
       <span class="label" aria-live="polite">Isolinhas</span>
@@ -209,6 +226,21 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
   <div><dt>Degrau</dt><dd>Quanto uma margem ficou mais alta que a outra, além da diferença que já existe no terreno natural.</dd></div>
 </dl>
 
+<h2>Validação por drenagem</h2>
+<p class="intro">A forma do vale não diz se o terreno funciona como um rio. Seguimos a água: cada ponto manda a água para o vizinho mais baixo, até o mar.
+O critério de "bom resultado" foi fixado <b>antes</b> de rodar: o rio desenhado precisa drenar <b>pelo menos tão bem quanto o método original</b> nas três métricas abaixo, sem perder o que já foi conquistado (sem poças, erro no leito e entalhe). Diferenças em pontos percentuais (p.p.).</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">Leito entalhado</th><th scope="col">Caminho da água sobre o rio</th><th scope="col">Leito na rede de canais</th><th scope="col">Bacia do rio</th><th scope="col">Bacia − original</th><th scope="col">Critério</th></tr></thead>
+<tbody><tr><th scope="row">Controle (sem rio)</th><td>0,9%</td><td>38,0%</td><td>19,7%</td><td>32,7%</td><td>−20,1 p.p.</td><td>—</td></tr><tr><th scope="row">Método original</th><td>0,0%</td><td>85,0%</td><td>50,4%</td><td>52,8%</td><td>—</td><td>referência</td></tr><tr><th scope="row">Rio como semente (D = 0)</th><td>0,4%</td><td>99,8%</td><td>83,6%</td><td>49,2%</td><td>−3,6 p.p.</td><td>não passa</td></tr><tr><th scope="row">Canal com atraso D = 1</th><td>64,6%</td><td>99,8%</td><td>84,0%</td><td>41,4%</td><td>−11,4 p.p.</td><td>não passa</td></tr><tr class="best"><th scope="row">Canal com atraso D = 2</th><td>85,9%</td><td>99,8%</td><td>82,8%</td><td>32,7%</td><td>−20,1 p.p.</td><td>não passa</td></tr><tr><th scope="row">Canal que nunca espalha</th><td>85,9%</td><td>99,8%</td><td>82,8%</td><td>12,5%</td><td>−40,3 p.p.</td><td>não passa</td></tr></tbody></table></div>
+<dl class="metrics">
+  <div><dt>Caminho da água sobre o rio</dt><dd>Partindo de cada ponto do leito, a parte do caminho até o mar que fica a até 20 m do traçado. No nosso método é quase garantido, porque o leito desce em fila até a foz.</dd></div>
+  <div><dt>Leito na rede de canais</dt><dd>Parte do rio que recebe a água de pelo menos 30 pontos (≈ 1% do terreno): o leito é de fato um canal coletor.</dd></div>
+  <div><dt>Bacia do rio</dt><dd>Parte do terreno cuja água passa pelo rio antes de chegar ao mar: o rio capta a água das encostas.</dd></div>
+</dl>
+<p class="intro">Nenhuma variante passa, sempre pela bacia: o canal D = 2 conduz a água pelo leito melhor que o método original, mas a bacia fica em 32,7%, contra 52,8% do original e o mesmo valor do terreno sem rio.</p>
+<div class="figure"><img src="results/summary/tradeoff-baixo.svg" alt="Gráfico: leito entalhado no eixo horizontal e bacia do rio no eixo vertical. Quanto mais o rio atrasa o espalhamento, mais entalha e menos água capta." loading="lazy"></div>
+<p class="intro">A troca entre forma e captação: quando o rio espalha o crescimento, as encostas se inclinam para ele e captam água, mas o leito não entalha. Quando o rio atrasa ou nunca espalha, o leito entalha, mas as encostas continuam inclinadas para a costa. O ideal (canto superior direito) ainda não foi alcançado por nenhuma variante.</p>
+
 <h2>O que aprendemos</h2>
 <div class="cols">
 <div class="box"><h3>Aprendizados</h3><ul>
@@ -216,14 +248,26 @@ footer { margin-top:48px; font-size:13px; color:var(--muted); }
 <li>Se o rio espalha o crescimento na hora, ele "puxa" as margens junto: o terreno desce num corredor largo, sem forma de vale. O método original faz o mesmo (leito entalhado: 0%).</li>
 <li>Se o rio nunca espalha, o leito fica entalhado (86%), mas o rio vira parede e cria um degrau (+0,07).</li>
 <li>Com atraso de 2 níveis, os dois efeitos se combinam: entalhe de 86%, corredor +0,07 e degrau −0,06.</li>
+<li>Mas a drenagem mostra o custo: quanto mais o rio entalha, menos água das encostas chega até ele (bacia de 33% no D = 2, contra 53% no método original).</li>
 </ul></div>
 <div class="box"><h3>Limitações e próximos passos</h3><ul>
 <li>O canal tem a largura de um ponto do grafo (~17 m); o rio da Figura 11 tem ~50 m.</li>
 <li>Um único traçado de rio e perfis de leito escolhidos pela equipe.</li>
-<li>Medidas nas 12 alturas do grafo; área de drenagem e ordem de Strahler ainda não medidas.</li>
+<li>Medidas nas 12 alturas do grafo, inclusive a drenagem; ainda não no terreno interpolado.</li>
+<li>Nenhuma variante capta tanta água quanto o método original; próximo passo: semear também as encostas em volta do canal.</li>
 <li>Algumas métricas iniciais estavam erradas e foram corrigidas; o histórico está no repositório.</li>
 </ul></div>
 </div>
+
+<h2>Dificuldades encontradas</h2>
+<p class="intro">As principais barreiras técnicas até aqui. Detalhes, causas e o que foi feito em cada uma estão no
+<a href="https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/main/docs/checkpoint2.md">documento do Checkpoint 2</a>.</p>
+<div class="diffs"><div class="diff"><p class="status done">resolvida</p><h3>Fazer o código original rodar</h3><p>Feito para Windows: erros de compilação, pastas não encontradas, caminhos com maiúsculas trocadas que falhavam sem mensagem de erro.</p></div><div class="diff"><p class="status done">resolvida</p><h3>Reprodutibilidade</h3><p>A mesma entrada gerava terrenos diferentes: o Qt embaralha a ordem dos conjuntos a cada execução. Fixado com QT_HASH_SEED=0.</p></div><div class="diff"><p class="status done">resolvida</p><h3>Entender o algoritmo por dentro</h3><p>Alturas normalizadas entre 0 e 1 e só 12 alturas possíveis, o que define um erro mínimo inevitável no leito.</p></div><div class="diff"><p class="status done">resolvida</p><h3>Métricas que enganaram</h3><p>Três métricas iniciais indicavam sucesso enquanto as imagens não mostravam o rio. Corrigidas, com um modo de controle como referência.</p></div><div class="diff"><p class="status done">resolvida</p><h3>O rio não formava vale</h3><p>O rio puxava as margens junto (corredor raso) ou virava parede (degrau). Resolvido com o atraso de espalhamento D = 2.</p></div><div class="diff"><p class="status open">em aberto</p><h3>O vale não capta a água das encostas</h3><p>Pela drenagem, o canal D = 2 conduz a água pelo leito, mas a parte do terreno que drena para o rio fica igual à do terreno sem rio. Há uma troca entre forma do vale e captação.</p></div><div class="diff"><p class="status open">em aberto</p><h3>Erosão e render do código original</h3><p>Caminhos de shader quebrados no código dos autores. Fora do escopo; não afeta o experimento.</p></div></div>
+
+<h2>Plano até a entrega</h2>
+<p class="intro">Artigo em 29/11 e apresentação final em 03/12. Riscos e plano B no
+<a href="https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026/blob/main/docs/checkpoint2.md#riscos">documento do Checkpoint 2</a>.</p>
+<ol class="timeline"><li><span class="when">13–16/11</span><span class="what">Robustez: 10 sementes aleatórias e um segundo traçado de rio (braço direito da Figura 11)</span><span class="who">[definir]</span></li><li><span class="when">13–16/11</span><span class="what">Reduzir o tamanho dos resultados no repositório (não versionar dados que se regeneram de forma idêntica)</span><span class="who">[definir]</span></li><li><span class="when">16–21/11</span><span class="what">Métricas do plano original: área de drenagem e ordem de Strahler, no terreno interpolado</span><span class="who">[definir]</span></li><li><span class="when">13–24/11</span><span class="what">Artigo em LaTeX: introdução, trabalhos relacionados, método, experimentos, resultados, limitações</span><span class="who">[definir]</span></li><li><span class="when">18–22/11</span><span class="what">(Se houver tempo) Largura do rio: semear uma faixa em volta do traçado</span><span class="who">[definir]</span></li><li><span class="when">22–25/11</span><span class="what">Figuras e tabelas finais a partir dos scripts; teste de reprodução numa máquina limpa</span><span class="who">[definir]</span></li><li><span class="when">26–28/11</span><span class="what">Revisão final do artigo e do repositório por toda a equipe</span><span class="who">Todos</span></li><li><span class="when">29/11</span><span class="what">Entrega do artigo (PDF e fontes LaTeX no GitHub)</span><span class="who">Todos</span></li><li><span class="when">30/11–03/12</span><span class="what">Slides e ensaio da apresentação final</span><span class="who">Todos</span></li></ol>
 
 <h2>Explorar e reproduzir</h2>
 <details><summary>Páginas interativas e dados</summary><ul>
@@ -245,14 +289,14 @@ python3 scripts/site_page.py       # regenera esta página</code></pre>
 </main>
 <script>
 document.getElementById('river').addEventListener('change', e => document.body.classList.toggle('hide-river', !e.target.checked));
-const labels = ['Isolinhas', 'Terreno'];
+const labels = ['Isolinhas', 'Terreno', 'Drenagem'];
 function show(viewer, i) {
   viewer.dataset.view = i;
   viewer.querySelector('.label').textContent = labels[i];
 }
 document.querySelectorAll('.viewer').forEach(v => {
-  v.querySelector('.prev').addEventListener('click', () => show(v, (+v.dataset.view + 1) % 2));
-  v.querySelector('.next').addEventListener('click', () => show(v, (+v.dataset.view + 1) % 2));
+  v.querySelector('.prev').addEventListener('click', () => show(v, (+v.dataset.view + 2) % 3));
+  v.querySelector('.next').addEventListener('click', () => show(v, (+v.dataset.view + 1) % 3));
 });
 document.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.viewer').forEach(v => show(v, +b.dataset.all));

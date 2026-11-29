@@ -113,6 +113,7 @@ for key, tag, how, see in methods:
   <div class="viewer" data-view="0">
     <div class="pic"><img src="{base}/{PROFILE}/{mode}/seed-{SEED}/isos.svg" alt="Isolinhas: {html.escape(title[key])}" class="isos" loading="lazy">{overlay}</div>
     <div class="pic"><img src="{base}/{PROFILE}/{mode}/seed-{SEED}/terrain.png" alt="Terreno: {html.escape(title[key])}" loading="lazy">{overlay}</div>
+    <div class="pic"><img src="{base}/{PROFILE}/{mode}/seed-{SEED}/terrain.png" alt="" loading="lazy"><img class="drain" src="{base}/{PROFILE}/{mode}/seed-{SEED}/drainage.svg" alt="Drenagem: {html.escape(title[key])}" loading="lazy"></div>
     <div class="nav">
       <button type="button" class="prev" aria-label="Imagem anterior">‹</button>
       <span class="label" aria-live="polite">Isolinhas</span>
@@ -134,6 +135,54 @@ for key, _, _, _, _ in variants:
                   f'<td>{err}</td><td>{num(s["incised"], 1)}%</td><td>{cor}</td><td>{step}</td></tr>')
 
 d2, never, base = stats['d2'], stats['dnever'], stats['baseline']
+
+# Drenagem: lida de results/summary/perfil-baixo.csv (scripts/summary.py)
+drain = {r['variant']: r for r in load(REPO / 'results' / 'summary' / f'{PROFILE}.csv')}
+dv = lambda mode, key: float(drain[mode][key])
+drain_variants = [('control', 'Controle (sem rio)'), ('baseline', 'Método original'), ('reserve', 'Rio como semente (D = 0)'),
+                  ('channel-d1', 'Canal com atraso D = 1'), ('channel-d2', 'Canal com atraso D = 2'),
+                  ('channel', 'Canal que nunca espalha')]
+drain_rows = ''
+for mode, label in drain_variants:
+    basin_diff = dv(mode, 'river_basin_pct') - dv('baseline', 'river_basin_pct')
+    verdict = ('referência' if mode == 'baseline' else '—' if mode == 'control'
+               else 'passa' if all(dv(mode, k) >= dv('baseline', k) for k in
+                                   ('path_on_trace_pct', 'river_on_stream_pct', 'river_basin_pct')) else 'não passa')
+    cls = ' class="best"' if mode == 'channel-d2' else ''
+    drain_rows += (f'<tr{cls}><th scope="row">{label}</th><td>{num(dv(mode, "riverbed_incised_both_pct"), 1)}%</td>'
+                   f'<td>{num(dv(mode, "path_on_trace_pct"), 1)}%</td><td>{num(dv(mode, "river_on_stream_pct"), 1)}%</td>'
+                   f'<td>{num(dv(mode, "river_basin_pct"), 1)}%</td>'
+                   f'<td>{"—" if mode == "baseline" else num(basin_diff, 1, True) + " p.p."}</td><td>{verdict}</td></tr>')
+basin_d2, basin_base = dv('channel-d2', 'river_basin_pct'), dv('baseline', 'river_basin_pct')
+
+# Plano de conclusão: lido da tabela de docs/checkpoint2.md (fonte única para o documento e a página)
+PLAN_DOC = REPO / 'docs' / 'checkpoint2.md'
+plan_text = PLAN_DOC.read_text()
+plan_lines = plan_text[plan_text.index('## Plano até a entrega'):].split('\n## ')[0].splitlines()
+plan_rows = [[c.strip() for c in l.strip('|').split('|')] for l in plan_lines if l.startswith('|')][2:]
+plan_html = ''.join(
+    f'<li><span class="when">{html.escape(r[0])}</span><span class="what">{html.escape(r[1])}</span>'
+    f'<span class="who">{html.escape(r[3])}</span></li>' for r in plan_rows)
+
+difficulties = [
+    ('Fazer o código original rodar', 'resolvida',
+     'Feito para Windows: erros de compilação, pastas não encontradas, caminhos com maiúsculas trocadas que falhavam sem mensagem de erro.'),
+    ('Reprodutibilidade', 'resolvida',
+     'A mesma entrada gerava terrenos diferentes: o Qt embaralha a ordem dos conjuntos a cada execução. Fixado com QT_HASH_SEED=0.'),
+    ('Entender o algoritmo por dentro', 'resolvida',
+     'Alturas normalizadas entre 0 e 1 e só 12 alturas possíveis, o que define um erro mínimo inevitável no leito.'),
+    ('Métricas que enganaram', 'resolvida',
+     'Três métricas iniciais indicavam sucesso enquanto as imagens não mostravam o rio. Corrigidas, com um modo de controle como referência.'),
+    ('O rio não formava vale', 'resolvida',
+     'O rio puxava as margens junto (corredor raso) ou virava parede (degrau). Resolvido com o atraso de espalhamento D = 2.'),
+    ('O vale não capta a água das encostas', 'em aberto',
+     'Pela drenagem, o canal D = 2 conduz a água pelo leito, mas a parte do terreno que drena para o rio fica igual à do terreno sem rio. Há uma troca entre forma do vale e captação.'),
+    ('Erosão e render do código original', 'em aberto',
+     'Caminhos de shader quebrados no código dos autores. Fora do escopo; não afeta o experimento.'),
+]
+diff_html = ''.join(
+    f'<div class="diff"><p class="status {"open" if s == "em aberto" else "done"}">{s}</p><h3>{html.escape(n)}</h3><p>{html.escape(d)}</p></div>'
+    for n, s, d in difficulties)
 page = f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rios com elevação explícita</title>
@@ -193,7 +242,9 @@ label {{ display:inline-flex; gap:8px; align-items:center; cursor:pointer; }}
 .badges b {{ font-size:15px; }} .badges span {{ color:var(--muted); }}
 .viewer {{ position:relative; }}
 .viewer .pic {{ display:none; }}
-.viewer[data-view="0"] .pic:nth-of-type(1), .viewer[data-view="1"] .pic:nth-of-type(2) {{ display:block; }}
+.viewer[data-view="0"] .pic:nth-of-type(1), .viewer[data-view="1"] .pic:nth-of-type(2), .viewer[data-view="2"] .pic:nth-of-type(3) {{ display:block; }}
+.pic img.drain {{ position:absolute; inset:0; height:100%; }}
+.figure {{ max-width:680px; margin:16px auto 0; }} .figure img {{ width:100%; display:block; border:1px solid var(--line); border-radius:12px; background:#fff; }}
 .pic {{ position:relative; }} .pic img {{ width:100%; aspect-ratio:1; display:block; border-radius:8px; }} .isos {{ background:#fff; }}
 .nav {{ display:flex; align-items:center; justify-content:center; gap:12px; margin-top:8px; }}
 .nav button {{ width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--fg);
@@ -216,6 +267,16 @@ tr.best th, tr.best td {{ background:var(--best); font-weight:600; }}
 dl.metrics {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:4px 24px; font-size:14px; margin-top:16px; }}
 dl.metrics dt {{ font-weight:600; margin-top:8px; }} dl.metrics dd {{ margin:0; color:var(--muted); }}
 
+.diffs {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:16px; }}
+.diff {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }}
+.diff h3 {{ font-size:17px; margin:4px 0 6px; }} .diff p {{ margin:0; font-size:15px; }}
+.status {{ display:inline-block; font-size:12px !important; font-weight:600; text-transform:uppercase; letter-spacing:1px;
+           padding:2px 8px; border-radius:6px; }}
+.status.done {{ background:var(--best); color:var(--river); }} .status.open {{ background:var(--chip); color:var(--accent); }}
+.timeline {{ list-style:none; padding:0; margin:16px 0 0; border-left:3px solid var(--accent); }}
+.timeline li {{ display:grid; grid-template-columns:110px 1fr auto; gap:4px 16px; padding:10px 0 10px 16px; border-bottom:1px solid var(--line); }}
+.timeline .when {{ font-weight:600; color:var(--accent); }} .timeline .who {{ color:var(--muted); font-size:14px; }}
+@media (max-width:640px) {{ .timeline li {{ grid-template-columns:1fr; }} }}
 .cols {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-top:16px; }}
 .box {{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }}
 .box h3 {{ margin:0 0 8px; font-size:18px; }} .box ul {{ margin:0; padding-left:20px; }} .box li {{ margin:4px 0; }}
@@ -243,7 +304,7 @@ footer {{ margin-top:48px; font-size:13px; color:var(--muted); }}
 <section class="summary" aria-label="Resumo">
   <div><h3>O problema</h3><p>O artigo de Huftier et al. (2026) gera terrenos a partir de curvas de nível, mas os autores apontam que <b>rios continuam difíceis</b>: só podem ser sugeridos pintando um mapa de probabilidade.</p></div>
   <div><h3>A proposta</h3><p>Deixar o usuário <b>desenhar o rio e dizer a altura do leito</b>. Os pontos do rio passam a ser pontos de partida do crescimento que gera o terreno, cada um na altura pedida.</p></div>
-  <div><h3>O resultado</h3><p>A altura do leito passa a ser controlada, sem criar poças. Com um <b>atraso de 2 níveis</b>, o rio forma um canal dentro de um vale: {num(d2["incised"], 0)}% do leito fica abaixo das duas margens.</p></div>
+  <div><h3>O resultado</h3><p>A altura do leito passa a ser controlada, sem criar poças. Com um <b>atraso de 2 níveis</b>, o rio forma um canal dentro de um vale: {num(d2["incised"], 0)}% do leito fica abaixo das duas margens. Mas, pela drenagem, esse vale <b>não capta mais água</b> que o terreno natural: há uma troca entre forma e captação.</p></div>
 </section>
 
 <h2>Como o algoritmo do artigo funciona</h2>
@@ -260,9 +321,10 @@ footer {{ margin-top:48px; font-size:13px; color:var(--muted); }}
   <span>Isolinhas: <i class="ramp"></i> baixo → alto (branco = mar)</span>
   <span>Terreno: <i class="gray"></i> baixo → alto (preto = mar)</span>
   <span><i class="dash"></i> traçado do rio</span>
+  <span>Drenagem: linhas azuis = caminho da água (mais grossa = mais água)</span>
   <label><input type="checkbox" id="river" checked> mostrar traçado</label>
   <span>Ver em todos: <span class="switch" role="group" aria-label="Ver em todos os métodos">
-    <button type="button" data-all="0" aria-pressed="true">Isolinhas</button><button type="button" data-all="1" aria-pressed="false">Terreno</button>
+    <button type="button" data-all="0" aria-pressed="true">Isolinhas</button><button type="button" data-all="1" aria-pressed="false">Terreno</button><button type="button" data-all="2" aria-pressed="false">Drenagem</button>
   </span></span>
 </div>
 <div class="methods">{cards}
@@ -281,6 +343,21 @@ footer {{ margin-top:48px; font-size:13px; color:var(--muted); }}
   <div><dt>Degrau</dt><dd>Quanto uma margem ficou mais alta que a outra, além da diferença que já existe no terreno natural.</dd></div>
 </dl>
 
+<h2>Validação por drenagem</h2>
+<p class="intro">A forma do vale não diz se o terreno funciona como um rio. Seguimos a água: cada ponto manda a água para o vizinho mais baixo, até o mar.
+O critério de "bom resultado" foi fixado <b>antes</b> de rodar: o rio desenhado precisa drenar <b>pelo menos tão bem quanto o método original</b> nas três métricas abaixo, sem perder o que já foi conquistado (sem poças, erro no leito e entalhe). Diferenças em pontos percentuais (p.p.).</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Método</th><th scope="col">Leito entalhado</th><th scope="col">Caminho da água sobre o rio</th><th scope="col">Leito na rede de canais</th><th scope="col">Bacia do rio</th><th scope="col">Bacia − original</th><th scope="col">Critério</th></tr></thead>
+<tbody>{drain_rows}</tbody></table></div>
+<dl class="metrics">
+  <div><dt>Caminho da água sobre o rio</dt><dd>Partindo de cada ponto do leito, a parte do caminho até o mar que fica a até 20 m do traçado. No nosso método é quase garantido, porque o leito desce em fila até a foz.</dd></div>
+  <div><dt>Leito na rede de canais</dt><dd>Parte do rio que recebe a água de pelo menos 30 pontos (≈ 1% do terreno): o leito é de fato um canal coletor.</dd></div>
+  <div><dt>Bacia do rio</dt><dd>Parte do terreno cuja água passa pelo rio antes de chegar ao mar: o rio capta a água das encostas.</dd></div>
+</dl>
+<p class="intro">Nenhuma variante passa, sempre pela bacia: o canal D = 2 conduz a água pelo leito melhor que o método original, mas a bacia fica em {num(basin_d2, 1)}%, contra {num(basin_base, 1)}% do original e o mesmo valor do terreno sem rio.</p>
+<div class="figure"><img src="results/summary/tradeoff-{PROFILE.split('-')[1]}.svg" alt="Gráfico: leito entalhado no eixo horizontal e bacia do rio no eixo vertical. Quanto mais o rio atrasa o espalhamento, mais entalha e menos água capta." loading="lazy"></div>
+<p class="intro">A troca entre forma e captação: quando o rio espalha o crescimento, as encostas se inclinam para ele e captam água, mas o leito não entalha. Quando o rio atrasa ou nunca espalha, o leito entalha, mas as encostas continuam inclinadas para a costa. O ideal (canto superior direito) ainda não foi alcançado por nenhuma variante.</p>
+
 <h2>O que aprendemos</h2>
 <div class="cols">
 <div class="box"><h3>Aprendizados</h3><ul>
@@ -288,14 +365,26 @@ footer {{ margin-top:48px; font-size:13px; color:var(--muted); }}
 <li>Se o rio espalha o crescimento na hora, ele "puxa" as margens junto: o terreno desce num corredor largo, sem forma de vale. O método original faz o mesmo (leito entalhado: {num(base["incised"], 0)}%).</li>
 <li>Se o rio nunca espalha, o leito fica entalhado ({num(never["incised"], 0)}%), mas o rio vira parede e cria um degrau ({num(never["step"], 2, True)}).</li>
 <li>Com atraso de 2 níveis, os dois efeitos se combinam: entalhe de {num(d2["incised"], 0)}%, corredor {num(d2["corridor"], 2, True)} e degrau {num(d2["step"], 2, True)}.</li>
+<li>Mas a drenagem mostra o custo: quanto mais o rio entalha, menos água das encostas chega até ele (bacia de {num(basin_d2, 0)}% no D = 2, contra {num(basin_base, 0)}% no método original).</li>
 </ul></div>
 <div class="box"><h3>Limitações e próximos passos</h3><ul>
 <li>O canal tem a largura de um ponto do grafo (~17 m); o rio da Figura 11 tem ~50 m.</li>
 <li>Um único traçado de rio e perfis de leito escolhidos pela equipe.</li>
-<li>Medidas nas 12 alturas do grafo; área de drenagem e ordem de Strahler ainda não medidas.</li>
+<li>Medidas nas 12 alturas do grafo, inclusive a drenagem; ainda não no terreno interpolado.</li>
+<li>Nenhuma variante capta tanta água quanto o método original; próximo passo: semear também as encostas em volta do canal.</li>
 <li>Algumas métricas iniciais estavam erradas e foram corrigidas; o histórico está no repositório.</li>
 </ul></div>
 </div>
+
+<h2>Dificuldades encontradas</h2>
+<p class="intro">As principais barreiras técnicas até aqui. Detalhes, causas e o que foi feito em cada uma estão no
+<a href="{REPO_URL}/blob/main/docs/checkpoint2.md">documento do Checkpoint 2</a>.</p>
+<div class="diffs">{diff_html}</div>
+
+<h2>Plano até a entrega</h2>
+<p class="intro">Artigo em 29/11 e apresentação final em 03/12. Riscos e plano B no
+<a href="{REPO_URL}/blob/main/docs/checkpoint2.md#riscos">documento do Checkpoint 2</a>.</p>
+<ol class="timeline">{plan_html}</ol>
 
 <h2>Explorar e reproduzir</h2>
 <details><summary>Páginas interativas e dados</summary><ul>
@@ -317,14 +406,14 @@ python3 scripts/site_page.py       # regenera esta página</code></pre>
 </main>
 <script>
 document.getElementById('river').addEventListener('change', e => document.body.classList.toggle('hide-river', !e.target.checked));
-const labels = ['Isolinhas', 'Terreno'];
+const labels = ['Isolinhas', 'Terreno', 'Drenagem'];
 function show(viewer, i) {{
   viewer.dataset.view = i;
   viewer.querySelector('.label').textContent = labels[i];
 }}
 document.querySelectorAll('.viewer').forEach(v => {{
-  v.querySelector('.prev').addEventListener('click', () => show(v, (+v.dataset.view + 1) % 2));
-  v.querySelector('.next').addEventListener('click', () => show(v, (+v.dataset.view + 1) % 2));
+  v.querySelector('.prev').addEventListener('click', () => show(v, (+v.dataset.view + 2) % 3));
+  v.querySelector('.next').addEventListener('click', () => show(v, (+v.dataset.view + 1) % 3));
 }});
 document.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => {{
   document.querySelectorAll('.viewer').forEach(v => show(v, +b.dataset.all));
