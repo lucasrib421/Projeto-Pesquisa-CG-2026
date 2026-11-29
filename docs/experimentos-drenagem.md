@@ -56,17 +56,30 @@ Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores)
 
 ## Como reproduzir
 
-Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: dependências e compilação).
+Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: dependências e compilação). As análises usam só Python 3 com a biblioteca padrão.
 
+0. **Partindo de um clone novo:**
+   ```bash
+   git clone https://github.com/lucasrib421/Projeto-Pesquisa-CG-2026.git && cd Projeto-Pesquisa-CG-2026
+   git switch experimentos-drenagem      # branch destes experimentos
+   ```
+   Dependências de compilação: as mesmas do README, em "Dependências" (`scripts/setup.sh` confere e indica o que falta).
 1. **Compilar o código atual** (com a opção `--seed-band`) em uma pasta separada, para não tocar no `build/` usado nas execuções publicadas:
    ```bash
    APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh
    ```
-2. **Conferir a reprodução** (cerca de 1 min). Gera de novo a semente 239 de cada variante nova numa pasta temporária e compara `nodes.csv`, nó a nó, com `results/`:
-   ```bash
-   bash scripts/repro-experimentos.sh verificar
-   ```
-   Resultado esperado: `idêntico` nas 13 linhas (8 dos experimentos 1 a 5, 3 do experimento 6, 1 do 7 e 1 do 8) e "Reprodução conferida". Conferido em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. A semente 239 de D = 1,5 do experimento 1 tinha sido gerada com o executável anterior (`build/`), e o executável novo a reproduz idêntica.
+2. **Conferir a reprodução.** Há duas formas; nenhuma altera `results/`.
+   - **Rápida** (cerca de 1 min): gera de novo a semente 239 de uma variante de cada experimento e compara `nodes.csv`, nó a nó, com `results/`.
+     ```bash
+     bash scripts/repro-experimentos.sh verificar
+     ```
+     Resultado esperado: `idêntico` nas 13 linhas (8 dos experimentos 1 a 5, 3 do experimento 6, 1 do 7 e 1 do 8) e "Reprodução conferida".
+   - **Completa** (de 10 a 20 min, com 4 execuções em paralelo): gera de novo **todas** as 285 execuções dos experimentos 1 a 8, com os argumentos reconstruídos do `run_info.txt` de cada uma, e compara todas.
+     ```bash
+     python3 scripts/verify_runs.py -j 4
+     ```
+     Resultado esperado: "285 de 285 execuções idênticas". **Conferido em 29/11/2026: 285 de 285.**
+   - Conferidas em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. As execuções do experimento 1 tinham sido geradas com o executável anterior (`build/`), e o executável novo as reproduz idênticas.
 3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 285 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 40 min. ❓ O tempo total não foi medido de uma vez.
    ```bash
    bash scripts/repro-experimentos.sh completo
@@ -79,7 +92,13 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
    - tabelas com o critério: `results/summary/perfil-baixo.md`, `perfil-terreno.md`, `perfil-baixo-experiment-confirm.md` (segundo traçado) e `perfil-rio-<k>-experiment-rivers.md` (rios do experimento 6);
    - visão geral dos 5 rios: `results/summary/rios.md` (`python3 scripts/rivers_summary.py`);
    - mecanismo da saturação (exp. 1): `python3 scripts/incision_depth.py results/experiment-delay/perfil-baixo` e `python3 scripts/incision_ceiling.py results/experiment-delay/perfil-baixo channel-dnever channel-d2`;
-   - mapas de drenagem: `results/<experimento>/perfil-<perfil>/<variante>/seed-<n>/drainage.svg` (abrir no navegador, junto do `terrain.png` da mesma pasta).
+   - mapas de drenagem: `results/<experimento>/perfil-<perfil>/<variante>/seed-<n>/drainage.svg` (abrir no navegador, junto do `terrain.png` da mesma pasta);
+   - figuras de síntese: `results/summary/troca-experimentos.svg` e `results/summary/tracados.svg` (`python3 scripts/experiments_figure.py`; o `analysis.sh` já as gera).
+6. **Conferir o gerador dos rios do experimento 6.** O `make_rivers.py` recusa sobrescrever `experiments/rivers/`, mas aceita uma pasta de saída. Gere numa pasta temporária e compare os hashes dos CSV e dos mapas P com `experiments/rivers/manifest.json`:
+   ```bash
+   python3 scripts/make_rivers.py /tmp/rios-conferir
+   ```
+   Conferido em 29/11/2026: 10 de 10 arquivos iguais aos congelados.
 
 **Onde fica cada coisa:**
 
@@ -94,10 +113,12 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
 | 7 | `scripts/experiment-band.sh` (`VARIANTS='pente-duplo:20,40,2,50+60,100,0,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-duplo` |
 | 8 | `CONDITIONS=pente-duplo bash scripts/experiment-rivers.sh` e `CONDITIONS=pente-duplo bash scripts/experiment-confirm.sh` | `results/experiment-rivers/perfil-rio-<1..5>/` e `results/experiment-confirm/perfil-baixo/` | `pente-duplo` |
 
-**Opção do AppIso usada nos experimentos 2 a 5:** `--seed-band interno,externo,deslocamento[,espaçamento]`, só no modo `channel`.
+**Opção do AppIso usada nos experimentos 2 a 8:** `--seed-band interno,externo,deslocamento[,espaçamento]`, só no modo `channel`.
 - Os três primeiros valores definem uma faixa de nós entre `interno` e `externo` metros do traçado, com alvo igual à caixa do leito mais `deslocamento` caixas.
 - Com `espaçamento > 0`, entram também os corredores a cada `espaçamento` metros, e os alvos passam a ser crescentes a partir do leito (sem poças).
+- A opção pode ser **repetida**: várias faixas ao mesmo tempo, como no experimento 7. O corredor vence a faixa, e entre corredores sobrepostos vale o menor alvo. Com uma faixa só, o comportamento é o mesmo de antes.
 - Sem a opção, o programa é idêntico ao das execuções publicadas.
+- O `run_info.txt` grava todas as faixas em `seed_bands=`. É isso que o `verify_runs.py` usa para refazer cada execução.
 - Cada execução registra no `run_info.txt`: `band_nodes`, `corridor_nodes`, `band_unreached` e `band_max_target_shift`. O `nodes.csv` ganha a coluna `band`, com 1 para faixa e 2 para corredor.
 
 **Arquivos que não vão para o git** (regeneráveis): `field.bin` e `domain.bin` de cada execução, além das pastas `build*/`.

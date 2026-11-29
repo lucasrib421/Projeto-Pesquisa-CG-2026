@@ -53,6 +53,7 @@ scripts/
   make_rivers.py         gera e congela os 5 rios do experimento 6 (experiments/rivers/)
   experiment-rivers.sh   experimento 6: as variantes nos 5 rios; rivers_summary.py faz a visão geral
   repro-experimentos.sh  confere (verificar) ou refaz (completo) os experimentos de drenagem
+  verify_runs.py         refaz todas as execuções dos experimentos de drenagem numa pasta temporária e compara nó a nó
   incision_depth.py, incision_ceiling.py  mecanismo da saturação do entalhe (experimento 1)
   (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
 paper/           artigo: manuscrito (artigo.md), fonte LaTeX (artigo.tex), figuras, bibliografia;
@@ -295,6 +296,7 @@ Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não faze
 ```bash
 APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band
 bash scripts/repro-experimentos.sh verificar                     # ~1 min: refaz a semente 239 de cada variante e compara
+python3 scripts/verify_runs.py -j 4                              # 10-20 min: refaz as 285 execuções e compara todas
 ```
 
 ## Arquivos do artigo

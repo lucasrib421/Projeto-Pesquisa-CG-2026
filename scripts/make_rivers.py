@@ -26,6 +26,8 @@ Regra (fixada antes de gerar qualquer terreno; ver docs/experimentos-drenagem.md
      efetiva de 50 m depois da potência 4), 512 x 512.
 
 Uso: python3 scripts/make_rivers.py      (recusa sobrescrever experiments/rivers/ se já existir)
+     python3 scripts/make_rivers.py /tmp/rios-conferir    (gera em outra pasta, para comparar os hashes com
+                                                          experiments/rivers/manifest.json)
 """
 import csv
 import hashlib
@@ -127,6 +129,9 @@ def admissible(curve, graph):
 
 
 def main():
+    global OUT
+    if len(sys.argv) > 1:
+        OUT = Path(sys.argv[1]).resolve()
     if OUT.exists():
         sys.exit(f'{OUT} já existe: os rios estão congelados; não regenerar depois de ver resultados')
     nodes = {int(r['id']): r for r in csv.DictReader(open(RUN / 'nodes.csv'))}
