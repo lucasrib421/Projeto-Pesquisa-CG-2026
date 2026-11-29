@@ -23,3 +23,5 @@ output/pdf/*.log
 output/pdf/*.out
 output/pdf/*.fls
 output/pdf/*.fdb_latexmk
+output/pdf/*.bcf
+output/pdf/*.run.xml
