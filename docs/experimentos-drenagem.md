@@ -11,6 +11,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 3 | E com corredores ligando a faixa ao leito? | Pente: corredores a cada 50 m, alvo crescente do leito para fora | 20 | Zero poças. Pente A: 30,9% de entalhe e 47,0% de bacia. Pente B: 3,6% e 62,3% (passa no critério original, sem entalhe). | `969e212` | `4574acb` |
 | 4 | A captação do pente B se repete em outro rio? | Segundo traçado do colega, com o mapa P próprio | 20 | Sim, no nível da referência: 63,2% contra 60,6%; D = 2 reproduz o entalhe de 85,0% do colega. | `24cf09d` | `64f39dc` |
 | 5 | Faixa 2 níveis acima recupera o entalhe? | Pente A com faixa +2 caixas | 10 | Entalhe 99,6% e bacia 39,8%: **melhor que D = 2 nas duas medidas**. Não passa (bacia abaixo da referência). | `48d14d4` | `5dcc26d` |
+| 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | (em andamento) | ver commit dos rios | — |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -414,3 +415,54 @@ Por semente, perfil baixo: entalhe 100 / 100 / 100 / 97,8 / 100 e bacia 40,7 / 3
 | Pente A +1 | 30,9 | 47,0 | meio-termo, acima da curva do atraso |
 | Pente A +2 | 99,6 | 39,8 | entalha tudo, capta mais que D = 2 |
 | D = 2 | 85,9 | 32,7 | ponto eficiente da curva do atraso |
+
+## Experimento 6: outros rios (5 traçados gerados por regra)
+
+### Os rios (gerados e congelados antes de rodar qualquer terreno)
+
+Gerador: `scripts/make_rivers.py`. A regra completa está no cabeçalho do script e no `experiments/rivers/manifest.json`. Em resumo:
+1. Terra e costa vêm do grafo de uma execução de controle já publicada.
+2. As 5 fozes ficam em pontos espaçados ao longo da costa do mar.
+3. Todos os rios sobem até o mesmo ponto: o nó mais distante da costa e da borda do domínio.
+4. O traçado é o caminho de menor custo no grafo, com um ruído suave sorteado com semente fixa (para serpentear) e um custo maior perto da costa.
+5. O perfil de cotas é o do perfil baixo original (0 na foz, 0,15 na nascente).
+6. O mapa P de cada rio segue a mesma receita do segundo traçado do colega.
+
+A regra foi corrigida duas vezes **antes de congelar**, sem nenhum terreno gerado; os detalhes estão no commit dos rios:
+- A versão "seguir o gradiente da distância à costa" falhou: a borda da caixa não é costa, e o ponto mais interior fica a cerca de 324 m da costa, contra 613 m do traçado original. Com isso, os rios andavam em círculos.
+- A versão "ir direto à nascente com meandros" também falhou: a reta da foz 1 atravessa a baía de mar.
+
+O caminho no grafo resolve os dois problemas, porque fica sempre sobre a terra. Consequência: **os comprimentos variam** de rio para rio (362 a 747 m).
+
+| Rio | Foz (x, y) | Comprimento (m) | Observação vista no desenho, antes de rodar |
+|---|---|---|---|
+| rio-1 | (−387, −85) | 747 | Contorna a baía pelo sul |
+| rio-2 | (−196, −172) | 367 | De oeste para leste, paralelo à costa da baía |
+| rio-3 | (−155, 63) | 405 | De noroeste para sudeste |
+| rio-4 | (37, 154) | 362 | De norte para sul, perto do traçado original |
+| rio-5 | (14, 354) | 741 | Desce pelo leste, o mais longo |
+
+### Desenho do experimento (fixado antes de rodar)
+
+- **Condições, para cada rio:**
+  - controle;
+  - referência (`baseline` com o mapa P do rio);
+  - canal D = 2;
+  - pente B (`--seed-band 60,100,0,50`);
+  - pente +2 (`--seed-band 20,40,2,50`).
+- **Sementes e total:** 239–243, ou seja, 5 rios × 5 condições × 5 sementes = 125 execuções. Mesmo código e mesmos parâmetros dos experimentos 3 a 5.
+- **Saída e tabela:** saída em `results/experiment-rivers/perfil-rio-<k>/`. Tabela de cada rio, com a referência do próprio rio: `python3 scripts/summary.py rio-<k> experiment-rivers`. Visão geral: `python3 scripts/rivers_summary.py`.
+
+### Previsões e definição de "resultado bom" (antes de rodar)
+
+- **Poças:** zero nos dois pentes, em todos os rios.
+- **Canal D = 2:** entalhe de pelo menos 60% e bacia abaixo da referência, em todos os 5 rios.
+- **Pente +2:** **domina D = 2** em pelo menos 4 dos 5 rios. Dominar quer dizer entalhe maior ou igual ao de D = 2 menos 2 p.p., **e** bacia maior que a de D = 2.
+- **Pente B:** bacia maior ou igual à da referência em pelo menos 3 dos 5 rios, e entalhe abaixo de 20% em todos.
+- **Critério revisado:** nenhuma condição passa em pelo menos 4 dos 5 rios.
+- **Resultado bom (generalização):** zero poças **e** pente +2 dominando D = 2 em pelo menos 4 dos 5 rios.
+- **Incerteza declarada:** o rio 2 corre paralelo e perto da costa, onde o terreno natural é baixo, e pode se comportar de forma diferente. Os rios 1 e 5 são bem mais longos que os outros: o mesmo perfil, espalhado por um comprimento maior, dá um leito mais suave.
+
+### Resultados
+
+(preenchido depois de rodar)
