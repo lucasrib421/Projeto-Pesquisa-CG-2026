@@ -22,7 +22,7 @@ Na seção 6.6, os autores apontam que gerar rios com largura e inclinação var
 - **Métricas medidas:** erro de elevação no leito, nós sem vizinho mais baixo (garantia, no grafo, de não haver bacias endorreicas), forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens), drenagem (caminho da água, rede de canais, bacia do rio, área drenada e ordem de Strahler) e tempo de geração. Cada uma está definida no [dicionário de métricas](#dicionário-de-métricas).
 - **Validação:** um critério de "bom resultado" fixado antes de rodar, com base na drenagem e comparado com a baseline (seção [Validação por drenagem](#validação-por-drenagem)).
 - **Terreno reconstruído:** as mesmas propriedades medidas também no terreno final interpolado, com um segundo traçado de confirmação (seção [Estudo no terreno reconstruído](#estudo-no-terreno-reconstruído)).
-- **Artigo:** manuscrito em [paper/artigo.md](paper/artigo.md) (PDF candidato em `output/pdf/artigo.pdf`).
+- **Artigo:** manuscrito em [paper/artigo.md](paper/artigo.md) (PDF candidato em `output/pdf/artigo.pdf`). Versão alternativa, com os experimentos de drenagem 1 a 12: [paper/artigo-v2.md](paper/artigo-v2.md) (PDF em `output/pdf/artigo-v2.pdf`).
 
 ## Estrutura do repositório
 
@@ -47,6 +47,7 @@ scripts/
   course_check.py  verifica o curso até a foz no grafo e no terreno reconstruído
   field_study.py   bancada no terreno reconstruído: cortes transversais, erro no campo
   build_article.py compila paper/artigo.md (Pandoc + Tectonic)
+  article_assets_v2.py, build_article_v2.py  peças (paper/gerado-v2/) e compilação do artigo v2 (paper/artigo-v2.md)
   launch.sh, project.sh  entrada única para compilar, gerar e analisar (usada pelos scripts acima)
   experiment-band.sh     experimentos 2, 3 e 5 de drenagem: faixa de margem semeada e pente (--seed-band)
   experiment-confirm.sh  experimento 4: segundo traçado, com a própria referência
@@ -321,6 +322,13 @@ O `build_article.py` precisa do Pandoc e de um compilador de LaTeX: Tectonic, se
 
 A seção de drenagem do artigo usa peças geradas a partir dos resultados (pelo `analysis.sh`, ou só esta parte com `python3 scripts/article_assets.py`), para que o texto não tenha números digitados à mão. Os nomes seguem o artigo: a baseline é a "referência", D0 é o `reserve` e "sem liberação" é o `channel`. O `passive` não é descrito no artigo e fica fora destas peças.
 
+**Artigo v2.** Uma segunda versão, [paper/artigo-v2.md](paper/artigo-v2.md), reescreve o artigo em torno dos experimentos de drenagem 1 a 12 ([docs/experimentos-drenagem.md](docs/experimentos-drenagem.md)): curva do atraso, faixas semeadas e pentes, sete traçados e drenagem no terreno interpolado. Usa o mesmo modelo e a mesma bibliografia; o artigo v1 não muda. As peças ficam em `paper/gerado-v2/` (macros com prefixo `\V`), e o modelo passou a aceitar `header-includes`, sem efeito no v1 (o `.tex` do v1 sai idêntico). Para compilar, depois de `analysis.sh` e `field_drainage.py`:
+
+```bash
+python3 scripts/article_assets_v2.py   # paper/gerado-v2/
+python3 scripts/build_article_v2.py    # artigo-v2.md -> paper/artigo-v2.tex -> output/pdf/artigo-v2.pdf
+```
+
 | Arquivo em `paper/gerado/` | Conteúdo |
 |---|---|
 | `numeros.tex` | Macros com os números citados no texto (ex.: `\BaciaDdois` = 32,7), carregadas pelo `academico.tex` |
@@ -415,6 +423,7 @@ git diff original -- contours/
 | Claude Code | Integração das duas frentes nesta branch (seleção das partes, junção do README e do `.gitignore`) | Compilação, comparação nó a nó com as execuções publicadas, testes e `analysis.sh` sem mudança de números |
 | Claude Code | Rascunho da seção de drenagem no artigo (método, resultados, discussão), passagem do artigo para o modelo oficial da disciplina (reorganização nas seções do modelo, resumo em inglês, equações, listagens, trabalhos relacionados) e adaptação do `build_article.py` ao `latexmk` | Números do texto vêm de macros geradas dos resultados; PDF compilado e conferido página a página; texto a revisar pela equipe |
 | Claude Code | Experimentos de drenagem (branch `experimentos-drenagem`): propostas de desenho, opção `--seed-band` em C++, scripts de execução, análise e reprodução, e o registro em `docs/experimentos-drenagem.md` | Escolha de cada experimento e do critério revisado pela equipe; previsões commitadas antes de rodar; regressão nó a nó sem a opção; mapas de drenagem conferidos contra as imagens; reprodução verificada (`repro-experimentos.sh verificar`) |
+| Claude Code | Rascunho do artigo v2 (`paper/artigo-v2.md`) e scripts das peças e da compilação (`article_assets_v2.py`, `build_article_v2.py`) | Números, tabelas e figuras gerados dos resultados e conferidos contra `docs/experimentos-drenagem.md` e `criterio-campo.md`; referência nova conferida no Crossref; PDF conferido página a página; texto a revisar pela equipe |
 | NotebookLM (Google) | Organização e estudo do artigo | Conferência com o texto do artigo |
 
 As decisões de projeto (escolha do problema, proposta, métricas) foram tomadas pela equipe.

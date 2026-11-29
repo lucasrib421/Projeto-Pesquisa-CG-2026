@@ -143,8 +143,14 @@ def analyse(run_dir, want_svg=False):
            'field_path_on_trace_pct': 100.0 * statistics.mean(on_trace) if on_trace else 0.0,
            'field_river_on_stream_pct': 100.0 * sum(acc[c] >= thr for c in river) / len(river) if river else 0.0,
            'no_receiver_cells': sum(1 for c in order if rec[c] < 0)}
-    if want_svg:
+    if want_svg is True:
         write_svg(run_dir, f, rec, acc, land, poly, thr)
+    if want_svg == 'segments':
+        # para figuras do artigo: segmentos da rede (pontos com acumulação >= 1/5 do limiar), em metros
+        res['_segments'] = [((f.x0 + (c % nx) * f.dx, f.y0 + (c // nx) * f.dy),
+                             (f.x0 + (rec[c] % nx) * f.dx, f.y0 + (rec[c] // nx) * f.dy), acc[c] / (thr / 5))
+                            for c in range(n) if land[c] and acc[c] >= thr / 5 and rec[c] >= 0]
+        res['_poly'] = poly
     return res
 
 
