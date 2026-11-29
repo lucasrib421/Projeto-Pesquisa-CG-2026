@@ -290,3 +290,33 @@ Bacia por semente (239 → 243):
 **Conferência nas imagens** (semente 239, `drainage.svg`):
 - Referência: um vale guiado pelo mapa P recolhe os afluentes ao longo do traçado.
 - Pente B: um vale baixo e mais largo em volta do rio, com afluentes dos dois lados chegando ao leito.
+
+## Critério revisado (decidido em 29/11/2026, antes do experimento 5)
+
+A trava de entalhe do critério original ("maior ou igual ao da referência") vale 0%, porque o rio da referência não entalha. Com isso, uma variante sem entalhe passa, como o pente B nos experimentos 3 e 4. **A partir do experimento 5**, vale uma trava a mais:
+
+- **entalhe nos nós ≥ metade do entalhe do canal D = 2 no mesmo perfil e nas mesmas sementes** (perfil baixo: ≥ 43,0%, com D = 2 = 85,9%; perfil terreno: ≥ 18,4%, com D = 2 = 36,7%).
+
+As outras exigências não mudam: as três medidas de drenagem maiores ou iguais às da referência, zero poças e erro no leito menor ou igual ao da referência. A trava nova **não é aplicada de volta** aos experimentos 1 a 4. Nas tabelas ela aparece numa coluna separada ("critério revisado"), só para comparação.
+
+## Experimento 5: pente A com a faixa 2 níveis acima do leito
+
+### Desenho (fixado antes de rodar)
+
+`pente-20-40-n2`: o mesmo pente A do experimento 3 (faixa a 20–40 m, corredores a cada 50 m, D = 2), mas com a faixa **2 caixas** acima do leito (`--seed-band 20,40,2,50`). Os corredores ficam interpolados: +0 caixa até 10 m e +1 caixa de 10 a 20 m. A regra de alvo crescente (sem poças) é a mesma. Perfis baixo e terreno, traçado original, sementes 239–243: 10 execuções. Mesmo código do experimento 3; não há mudança em C++.
+
+Ideia: tirar as margens de 20–40 m do limiar (no pente A elas ficavam 1 nível acima do leito) para recuperar o entalhe, mantendo a ligação com o leito que faz a água chegar ao rio.
+
+### Previsões e definição de "resultado bom" (antes de rodar)
+
+- **Poças:** zero, por construção.
+- **Entalhe, perfil baixo:** sobe muito em relação ao pente A (30,9%). Previsão: **60 a 85%**, acima da trava revisada (43%).
+- **Bacia, perfil baixo:** um pouco abaixo da do pente A (47,0%), porque a faixa é ativada mais tarde (2 níveis) e mais terreno já terá crescido a partir da costa. Previsão: **38 a 47%**.
+- **Critério revisado:** **não passa** (bacia abaixo da referência, 52,8%).
+- **Comparação com a curva do atraso:** no entalhe alcançado, a bacia fica **pelo menos 3 p.p. acima** da curva do experimento 1 (interpolação linear entre os atrasos vizinhos; por exemplo, cerca de 41% no entalhe de 65% e cerca de 36% no de 78%).
+- **Perfil terreno:** entalhe acima da trava (18,4%) e bacia acima da de D = 2 (23,3%).
+- **Resultado bom:** zero poças, entalhe acima da trava revisada **e** bacia pelo menos 3 p.p. acima da curva do atraso no mesmo entalhe, no perfil baixo. Seria a primeira variante a melhorar a troca mantendo um entalhe relevante, mesmo sem passar no critério.
+
+### Resultados
+
+(preenchido depois de rodar)

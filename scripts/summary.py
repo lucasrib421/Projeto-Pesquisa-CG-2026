@@ -44,7 +44,8 @@ VARIANTS = [('control', 'Controle (sem rio)'), ('baseline', 'Baseline (rio pinta
             ('channel-d1.5', 'Canal D = 1,5'), ('channel-d2', 'Canal D = 2'), ('channel-d3', 'Canal D = 3'),
             ('channel-d4', 'Canal D = 4'), ('channel', 'Canal (nunca espalha)'),
             ('faixa-20-40-n1', 'D = 2 + faixa 20–40 m, +1 caixa'), ('faixa-60-100-n0', 'D = 2 + faixa 60–100 m, +0 caixa'),
-            ('pente-20-40-n1', 'D = 2 + pente 20–40 m, +1 caixa'), ('pente-60-100-n0', 'D = 2 + pente 60–100 m, +0 caixa')]
+            ('pente-20-40-n1', 'D = 2 + pente 20–40 m, +1 caixa'), ('pente-60-100-n0', 'D = 2 + pente 60–100 m, +0 caixa'),
+            ('pente-20-40-n2', 'D = 2 + pente 20–40 m, +2 caixas')]
 # As variantes do experimento 1 (D = 0,25; 0,75; 1,5; 3; 4) só aparecem quando existem em results/.
 
 # (chave, nome, tipo). tipo 'pct' = porcentagem (diferenças em p.p.); 'h' = altura normalizada; 'n' = contagem
@@ -147,9 +148,12 @@ def main():
            'Passa se as três métricas de drenagem forem, em média, pelo menos iguais às da baseline e as travas forem '
            'respeitadas: zero nós sem vizinho mais baixo, erro no leito menor ou igual ao da baseline e leito entalhado '
            'maior ou igual ao da baseline.\n',
+           'Critério revisado (vale a partir do experimento 5, docs/experimentos-drenagem.md): o mesmo, mais '
+           'leito entalhado maior ou igual à metade do entalhe do canal D = 2 no mesmo perfil.\n',
            '| Variante | ' + ' | '.join(n for k, n, _ in METRICS if k in CRITERION) +
-           ' | Sementes abaixo da baseline (bacia) | Travas | Veredito |',
-           '|---|' + '---|' * (len(CRITERION) + 3)]
+           ' | Sementes abaixo da baseline (bacia) | Travas | Veredito | Critério revisado |',
+           '|---|' + '---|' * (len(CRITERION) + 4)]
+    d2_incision = mean('channel-d2', 'riverbed_incised_both_pct')
     for mode, label in present:
         if mode in ('control', 'baseline'):
             continue
@@ -159,9 +163,14 @@ def main():
                     and mean(mode, 'riverbed_error_mean') <= mean('baseline', 'riverbed_error_mean')
                     and mean(mode, 'riverbed_incised_both_pct') >= mean('baseline', 'riverbed_incised_both_pct'))
         below = sum(1 for v in diffs['river_basin_pct'] if v < 0)
+        if d2_incision is None:
+            revised = '—'
+        else:
+            strong = mean(mode, 'riverbed_incised_both_pct') >= d2_incision / 2
+            revised = 'passa' if metrics_ok and locks_ok and strong else 'não passa'
         md.append(f'| {label} | ' + ' | '.join(fmt(statistics.mean(diffs[k]), 'pct', sign=True) for k in CRITERION) +
                   f' | {below} de {len(diffs["river_basin_pct"])} | {"ok" if locks_ok else "falha"}'
-                  f' | {"passa" if metrics_ok and locks_ok else "não passa"} |')
+                  f' | {"passa" if metrics_ok and locks_ok else "não passa"} | {revised} |')
 
     md += ['\n## Variação relativa à baseline (para o texto)\n',
            '| Variante | ' + ' | '.join(n for k, n, _ in METRICS if k in CRITERION) + ' |', '|---|' + '---|' * len(CRITERION)]
