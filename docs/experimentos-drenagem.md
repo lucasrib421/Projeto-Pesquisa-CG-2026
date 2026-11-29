@@ -612,3 +612,25 @@ Por semente, perfil baixo:
 - **Pente duplo:** um vale largo e escuro (a faixa externa) com o canal dentro, margens mais claras junto ao leito (a faixa interna) e afluentes do leste entrando no vale até o rio.
 - **Artefato visível:** perto da nascente, a faixa interna forma um **anel elevado** em volta da ponta do rio, e a água contorna esse anel. É um efeito da faixa fechar em volta da extremidade do traçado.
 - **Referência:** vale guiado pelo mapa P, sem paredes.
+
+## Experimento 8: pente duplo nos outros traçados
+
+### Desenho (fixado antes de rodar)
+
+Mesmo pente duplo do experimento 7 (`--seed-band 20,40,2,50 --seed-band 60,100,0,50`, D = 2), sem nenhum ajuste, rodado nos traçados já congelados:
+- os 5 rios do experimento 6 (`experiments/rivers`);
+- o segundo traçado do experimento 4 (`experiments/confirm`).
+
+São 6 traçados × 5 sementes (239–243) = 30 execuções, perfil baixo. As outras condições (controle, referência, D = 2, pentes) já existem nesses traçados e **não são refeitas**. A comparação usa a referência de cada traçado e o critério revisado, com a trava de entalhe igual à metade do entalhe de D = 2 naquele traçado.
+
+### Previsões e definição de "resultado bom" (antes de rodar)
+
+- **Poças:** zero em todos os traçados.
+- **Entalhe:** de 60 a 95% em todos, acima da trava revisada de cada traçado (de 14 a 43%).
+- **Bacia:** no traçado original, o pente duplo captou cerca de 8 p.p. a menos que o pente B (53,9 contra 62,3). Nos 6 traçados, o pente B ficou de −3,2 a +6,8 p.p. em relação à referência. Se a diferença se repetir, o pente duplo fica **abaixo da referência na maioria dos traçados**. Previsão: bacia maior ou igual à referência em **no máximo 2 dos 6**.
+- **Critério revisado:** passa em **0 a 2 dos 6** traçados.
+- **Resultado bom (a aprovação do experimento 7 se generaliza):** passar no critério revisado em pelo menos 4 dos 6 traçados. A previsão acima diz que isso **não** deve acontecer. Se não acontecer, a conclusão é que a aprovação no traçado original foi um caso favorável, dentro da variação entre sementes.
+
+### Resultados
+
+(preenchido depois de rodar)
