@@ -32,12 +32,21 @@ run() { # rótulo, semente, argumentos...
     fi
 }
 
+# Condições (experimento 4: as quatro primeiras; experimento 8: pente-duplo).
+# Escolha com CONDITIONS="pente-duplo" bash scripts/experiment-confirm.sh
+CONDITIONS=(${CONDITIONS:-control baseline channel-d2 pente-60-100-n0})
 for seed in "${SEEDS[@]}"; do
     echo "=== segundo traçado, semente $seed"
-    run control "$seed" --experiment control
-    run baseline "$seed" --experiment baseline --probability-map "$PMAP"
-    run channel-d2 "$seed" --experiment channel --spread-delay 2
-    run pente-60-100-n0 "$seed" --experiment channel --spread-delay 2 --seed-band 60,100,0,50
+    for c in "${CONDITIONS[@]}"; do
+        case "$c" in
+            control)         run control "$seed" --experiment control ;;
+            baseline)        run baseline "$seed" --experiment baseline --probability-map "$PMAP" ;;
+            channel-d2)      run channel-d2 "$seed" --experiment channel --spread-delay 2 ;;
+            pente-60-100-n0) run pente-60-100-n0 "$seed" --experiment channel --spread-delay 2 --seed-band 60,100,0,50 ;;
+            pente-duplo)     run pente-duplo "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,50 --seed-band 60,100,0,50 ;;
+            *) echo "Condição desconhecida: $c" >&2; exit 2 ;;
+        esac
+    done
 done
 
 bash "$REPO_DIR/scripts/analysis.sh"

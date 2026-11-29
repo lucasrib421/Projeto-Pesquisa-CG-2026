@@ -11,3 +11,13 @@ Médias das sementes 239–243. Entalhe nos nós e bacia do rio em %. "Domina D 
 | rio-5 | 71,7 | 41,1 / 47,7 | 90,3 / 51,6 | sim | 0,9 / 70,4 | não | 0 | nenhuma |
 
 Pente +2 domina D = 2 em 5 de 5 rios; pente B capta pelo menos como a referência em 2 de 5; poças nos pentes, somando os rios: 0.
+
+## Pente duplo nos traçados (experimentos 7 e 8, perfil baixo)
+
+Trava revisada = metade do entalhe de D = 2 no mesmo traçado. Passa: três medidas de drenagem ≥ referência, zero poças, erro no leito ≤ referência e entalhe ≥ trava.
+
+| Traçado | Ref.: bacia | Trava de entalhe | Pente duplo: entalhe / bacia | Bacia − ref. (p.p.) | Poças | Passa no critério revisado? |
+|---|---|---|---|---|---|---|
+| original | 52,8 | 42,9 | 80,0 / 53,9 | +1,1 | 0 | sim |
+
+Pente duplo passa no critério revisado em 1 de 1 traçados.

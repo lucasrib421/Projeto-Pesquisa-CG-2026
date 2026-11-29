@@ -33,14 +33,23 @@ run() { # rio, rótulo, semente, argumentos...
     fi
 }
 
+# Condições (experimento 6: as cinco primeiras; experimento 8: pente-duplo).
+# Escolha com CONDITIONS="pente-duplo" bash scripts/experiment-rivers.sh
+CONDITIONS=(${CONDITIONS:-control baseline channel-d2 pente-60-100-n0 pente-20-40-n2})
 for river in "${RIVERS[@]}"; do
     for seed in "${SEEDS[@]}"; do
         echo "=== $river, semente $seed"
-        run "$river" control "$seed" --experiment control
-        run "$river" baseline "$seed" --experiment baseline --probability-map "../../../experiments/rivers/$river-proba.png"
-        run "$river" channel-d2 "$seed" --experiment channel --spread-delay 2
-        run "$river" pente-60-100-n0 "$seed" --experiment channel --spread-delay 2 --seed-band 60,100,0,50
-        run "$river" pente-20-40-n2 "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,50
+        for c in "${CONDITIONS[@]}"; do
+            case "$c" in
+                control)         run "$river" control "$seed" --experiment control ;;
+                baseline)        run "$river" baseline "$seed" --experiment baseline --probability-map "../../../experiments/rivers/$river-proba.png" ;;
+                channel-d2)      run "$river" channel-d2 "$seed" --experiment channel --spread-delay 2 ;;
+                pente-60-100-n0) run "$river" pente-60-100-n0 "$seed" --experiment channel --spread-delay 2 --seed-band 60,100,0,50 ;;
+                pente-20-40-n2)  run "$river" pente-20-40-n2 "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,50 ;;
+                pente-duplo)     run "$river" pente-duplo "$seed" --experiment channel --spread-delay 2 --seed-band 20,40,2,50 --seed-band 60,100,0,50 ;;
+                *) echo "Condição desconhecida: $c" >&2; exit 2 ;;
+            esac
+        done
     done
 done
 
