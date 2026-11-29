@@ -101,8 +101,8 @@ def main():
         for mode, _ in present:
             vals = [values(mode, k) for k, _, _ in METRICS]
             w.writerow([mode, len(values(mode, 'riverbed_incised_both_pct'))] +
-                       [f'{statistics.mean(v):.4f}' if v else '' for v in vals] +
-                       [f'{statistics.stdev(v):.4f}' if len(v) > 1 else '' for v in vals])
+                       [f'{statistics.mean(v):.6f}' if v else '' for v in vals] +
+                       [f'{statistics.stdev(v):.6f}' if len(v) > 1 else '' for v in vals])
 
     md = [f'# Resumo consolidado: perfil {PROFILE}\n',
           f'Média entre as sementes {", ".join(map(str, seeds))}. Alturas normalizadas em [0, 1] (um nível de altura ≈ 0,09). '
