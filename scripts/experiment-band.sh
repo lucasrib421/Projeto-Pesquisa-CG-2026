@@ -11,7 +11,9 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [ $# -gt 0 ]; then SEEDS=("$@"); else SEEDS=(239 240 241 242 243); fi
 PROFILES=(${PROFILES:-baixo terreno})
-VARIANTS=("faixa-20-40-n1:20,40,1" "faixa-60-100-n0:60,100,0")
+# Variantes como "rótulo:interno,externo,deslocamento[,espaçamento]". Experimento 3 (pente):
+#   VARIANTS="pente-20-40-n1:20,40,1,50 pente-60-100-n0:60,100,0,50" bash scripts/experiment-band.sh
+VARIANTS=(${VARIANTS:-faixa-20-40-n1:20,40,1 faixa-60-100-n0:60,100,0})
 
 for profile in "${PROFILES[@]}"; do
     for seed in "${SEEDS[@]}"; do

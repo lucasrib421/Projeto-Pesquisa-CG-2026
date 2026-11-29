@@ -30,7 +30,8 @@ int main(int argc, char *argv[])
 	QCommandLineOption repairOption("repair-profile", "Explicitly allow raising nonmonotonic input elevations (legacy policy).");
 	QCommandLineOption bankOption("bank-width", "Experimental bank transition width in XY meters; 0 disables it.","meters","0");
 	QCommandLineOption bandOption("seed-band", "For --experiment channel: bank band seeded from the drawn river, "
-		"as inner,outer,offset (meters from the polyline, extra histogram bins over the bed), e.g. 20,40,1.", "inner,outer,offset");
+		"as inner,outer,offset[,spacing] (meters from the polyline, extra histogram bins over the bed, "
+		"optional spacing in meters of corridors linking the band to the bed), e.g. 20,40,1 or 20,40,1,50.", "inner,outer,offset[,spacing]");
 	parser.addOptions({ probabilityOption, repairOption, bankOption, bandOption });
 	parser.addOptions({ figureOption, experimentOption, riverOption, seedOption, delayOption, outOption, stayOption });
 	parser.process(app);
@@ -76,20 +77,22 @@ int main(int argc, char *argv[])
 	bool bankOk;
 	double bankWidth=parser.value(bankOption).toDouble(&bankOk);
 	if(!bankOk || !std::isfinite(bankWidth) || bankWidth<0 || bankWidth>500) return 2;
-	double bandInner = 0, bandOuter = 0;
+	double bandInner = 0, bandOuter = 0, bandSpacing = 0;
 	int bandOffset = 0;
 	if (parser.isSet(bandOption))
 	{
 		const QStringList parts = parser.value(bandOption).split(',');
-		bool ok1 = false, ok2 = false, ok3 = false;
-		if (parts.size() == 3)
+		bool ok1 = false, ok2 = false, ok3 = false, ok4 = true;
+		if (parts.size() == 3 || parts.size() == 4)
 		{
 			bandInner = parts[0].toDouble(&ok1);
 			bandOuter = parts[1].toDouble(&ok2);
 			bandOffset = parts[2].toInt(&ok3);
+			if (parts.size() == 4)
+				bandSpacing = parts[3].toDouble(&ok4);
 		}
-		if (!(ok1 && ok2 && ok3) || !std::isfinite(bandInner) || !std::isfinite(bandOuter)
-			|| bandInner < 0 || bandOuter <= bandInner || bandOuter > 500 || bandOffset < 0)
+		if (!(ok1 && ok2 && ok3 && ok4) || !std::isfinite(bandInner) || !std::isfinite(bandOuter) || !std::isfinite(bandSpacing)
+			|| bandInner < 0 || bandOuter <= bandInner || bandOuter > 500 || bandOffset < 0 || bandSpacing < 0)
 		{
 			qCritical() << "Invalid --seed-band (expected inner,outer,offset with 0 <= inner < outer):" << parser.value(bandOption);
 			return 2;
@@ -116,7 +119,7 @@ int main(int argc, char *argv[])
 				qInfo() << "Figure 11 written to" << outFolder;
 			}
 			else if (mainWin.RunRiverExperiment(parser.value(experimentOption), parser.value(riverOption), seed, outFolder, spreadDelay,
-				parser.value(probabilityOption), parser.isSet(repairOption), bankWidth, bandInner, bandOuter, bandOffset))
+				parser.value(probabilityOption), parser.isSet(repairOption), bankWidth, bandInner, bandOuter, bandOffset, bandSpacing))
 				qInfo() << "Experiment written to" << outFolder;
 			else
 				exitCode = 1;

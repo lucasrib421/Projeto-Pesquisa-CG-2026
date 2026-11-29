@@ -151,7 +151,7 @@ namespace
  */
 bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
 	double spreadDelayLevels, const QString& probabilityFile, bool repairProfile, double bankWidth,
-	double bandInner, double bandOuter, int bandOffsetBins)
+	double bandInner, double bandOuter, int bandOffsetBins, double bandSpacing)
 {
 	const bool useBand = bandOuter > bandInner;
 	if (useBand && mode != "channel")
@@ -289,18 +289,30 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 	// polyline is in [bandInner, bandOuter). Target: histogram bin of the nearest point of the polyline
 	// plus bandOffsetBins. Reserved like the riverbed, but they join the growth front as soon as they
 	// are activated, so the surrounding terrain grows from them.
-	QSet<int> bandNodes;
+	// Experiment 3: with bandSpacing > 0, transverse corridors (nodes closer than bandInner to the polyline
+	// whose arc-length position is within one Poisson radius of a multiple of bandSpacing) link the band to
+	// the riverbed. A breadth-first search from the riverbed through corridor and band nodes gives every
+	// seeded node a target strictly greater than the one of the node that reached it, so each seed has a
+	// lower neighbour when activated (no pits). Unreached candidates are not seeded.
+	QHash<int, int> seedKind; // 1 = band, 2 = corridor
+	int bandUnreached = 0, bandMaxShift = 0;
 	if (useBand)
 	{
 		QSet<int> riverIds;
 		for (const RiverNode& rn : riverNodes)
 			riverIds.insert(rn.node);
+		QVector<double> cumul(river.size(), 0.0);
+		for (int k = 1; k < river.size(); ++k)
+			cumul[k] = cumul[k - 1] + Norm(river[k].p - river[k - 1].p);
+
+		QVector<int> desired(n, -1);   // desired target rank of a candidate, -1 if not a candidate
+		QVector<int> kind(n, 0);
 		for (int i = 0; i < n; ++i)
 		{
 			if (g.IsBorder(i) || riverIds.contains(i))
 				continue;
 			Vector2 p = g.Position(i);
-			double best = Math::Infinity, elevation = 0;
+			double best = Math::Infinity, elevation = 0, arc = 0;
 			for (int k = 0; k + 1 < river.size(); ++k)
 			{
 				Vector2 a = river[k].p, b = river[k + 1].p, ab = b - a;
@@ -311,16 +323,75 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 				{
 					best = d;
 					elevation = river[k].elevation + t * (river[k + 1].elevation - river[k].elevation);
+					arc = cumul[k] + t * std::sqrt(len2);
 				}
 			}
+			const int bedBin = nearestBin(elevation);
 			if (best >= bandInner && best < bandOuter)
 			{
-				int bin = std::min(nearestBin(elevation) + bandOffsetBins, h.GetSize() - 1);
-				seeds.append({ i, binStart[bin], true });
-				bandNodes.insert(i);
+				desired[i] = binStart[std::min(bedBin + bandOffsetBins, h.GetSize() - 1)];
+				kind[i] = 1;
+			}
+			else if (bandSpacing > 0 && best < bandInner)
+			{
+				double m = std::fmod(arc, bandSpacing);
+				if (std::min(m, bandSpacing - m) <= g.Radius())
+				{
+					int extra = bandInner > 0 ? int(std::floor(bandOffsetBins * best / bandInner)) : 0;
+					desired[i] = binStart[std::min(bedBin + extra, h.GetSize() - 1)];
+					kind[i] = 2;
+				}
 			}
 		}
+
+		QVector<int> target(n, -1);
+		if (bandSpacing <= 0)
+		{
+			// Experiment 2: band only, each node at its desired target (may create pits)
+			for (int i = 0; i < n; ++i)
+				if (kind[i] == 1)
+					target[i] = desired[i];
+		}
+		else
+		{
+			QVector<int> queue;
+			QVector<int> reached(n, -1); // target used as parent value; bed nodes hold their own target
+			for (const RiverNode& rn : riverNodes)
+			{
+				reached[rn.node] = binStart[nearestBin(rn.elevation)];
+				queue.append(rn.node);
+			}
+			for (int q = 0; q < queue.size(); ++q)
+			{
+				int u = queue[q];
+				for (int v : g.Neighbours(u))
+				{
+					if (kind[v] == 0 || reached[v] != -1)
+						continue;
+					int t = std::max(desired[v], reached[u] + 1);
+					bandMaxShift = std::max(bandMaxShift, t - desired[v]);
+					reached[v] = t;
+					target[v] = t;
+					queue.append(v);
+				}
+			}
+		}
+		for (int i = 0; i < n; ++i)
+		{
+			if (kind[i] == 0)
+				continue;
+			if (target[i] < 0)
+			{
+				++bandUnreached;
+				continue;
+			}
+			seeds.append({ i, target[i], true });
+			seedKind[i] = kind[i];
+		}
 	}
+	int bandNodeCount = 0, corridorNodeCount = 0;
+	for (int k : seedKind)
+		(k == 1 ? bandNodeCount : corridorNodeCount)++;
 
 	// Growth
 	timer.restart();
@@ -428,7 +499,7 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 				<< (riverIndex.contains(i) ? QString::number(riverElevation[i]) : QString()) << ','
 				<< m_generation_graph_result[i] << ',' << m_generation_graph_heights[i] << ',' << originalHeights[i];
 			if (useBand)
-				out << ',' << (bandNodes.contains(i) ? 1 : 0);
+				out << ',' << seedKind.value(i, 0); // 1 = band, 2 = corridor
 			out << '\n';
 		}
 	}
@@ -484,7 +555,11 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 			<< "band_inner_m=" << bandInner << '\n'
 			<< "band_outer_m=" << bandOuter << '\n'
 			<< "band_offset_bins=" << bandOffsetBins << '\n'
-			<< "band_nodes=" << bandNodes.size() << '\n'
+			<< "band_spacing_m=" << bandSpacing << '\n'
+			<< "band_nodes=" << bandNodeCount << '\n'
+			<< "corridor_nodes=" << corridorNodeCount << '\n'
+			<< "band_unreached=" << bandUnreached << '\n'
+			<< "band_max_target_shift=" << bandMaxShift << '\n'
 			<< "river_file=" << riverFile << '\n'
 			<< "nodes=" << n << '\n'
 			<< "poisson_radius=" << g.Radius() << '\n'
