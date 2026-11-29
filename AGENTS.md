@@ -1,6 +1,6 @@
 # Operação da branch enxuta de entrega
 
-Esta é uma worktree da cópia independente `investigacao-canal-local`, branch `entrega/mise-colega`, criada em 24/11/2026 a partir de `8de54ec`. Não é o checkout original do colega e não tem remotos. Não escrever em `../Projeto-Pesquisa-CG-2026` nem publicar por consequência deste trabalho.
+Esta é uma worktree da cópia independente `investigacao-canal-local`, branch `entrega/mise-colega`, criada em 24/11/2026 a partir de `8de54ec`. Não é o checkout original do colega. Em 29/11/2026 o usuário autorizou publicar esta branch e a de investigação no repositório da equipe; origin foi configurado e ambas foram publicadas. Não escrever em `../Projeto-Pesquisa-CG-2026`, integrar main ou publicar outras frentes por consequência desta autorização.
 
 Escopo: manter os algoritmos do colega e adicionar mise, Docker e documentação de execução. Os únicos ajustes sob `contours/` são de compilação: gerar o header Qt na pasta do build e usar esse include. Não copiar o operador experimental de margens ou o pipeline de medição como se já pertencessem a esta versão.
 

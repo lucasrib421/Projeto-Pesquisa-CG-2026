@@ -38,3 +38,7 @@ Os resultados adicionais do artigo precisam apontar para a branch de investigaç
 ## QA executada em 24/11
 
 Compilação completa e dois casos seriais, referência e canal D2, perfil baixo, semente 239. Ambos preservaram exatamente ranks, cotas e topologia publicados. As coordenadas diferiram em até 0,0001 unidade XY em relação aos arquivos publicados, e foram idênticas entre os dois casos desta rodada. A diferença foi registrada, sem chamá-la de igualdade binária. PNGs têm cabeçalhos/dimensões válidos e SVG é XML legível; essa conferência curta não substitui a QA visual/numérica da investigação. O backend foi desligado após os casos. [Registro](qa-mise-2026-11-24.json).
+
+## Publicação em 29/11
+
+Esta branch e a de investigação foram publicadas no repositório lucasrib421/Projeto-Pesquisa-CG-2026 por autorização do usuário. Main continuou em 8de54ec; o checkout original não foi alterado. Não houve merge nem envio ao professor. O commit operacional continua sendo cf8cd6b; o commit posterior registra somente esta atualização documental.
