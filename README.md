@@ -50,6 +50,8 @@ scripts/
   launch.sh, project.sh  entrada única para compilar, gerar e analisar (usada pelos scripts acima)
   experiment-band.sh     experimentos 2, 3 e 5 de drenagem: faixa de margem semeada e pente (--seed-band)
   experiment-confirm.sh  experimento 4: segundo traçado, com a própria referência
+  make_rivers.py         gera e congela os 5 rios do experimento 6 (experiments/rivers/)
+  experiment-rivers.sh   experimento 6: as variantes nos 5 rios; rivers_summary.py faz a visão geral
   repro-experimentos.sh  confere (verificar) ou refaz (completo) os experimentos de drenagem
   incision_depth.py, incision_ceiling.py  mecanismo da saturação do entalhe (experimento 1)
   (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
@@ -286,6 +288,7 @@ Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não faze
 | 3 | Faixa ligada ao leito por corredores ("pente") | Zero poças; a bacia sobe (pente B: 62,3%, acima da referência, mas sem entalhe) |
 | 4 | Pente B no segundo traçado | Captação no nível da referência (63,2% contra 60,6%) |
 | 5 | Pente com faixa 2 níveis acima | Entalhe 99,6% e bacia 39,8%: melhor que D = 2 (85,9% e 32,7%) nas duas medidas |
+| 6 | 5 rios gerados por regra (`make_rivers.py`) | Pente +2 domina D = 2 em 5 de 5 rios (sobretudo pelo entalhe); pente B capta no nível da referência; nenhuma condição passa no critério revisado |
 
 ```bash
 APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band

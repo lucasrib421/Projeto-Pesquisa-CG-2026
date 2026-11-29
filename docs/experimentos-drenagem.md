@@ -11,7 +11,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 3 | E com corredores ligando a faixa ao leito? | Pente: corredores a cada 50 m, alvo crescente do leito para fora | 20 | Zero poças. Pente A: 30,9% de entalhe e 47,0% de bacia. Pente B: 3,6% e 62,3% (passa no critério original, sem entalhe). | `969e212` | `4574acb` |
 | 4 | A captação do pente B se repete em outro rio? | Segundo traçado do colega, com o mapa P próprio | 20 | Sim, no nível da referência: 63,2% contra 60,6%; D = 2 reproduz o entalhe de 85,0% do colega. | `24cf09d` | `64f39dc` |
 | 5 | Faixa 2 níveis acima recupera o entalhe? | Pente A com faixa +2 caixas | 10 | Entalhe 99,6% e bacia 39,8%: **melhor que D = 2 nas duas medidas**. Não passa (bacia abaixo da referência). | `48d14d4` | `5dcc26d` |
-| 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | ver abaixo |
+| 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | `a7fa20d` |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -27,8 +27,8 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
    ```bash
    bash scripts/repro-experimentos.sh verificar
    ```
-   Resultado esperado: `idêntico` nas 8 linhas e "Reprodução conferida". Conferido em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. A semente 239 de D = 1,5 do experimento 1 tinha sido gerada com o executável anterior (`build/`), e o executável novo a reproduz idêntica.
-3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 120 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 20 min. ❓ O tempo total não foi medido de uma vez.
+   Resultado esperado: `idêntico` nas 11 linhas (8 dos experimentos 1 a 5 e 3 do experimento 6) e "Reprodução conferida". Conferido em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. A semente 239 de D = 1,5 do experimento 1 tinha sido gerada com o executável anterior (`build/`), e o executável novo a reproduz idêntica.
+3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 245 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 35 min. ❓ O tempo total não foi medido de uma vez.
    ```bash
    bash scripts/repro-experimentos.sh completo
    ```
@@ -37,7 +37,8 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
    bash scripts/analysis.sh
    ```
 5. **Ler os resultados:**
-   - tabelas com o critério: `results/summary/perfil-baixo.md`, `perfil-terreno.md` e `perfil-baixo-experiment-confirm.md` (segundo traçado);
+   - tabelas com o critério: `results/summary/perfil-baixo.md`, `perfil-terreno.md`, `perfil-baixo-experiment-confirm.md` (segundo traçado) e `perfil-rio-<k>-experiment-rivers.md` (rios do experimento 6);
+   - visão geral dos 5 rios: `results/summary/rios.md` (`python3 scripts/rivers_summary.py`);
    - mecanismo da saturação (exp. 1): `python3 scripts/incision_depth.py results/experiment-delay/perfil-baixo` e `python3 scripts/incision_ceiling.py results/experiment-delay/perfil-baixo channel-dnever channel-d2`;
    - mapas de drenagem: `results/<experimento>/perfil-<perfil>/<variante>/seed-<n>/drainage.svg` (abrir no navegador, junto do `terrain.png` da mesma pasta).
 
@@ -50,6 +51,7 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
 | 3 | `scripts/experiment-band.sh` (`VARIANTS='pente-20-40-n1:20,40,1,50 pente-60-100-n0:60,100,0,50'`) | idem | `pente-20-40-n1`, `pente-60-100-n0` |
 | 4 | `scripts/experiment-confirm.sh` (confere os hashes de `experiments/confirm/`) | `results/experiment-confirm/perfil-baixo/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0` |
 | 5 | `scripts/experiment-band.sh` (`VARIANTS='pente-20-40-n2:20,40,2,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-20-40-n2` |
+| 6 | `scripts/experiment-rivers.sh` (confere os hashes de `experiments/rivers/`). Os rios vêm de `scripts/make_rivers.py`, que recusa sobrescrever rios já congelados. | `results/experiment-rivers/perfil-rio-<1..5>/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0`, `pente-20-40-n2` |
 
 **Opção do AppIso usada nos experimentos 2 a 5:** `--seed-band interno,externo,deslocamento[,espaçamento]`, só no modo `channel`.
 - Os três primeiros valores definem uma faixa de nós entre `interno` e `externo` metros do traçado, com alvo igual à caixa do leito mais `deslocamento` caixas.
