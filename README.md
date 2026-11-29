@@ -48,6 +48,10 @@ scripts/
   field_study.py   bancada no terreno reconstruído: cortes transversais, erro no campo
   build_article.py compila paper/artigo.md (Pandoc + Tectonic)
   launch.sh, project.sh  entrada única para compilar, gerar e analisar (usada pelos scripts acima)
+  experiment-band.sh     experimentos 2, 3 e 5 de drenagem: faixa de margem semeada e pente (--seed-band)
+  experiment-confirm.sh  experimento 4: segundo traçado, com a própria referência
+  repro-experimentos.sh  confere (verificar) ou refaz (completo) os experimentos de drenagem
+  incision_depth.py, incision_ceiling.py  mecanismo da saturação do entalhe (experimento 1)
   (demais: confirmação, piloto das margens, QA e relatório; ver mise.toml)
 paper/           artigo: manuscrito (artigo.md), fonte LaTeX (artigo.tex), figuras, bibliografia;
                  gerado/ = peças da drenagem; modelo-oficial/ = modelo da disciplina, como recebido
@@ -271,6 +275,23 @@ python3 scripts/field_study.py --help                       # bancada no terreno
 
 A operação com `mise` (`mise.toml`) é opcional: cada tarefa chama um script de `scripts/`, que também pode ser rodado direto. Os campos gerados (`field.bin`) não são versionados. Ficaram só na branch de origem: planos, decisões (ADRs), registros de processo, o patch de entrega e o relatório interno de 21/11.
 
+## Experimentos para melhorar a drenagem
+
+Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não fazem parte do artigo entregue. O registro completo está em [docs/experimentos-drenagem.md](docs/experimentos-drenagem.md): previsões antes de rodar, resultados, conferência nas imagens e como reproduzir.
+
+| # | O que testou | Resultado principal (perfil baixo) |
+|---|---|---|
+| 1 | Atrasos intermediários (D = 0,25 a 4) | O entalhe satura por causa da medida (limiar de 1 nível), não do vale; D = 2 é o ponto eficiente |
+| 2 | Faixa de margem semeada | Sementes isoladas criam poças; a bacia cai |
+| 3 | Faixa ligada ao leito por corredores ("pente") | Zero poças; a bacia sobe (pente B: 62,3%, acima da referência, mas sem entalhe) |
+| 4 | Pente B no segundo traçado | Captação no nível da referência (63,2% contra 60,6%) |
+| 5 | Pente com faixa 2 níveis acima | Entalhe 99,6% e bacia 39,8%: melhor que D = 2 (85,9% e 32,7%) nas duas medidas |
+
+```bash
+APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band
+bash scripts/repro-experimentos.sh verificar                     # ~1 min: refaz a semente 239 de cada variante e compara
+```
+
 ## Arquivos do artigo
 
 O manuscrito é [paper/artigo.md](paper/artigo.md). Para compilar:
@@ -316,6 +337,7 @@ Como ler as comparações: porcentagens são comparadas em **pontos percentuais*
 | Caminho da água sobre o rio | Partindo de cada ponto do leito, a parte do caminho até o mar a até 20 m do traçado | % do caminho | Maior = a água segue o rio desenhado | Critério (quase garantido no nosso método) |
 | Leito na rede de canais | Parte do rio que recebe água de pelo menos 30 pontos (≈ 1% do terreno) | % dos pontos do rio | Maior = o leito é de fato um canal coletor | Critério |
 | Bacia do rio | Parte do terreno cuja água passa pelo rio antes de chegar ao mar | % do terreno | Maior = o rio capta a água das encostas | Critério |
+| Terreno que drena para poças | Parte do terreno cuja água termina num nó sem vizinho mais baixo (poça), sem chegar à costa | % do terreno | Deve ser 0; só aparece quando sementes isoladas quebram a garantia do grafo (experimento 2 de drenagem) | Descritiva (as poças falham a trava) |
 | Água chega à foz | Parte do leito cuja água termina na costa a até 30 m da foz desenhada | % dos pontos do rio | Frágil (um único caminho final por execução) | Descritiva |
 | Área drenada na foz | Água que chega à costa na zona da foz | % do terreno | Frágil, pelo mesmo motivo | Descritiva |
 | Ordem de Strahler na foz | Hierarquia da rede de canais: 1 = canal sem afluentes; sobe quando dois canais da mesma ordem se juntam | ordem | Maior = rede mais ramificada chegando à foz | Descritiva |
@@ -352,6 +374,7 @@ git diff original -- contours/
 | Caminhos `../images/` → `../Images/` | 26 caminhos em minúsculas que falhavam no Linux (a imagem carregava vazia, sem erro) |
 | Modo em lote `--figure 11 --out <pasta>` | Gera uma única figura do artigo e fecha (`main.cpp`); sem a opção, comportamento original |
 | Rios com elevação explícita (proposta) | Arquivos novos `river-generation.h/.cpp` (subclasse de `IsoVectoGenerationV1`, sem alterar o original) e `river-experiment.cpp`; opções `--experiment` (`baseline`, `control`, `reserve`, `passive`, `channel`), `--river`, `--seed`, `--spread-delay`, `--stay` |
+| Faixa de margem semeada e pente (branch `experimentos-drenagem`) | Opção `--seed-band interno,externo,deslocamento[,espaçamento]` no modo `channel` (`river-experiment.cpp`, `river-generation.cpp`, `main.cpp`): nós a uma distância fixa do traçado viram sementes que entram na frente na hora. Com espaçamento, corredores ligam a faixa ao leito, com alvos crescentes, sem poças. Sem a opção, idêntico ao anterior (conferido nó a nó) |
 | Instrumentação (branch `docs/viabilidade-curso-dagua`) | `field-export.cpp` (terreno numérico), `rank-validation.h`, `growth-regression.cpp` (crescimento bloqueado), guardas em `river-experiment.cpp`/`main.cpp` e protótipo `bank-adaptation.h` (desligado por padrão); as execuções sem as opções novas ficam idênticas às publicadas |
 
 ## Problemas conhecidos
