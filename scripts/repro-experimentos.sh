@@ -5,7 +5,7 @@
 #       Gera de novo, em uma pasta temporária, uma execução de cada variante nova (semente 239) e compara
 #       nodes.csv, nó a nó, com o que está em results/. Não altera results/. (~1 min)
 #   bash scripts/repro-experimentos.sh completo
-#       Refaz todas as 285 execuções dos experimentos 1 a 8 em results/ (sobrescreve; ~40 min) e a análise.
+#       Refaz todas as 325 execuções dos experimentos 1 a 9 em results/ (sobrescreve; ~45 min) e a análise.
 #
 # Precisa do AppIso compilado a partir do código atual (com --seed-band). Por padrão usa build-experimentos/:
 #   APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh
@@ -39,6 +39,10 @@ completo)
     echo "=== Experimento 8: pente duplo nos rios e no segundo traçado"
     CONDITIONS=pente-duplo bash "$REPO_DIR/scripts/experiment-rivers.sh"
     CONDITIONS=pente-duplo bash "$REPO_DIR/scripts/experiment-confirm.sh"
+    echo "=== Experimento 9: pente duplo fechado na foz, corredores a cada 25 m"
+    VARIANTS='pente-duplo-fechado:20,40,2,25+60,100,0,25,60,2' bash "$REPO_DIR/scripts/experiment-band.sh"
+    CONDITIONS=pente-duplo-fechado bash "$REPO_DIR/scripts/experiment-rivers.sh"
+    CONDITIONS=pente-duplo-fechado bash "$REPO_DIR/scripts/experiment-confirm.sh"
     ;;
 verificar)
     TMP="$(mktemp -d)"
@@ -60,6 +64,7 @@ verificar)
       "exp6 rio-5 pente B|experiment-rivers/perfil-rio-5/pente-60-100-n0|--experiment channel --spread-delay 2 --seed-band 60,100,0,50 --river ../../../experiments/rivers/rio-5.csv"
       "exp7 pente duplo|experiment-band/perfil-baixo/pente-duplo|--experiment channel --spread-delay 2 --seed-band 20,40,2,50 --seed-band 60,100,0,50 --river $R1"
       "exp8 rio-4 duplo|experiment-rivers/perfil-rio-4/pente-duplo|--experiment channel --spread-delay 2 --seed-band 20,40,2,50 --seed-band 60,100,0,50 --river ../../../experiments/rivers/rio-4.csv"
+      "exp9 fechado|experiment-band/perfil-baixo/pente-duplo-fechado|--experiment channel --spread-delay 2 --seed-band 20,40,2,25 --seed-band 60,100,0,25,60,2 --river $R1"
     )
     fail=0
     for c in "${CASES[@]}"; do

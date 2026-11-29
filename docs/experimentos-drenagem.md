@@ -14,7 +14,7 @@ Branch `experimentos-drenagem`, criada a partir de `integracao-artigo` em 29/11/
 | 6 | Os resultados valem em outros rios? | 5 rios gerados por regra (`scripts/make_rivers.py`) | 125 | Pente +2 domina D = 2 em 5 de 5 rios, quase todo pelo entalhe (bacia +1 a +4 p.p.). O pente B capta no nível da referência (2 de 5 acima). Nenhuma condição passa no critério revisado. | `a81840d` (rios corrigidos em `456e190`) | `a7fa20d` |
 | 7 | Duas faixas juntas captam e entalham? | Pente duplo: 20–40 m +2 e 60–100 m +0, com corredores | 10 | **Primeira variante a passar no critério revisado** (perfil baixo): entalhe 80,0% e bacia 53,9% (+1,1 p.p.), sem poças. Folga pequena; não passa no perfil terreno. | `4e3f27f` | `846120e` |
 | 8 | A aprovação do pente duplo se repete? | Pente duplo nos 5 rios e no segundo traçado | 30 | **Não.** Passa em 0 de 6. A bacia fica de 1,0 a 4,8 p.p. abaixo da referência; todo o resto passa. Fica perto da referência com entalhe de 60 a 70%. | `6b6df17` | `c79ca01` |
-| 9 | Fechar a faixa externa na foz e pôr corredores a cada 25 m melhora? | Barragem na ponta da foz e corredores a cada 25 m, nos 7 traçados | 40 | **Não melhorou.** Passa em 2 de 7. A bacia sobe onde havia perda pela foz (+2,4 p.p. na média), mas o entalhe cai para 34–53%. | `5368b28` | ver abaixo |
+| 9 | Fechar a faixa externa na foz e pôr corredores a cada 25 m melhora? | Barragem na ponta da foz e corredores a cada 25 m, nos 7 traçados | 40 | **Não melhorou.** Passa em 2 de 7. A bacia sobe onde havia perda pela foz (+2,4 p.p. na média), mas o entalhe cai para 34–53%. | `5368b28` | `b643752` |
 
 Código das opções novas do AppIso: `d108a89` (faixa) e `7a91df0` (corredores).
 
@@ -76,14 +76,14 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
      ```bash
      bash scripts/repro-experimentos.sh verificar
      ```
-     Resultado esperado: `idêntico` nas 13 linhas (8 dos experimentos 1 a 5, 3 do experimento 6, 1 do 7 e 1 do 8) e "Reprodução conferida".
-   - **Completa** (de 10 a 20 min, com 4 execuções em paralelo): gera de novo **todas** as 285 execuções dos experimentos 1 a 8, com os argumentos reconstruídos do `run_info.txt` de cada uma, e compara todas.
+     Resultado esperado: `idêntico` nas 14 linhas (8 dos experimentos 1 a 5, 3 do 6 e 1 de cada um dos experimentos 7, 8 e 9) e "Reprodução conferida".
+   - **Completa** (de 10 a 20 min, com 4 execuções em paralelo): gera de novo **todas** as execuções dos experimentos de drenagem, com os argumentos reconstruídos do `run_info.txt` de cada uma, e compara todas. São 325 execuções com o experimento 9.
      ```bash
      python3 scripts/verify_runs.py -j 4
      ```
-     Resultado esperado: "285 de 285 execuções idênticas". **Conferido em 29/11/2026: 285 de 285.**
+     Resultado esperado: todas idênticas. **Conferido em 29/11/2026: 285 de 285 (experimentos 1 a 8) e 325 de 325 depois do experimento 9.**
    - Conferidas em 29/11/2026, no Ryzen 7 5700X com WSL2/Ubuntu 26.04. As execuções do experimento 1 tinham sido geradas com o executável anterior (`build/`), e o executável novo as reproduz idênticas.
-3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 285 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 40 min. ❓ O tempo total não foi medido de uma vez.
+3. **Refazer tudo** (opcional; sobrescreve as execuções em `results/` e refaz a análise). São 325 execuções; com cerca de 8 s por execução, medidos na verificação, o total deve ficar em torno de 45 min. ❓ O tempo total não foi medido de uma vez.
    ```bash
    bash scripts/repro-experimentos.sh completo
    ```
@@ -115,6 +115,7 @@ Todos os comandos a partir da raiz do repositório, no WSL/Ubuntu (ver README: d
 | 6 | `scripts/experiment-rivers.sh` (confere os hashes de `experiments/rivers/`). Os rios vêm de `scripts/make_rivers.py`, que recusa sobrescrever rios já congelados. | `results/experiment-rivers/perfil-rio-<1..5>/` | `control`, `baseline`, `channel-d2`, `pente-60-100-n0`, `pente-20-40-n2` |
 | 7 | `scripts/experiment-band.sh` (`VARIANTS='pente-duplo:20,40,2,50+60,100,0,50'`) | `results/experiment-band/perfil-<baixo,terreno>/` | `pente-duplo` |
 | 8 | `CONDITIONS=pente-duplo bash scripts/experiment-rivers.sh` e `CONDITIONS=pente-duplo bash scripts/experiment-confirm.sh` | `results/experiment-rivers/perfil-rio-<1..5>/` e `results/experiment-confirm/perfil-baixo/` | `pente-duplo` |
+| 9 | `VARIANTS='pente-duplo-fechado:20,40,2,25+60,100,0,25,60,2' bash scripts/experiment-band.sh`, mais `CONDITIONS=pente-duplo-fechado` nos dois scripts de traçados | as pastas dos experimentos 7 e 8 | `pente-duplo-fechado` |
 
 **Opção do AppIso usada nos experimentos 2 a 8:** `--seed-band interno,externo,deslocamento[,espaçamento]`, só no modo `channel`.
 - Os três primeiros valores definem uma faixa de nós entre `interno` e `externo` metros do traçado, com alvo igual à caixa do leito mais `deslocamento` caixas.

@@ -292,11 +292,12 @@ Feitos depois da entrega do artigo, na branch `experimentos-drenagem`; não faze
 | 6 | 5 rios gerados por regra (`make_rivers.py`) | Pente +2 domina D = 2 em 5 de 5 rios (sobretudo pelo entalhe); pente B capta no nível da referência; nenhuma condição passa no critério revisado |
 | 7 | Pente duplo (faixa alta perto do leito + faixa baixa longe) | Primeira variante a passar no critério revisado no perfil baixo: entalhe 80,0% e bacia 53,9% (referência 52,8%); folga pequena, não passa no perfil terreno |
 | 8 | Pente duplo nos 5 rios e no segundo traçado | Não se generaliza: passa em 0 de 6; a bacia fica de 1,0 a 4,8 p.p. abaixo da referência, com entalhe de 60 a 70% |
+| 9 | Pente duplo fechado na foz, corredores a cada 25 m | Não melhorou: passa em 2 de 7; recupera a água perdida pela foz (+2,4 p.p. de bacia na média), mas o entalhe cai para 34–53% |
 
 ```bash
 APPISO_BUILD_SUBDIR=build-experimentos bash scripts/setup.sh   # código com --seed-band
 bash scripts/repro-experimentos.sh verificar                     # ~1 min: refaz a semente 239 de cada variante e compara
-python3 scripts/verify_runs.py -j 4                              # 10-20 min: refaz as 285 execuções e compara todas
+python3 scripts/verify_runs.py -j 4                              # 10-20 min: refaz todas as execuções (325) e compara
 ```
 
 ## Arquivos do artigo

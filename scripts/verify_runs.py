@@ -4,9 +4,9 @@ reconstruídos do próprio run_info.txt, e compara nodes.csv nó a nó (todas as
 
 Uso:
   python3 scripts/verify_runs.py [-j 4] [pasta-de-execuções ...]
-Sem pastas, confere todas as execuções dos experimentos de drenagem 1 a 8 (docs/experimentos-drenagem.md):
+Sem pastas, confere todas as execuções dos experimentos de drenagem (docs/experimentos-drenagem.md):
   results/experiment-delay/perfil-*/channel-d{0.25,0.75,1.5,3,4}, results/experiment-band, results/experiment-confirm
-  e results/experiment-rivers (285 execuções). Não altera results/.
+  e results/experiment-rivers (325 execuções até o experimento 9). Não altera results/.
 
 Precisa do AppIso compilado a partir do código atual (APPISO_BUILD_SUBDIR, padrão build-experimentos).
 """
