@@ -37,6 +37,23 @@ if ls "$REPO_DIR"/results/experiment-confirm/perfil-baixo/*/seed-*/nodes.csv > /
     python3 "$S/summary.py" baixo experiment-confirm > /dev/null
 fi
 
+# Experimento 6: rios gerados por regra; cada rio tem a própria referência e o próprio traçado
+rivers=()
+for dir in "$REPO_DIR"/results/experiment-rivers/perfil-rio-*/; do
+    [ -d "$dir" ] || continue
+    dir="${dir%/}"
+    ls "$dir"/*/seed-*/nodes.csv > /dev/null 2>&1 || continue
+    echo "=== experiment-rivers/$(basename "$dir"): métricas e drenagem"
+    python3 "$S/metrics.py" "$dir" > /dev/null
+    python3 "$S/drainage.py" "$dir" > /dev/null
+    python3 "$S/summary.py" "$(basename "$dir" | sed 's/^perfil-//')" experiment-rivers > /dev/null
+    rivers+=("$dir")
+done
+if [ ${#rivers[@]} -gt 0 ]; then
+    echo "=== visão geral dos rios"
+    python3 "$S/rivers_summary.py" > /dev/null
+fi
+
 echo "=== arquivos do artigo e página de resultados"
 python3 "$S/article_assets.py" > /dev/null
 python3 "$S/site_page.py" > /dev/null
