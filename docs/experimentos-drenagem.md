@@ -699,3 +699,47 @@ Nos 6 traçados novos, as outras exigências do critério passam todas:
 - **Referência:** as encostas dos dois lados descem direto para um único vale ao longo do traçado.
 
 **Por que perde captação (exploratório, observado no mapa):** a água que chega à faixa externa precisa correr ao longo dela até um corredor. No caminho, uma parte sai para a costa pela ponta da faixa ou pelos lados abertos, em vez de entrar no rio.
+
+## Experimento 9: pente duplo fechado na foz, com corredores a cada 25 m
+
+### Diagnóstico que motiva o desenho (exploratório, sobre os resultados do experimento 8)
+
+Para onde vai a água do terreno no pente duplo, em média nas 5 sementes (perfil baixo, % do terreno):
+
+| Traçado | Chega ao rio (bacia) | Passa pela faixa externa e sai na costa a menos de 150 m da foz | Passa pela faixa externa e sai na costa longe da foz | Não passa pela faixa nem pelo rio |
+|---|---|---|---|---|
+| original | 53,9 | 11,6 | 0,2 | 34,3 |
+| segundo | 59,6 | 8,8 | 0,0 | 31,6 |
+| rio-1 | 62,6 | 0,2 | 0,5 | 36,7 |
+| rio-2 | 48,1 | 7,0 | 0,0 | 44,9 |
+| rio-3 | 48,9 | 0,5 | 0,2 | 50,4 |
+| rio-4 | 53,2 | 3,2 | 0,0 | 43,7 |
+| rio-5 | 68,2 | 0,3 | 0,4 | 31,2 |
+
+(Faixa externa, nesta conta: nós de faixa a 50 m ou mais do leito.)
+
+A água que a faixa externa perde sai **perto da foz**, onde a faixa encosta na costa. Longe da foz, a perda é praticamente nula. Nos rios 1, 3 e 5, quase nada se perde pela faixa: o que falta para a bacia é água que nunca passa por ela.
+
+### Desenho (fixado antes de implementar e rodar)
+
+`pente-duplo-fechado`: o pente duplo do experimento 7 com duas mudanças, as que foram propostas como "opção 1".
+1. **Faixa externa fechada na foz:** os nós da faixa externa a menos de 60 m da costa recebem alvo de 2 caixas acima do leito, em vez de na caixa do leito. Isso forma uma **barragem** na ponta da faixa junto ao mar, e a água recolhida pela faixa precisa entrar no rio pelos corredores.
+2. **Corredores a cada 25 m**, em vez de 50 m, nas duas faixas.
+
+Linha de comando: a opção ganha dois valores opcionais, `interno,externo,deslocamento,espaçamento,distância-da-costa,deslocamento-perto-da-costa`. A variante fica `--seed-band 20,40,2,25 --seed-band 60,100,0,25,60,2`. Sem os novos valores, o comportamento é o de antes; isso será conferido com `scripts/verify_runs.py` antes de rodar. A distância à costa é a distância ao nó de costa mais próximo.
+
+Rodada: os 7 traçados de uma vez (original, segundo e os 5 rios), perfil baixo, mais o perfil terreno do original, sementes 239–243: 40 execuções.
+
+### Previsões e definição de "melhorou" (antes de implementar e rodar)
+
+- **Poças:** zero.
+- **Bacia:** sobe onde a perda pela foz era grande; muda pouco onde não era.
+  - Ganho previsto sobre o pente duplo: original +3 a +10 p.p.; segundo +3 a +8; rio-2 +2 a +6; rio-4 +1 a +3.
+  - Nos rios 1, 3 e 5: entre −2 e +2 p.p.
+- **Entalhe:** cai em relação ao pente duplo, porque com corredores a cada 25 m as paredes são cortadas duas vezes mais. Previsão: **45 a 80%**, acima da trava revisada em todos os traçados.
+- **Critério revisado:** passa em **2 a 4 dos 7** traçados (original e segundo prováveis; rio-2 e rio-4 incertos; rios 1, 3 e 5 não).
+- **"Melhorou" em relação ao pente duplo:** passar em pelo menos 3 dos 7 traçados (o pente duplo passou em 1), **e** bacia média nos 7 traçados pelo menos 2 p.p. acima da do pente duplo, com zero poças e entalhe acima da trava em todos. Se não melhorar, o próximo passo combinado é a opção 2: medir a drenagem no terreno interpolado.
+
+### Resultados
+
+(preenchido depois de rodar)
