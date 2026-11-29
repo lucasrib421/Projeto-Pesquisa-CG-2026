@@ -77,26 +77,28 @@ int main(int argc, char *argv[])
 	bool bankOk;
 	double bankWidth=parser.value(bankOption).toDouble(&bankOk);
 	if(!bankOk || !std::isfinite(bankWidth) || bankWidth<0 || bankWidth>500) return 2;
-	double bandInner = 0, bandOuter = 0, bandSpacing = 0;
-	int bandOffset = 0;
-	if (parser.isSet(bandOption))
+	// --seed-band may be repeated (experiment 7: several bands at once)
+	QVector<SeedBand> bands;
+	for (const QString& spec : parser.values(bandOption))
 	{
-		const QStringList parts = parser.value(bandOption).split(',');
+		const QStringList parts = spec.split(',');
+		SeedBand b;
 		bool ok1 = false, ok2 = false, ok3 = false, ok4 = true;
 		if (parts.size() == 3 || parts.size() == 4)
 		{
-			bandInner = parts[0].toDouble(&ok1);
-			bandOuter = parts[1].toDouble(&ok2);
-			bandOffset = parts[2].toInt(&ok3);
+			b.inner = parts[0].toDouble(&ok1);
+			b.outer = parts[1].toDouble(&ok2);
+			b.offset = parts[2].toInt(&ok3);
 			if (parts.size() == 4)
-				bandSpacing = parts[3].toDouble(&ok4);
+				b.spacing = parts[3].toDouble(&ok4);
 		}
-		if (!(ok1 && ok2 && ok3 && ok4) || !std::isfinite(bandInner) || !std::isfinite(bandOuter) || !std::isfinite(bandSpacing)
-			|| bandInner < 0 || bandOuter <= bandInner || bandOuter > 500 || bandOffset < 0 || bandSpacing < 0)
+		if (!(ok1 && ok2 && ok3 && ok4) || !std::isfinite(b.inner) || !std::isfinite(b.outer) || !std::isfinite(b.spacing)
+			|| b.inner < 0 || b.outer <= b.inner || b.outer > 500 || b.offset < 0 || b.spacing < 0)
 		{
-			qCritical() << "Invalid --seed-band (expected inner,outer,offset with 0 <= inner < outer):" << parser.value(bandOption);
+			qCritical() << "Invalid --seed-band (expected inner,outer,offset[,spacing] with 0 <= inner < outer):" << spec;
 			return 2;
 		}
+		bands.append(b);
 	}
 
 	MainWindow mainWin;
@@ -119,7 +121,7 @@ int main(int argc, char *argv[])
 				qInfo() << "Figure 11 written to" << outFolder;
 			}
 			else if (mainWin.RunRiverExperiment(parser.value(experimentOption), parser.value(riverOption), seed, outFolder, spreadDelay,
-				parser.value(probabilityOption), parser.isSet(repairOption), bankWidth, bandInner, bandOuter, bandOffset, bandSpacing))
+				parser.value(probabilityOption), parser.isSet(repairOption), bankWidth, bands))
 				qInfo() << "Experiment written to" << outFolder;
 			else
 				exitCode = 1;

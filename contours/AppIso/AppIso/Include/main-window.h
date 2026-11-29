@@ -9,6 +9,15 @@
 
 typedef TerrainRaytracingWidget::PBR_Render_Options RenderOpt;
 
+// River experiment, option --seed-band (one per band): nodes at [inner, outer) meters from the drawn river,
+// target = bed bin + offset; with spacing > 0, corridors every `spacing` meters link the band to the bed.
+struct SeedBand
+{
+	double inner = 0, outer = 0;
+	int offset = 0;
+	double spacing = 0;
+};
+
 class MainWindow : public QMainWindow {
 	Q_OBJECT
 
@@ -125,7 +134,7 @@ class MainWindow : public QMainWindow {
 	// River experiment (river-experiment.cpp)
 	bool RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
 		double spreadDelayLevels = -1, const QString& probabilityFile = "", bool repairProfile = false, double bankWidth = 0,
-		double bandInner = 0, double bandOuter = 0, int bandOffsetBins = 0, double bandSpacing = 0);
+		const QVector<SeedBand>& bands = {});
 
 	// Parameters
 	void ResetHistogramView();

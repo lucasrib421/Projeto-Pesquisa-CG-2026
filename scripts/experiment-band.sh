@@ -13,17 +13,23 @@ if [ $# -gt 0 ]; then SEEDS=("$@"); else SEEDS=(239 240 241 242 243); fi
 PROFILES=(${PROFILES:-baixo terreno})
 # Variantes como "rótulo:interno,externo,deslocamento[,espaçamento]". Experimento 3 (pente):
 #   VARIANTS="pente-20-40-n1:20,40,1,50 pente-60-100-n0:60,100,0,50" bash scripts/experiment-band.sh
+# Várias faixas na mesma variante, separadas por "+" (experimento 7, pente duplo):
+#   VARIANTS="pente-duplo:20,40,2,50+60,100,0,50" bash scripts/experiment-band.sh
 VARIANTS=(${VARIANTS:-faixa-20-40-n1:20,40,1 faixa-60-100-n0:60,100,0})
 
 for profile in "${PROFILES[@]}"; do
     for seed in "${SEEDS[@]}"; do
         echo "=== perfil $profile, semente $seed"
         for v in "${VARIANTS[@]}"; do
-            label=${v%%:*} band=${v#*:}
+            label=${v%%:*} spec=${v#*:}
+            # várias faixas separadas por "+" viram várias opções --seed-band (experimento 7)
+            bandargs=()
+            IFS='+' read -ra parts <<< "$spec"
+            for part in "${parts[@]}"; do bandargs+=(--seed-band "$part"); done
             dir="$REPO_DIR/results/experiment-band/perfil-$profile/$label/seed-$seed"
             mkdir -p "$dir"
             # Caminhos relativos à pasta de trabalho do run.sh (contours/AppIso/AppIso)
-            if ! bash "$REPO_DIR/scripts/run.sh" --experiment channel --spread-delay 2 --seed-band "$band" \
+            if ! bash "$REPO_DIR/scripts/run.sh" --experiment channel --spread-delay 2 "${bandargs[@]}" \
                     --river "../../../experiments/river-fig11-perfil-$profile.csv" --seed "$seed" \
                     --out "../../../results/experiment-band/perfil-$profile/$label/seed-$seed/" > "$dir/run.log" 2>&1; then
                 echo "ERRO na execução. Log: $dir/run.log" >&2

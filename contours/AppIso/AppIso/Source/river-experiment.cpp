@@ -151,9 +151,13 @@ namespace
  */
 bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
 	double spreadDelayLevels, const QString& probabilityFile, bool repairProfile, double bankWidth,
-	double bandInner, double bandOuter, int bandOffsetBins, double bandSpacing)
+	const QVector<SeedBand>& bands)
 {
-	const bool useBand = bandOuter > bandInner;
+	const bool useBand = !bands.isEmpty();
+	const SeedBand first = useBand ? bands[0] : SeedBand{};
+	QStringList bandSpecs;
+	for (const SeedBand& b : bands)
+		bandSpecs << QString("%1,%2,%3,%4").arg(b.inner).arg(b.outer).arg(b.offset).arg(b.spacing);
 	if (useBand && mode != "channel")
 	{
 		qCritical() << "[River] --seed-band is only available with --experiment channel";
@@ -327,25 +331,45 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 				}
 			}
 			const int bedBin = nearestBin(elevation);
-			if (best >= bandInner && best < bandOuter)
+			// Experiment 7: several bands. A corridor wins over a band (it cuts through an inner band, like a
+			// tributary crossing a bank); where corridors of different bands overlap, the lowest desired
+			// target wins. With a single band, corridors (< inner) and band ([inner, outer)) never overlap,
+			// so this is exactly the single-band rule of experiments 2, 3 and 5.
+			int corridorTarget = -1;
+			for (const SeedBand& b : bands)
 			{
-				desired[i] = binStart[std::min(bedBin + bandOffsetBins, h.GetSize() - 1)];
-				kind[i] = 1;
-			}
-			else if (bandSpacing > 0 && best < bandInner)
-			{
-				double m = std::fmod(arc, bandSpacing);
-				if (std::min(m, bandSpacing - m) <= g.Radius())
+				if (b.spacing <= 0 || best >= b.inner)
+					continue;
+				double m = std::fmod(arc, b.spacing);
+				if (std::min(m, b.spacing - m) <= g.Radius())
 				{
-					int extra = bandInner > 0 ? int(std::floor(bandOffsetBins * best / bandInner)) : 0;
-					desired[i] = binStart[std::min(bedBin + extra, h.GetSize() - 1)];
-					kind[i] = 2;
+					int extra = b.inner > 0 ? int(std::floor(b.offset * best / b.inner)) : 0;
+					int t = binStart[std::min(bedBin + extra, h.GetSize() - 1)];
+					corridorTarget = corridorTarget < 0 ? t : std::min(corridorTarget, t);
+				}
+			}
+			if (corridorTarget >= 0)
+			{
+				desired[i] = corridorTarget;
+				kind[i] = 2;
+				continue;
+			}
+			for (const SeedBand& b : bands)
+			{
+				if (best >= b.inner && best < b.outer)
+				{
+					desired[i] = binStart[std::min(bedBin + b.offset, h.GetSize() - 1)];
+					kind[i] = 1;
+					break;
 				}
 			}
 		}
 
+		bool anyCorridor = false;
+		for (const SeedBand& b : bands)
+			anyCorridor = anyCorridor || b.spacing > 0;
 		QVector<int> target(n, -1);
-		if (bandSpacing <= 0)
+		if (!anyCorridor)
 		{
 			// Experiment 2: band only, each node at its desired target (may create pits)
 			for (int i = 0; i < n; ++i)
@@ -552,10 +576,11 @@ bool MainWindow::RunRiverExperiment(const QString& mode, const QString& riverFil
 			<< "seed=" << seed << '\n'
 			<< "spread_delay_levels=" << spreadDelayLevels << '\n'
 			<< "spread_delay_ranks=" << spreadDelayRanks << '\n'
-			<< "band_inner_m=" << bandInner << '\n'
-			<< "band_outer_m=" << bandOuter << '\n'
-			<< "band_offset_bins=" << bandOffsetBins << '\n'
-			<< "band_spacing_m=" << bandSpacing << '\n'
+			<< "band_inner_m=" << first.inner << '\n'
+			<< "band_outer_m=" << first.outer << '\n'
+			<< "band_offset_bins=" << first.offset << '\n'
+			<< "band_spacing_m=" << first.spacing << '\n'
+			<< "seed_bands=" << bandSpecs.join(';') << '\n'
 			<< "band_nodes=" << bandNodeCount << '\n'
 			<< "corridor_nodes=" << corridorNodeCount << '\n'
 			<< "band_unreached=" << bandUnreached << '\n'
