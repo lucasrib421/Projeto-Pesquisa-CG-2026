@@ -1,0 +1,4 @@
+Dropped Escape call with ulEscapeCode : 0x03007703
+[Zones graph] nb particles: 2986
+[River] "channel" seed 239 : 24 river nodes, 0 gaps, 231 on target, 1 already assigned, 0 forced
+Experiment written to "../../../results/experiment-rivers/perfil-rio-3/pente-60-100-n0/seed-239/"

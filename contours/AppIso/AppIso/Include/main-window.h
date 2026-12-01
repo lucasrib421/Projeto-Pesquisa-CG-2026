@@ -1,6 +1,6 @@
 #pragma once
 
-#include "uic_interface.h" 
+#include <uic_interface.h>
 #include "realtime.h" 
 #include "heightfield.h"
 #include "displacement-function.h"
@@ -8,6 +8,18 @@
 #include "camera.h"
 
 typedef TerrainRaytracingWidget::PBR_Render_Options RenderOpt;
+
+// River experiment, option --seed-band (one per band): nodes at [inner, outer) meters from the drawn river,
+// target = bed bin + offset; with spacing > 0, corridors every `spacing` meters link the band to the bed.
+struct SeedBand
+{
+	double inner = 0, outer = 0;
+	int offset = 0;
+	double spacing = 0;
+	double coastClearance = 0; // experiment 9: band nodes closer than this to the coast use coastOffset instead
+	int coastOffset = 0;
+	double corridorHalfWidth = 0; // experiment 12: corridor half-width in meters (0 = one Poisson radius, as before)
+};
 
 class MainWindow : public QMainWindow {
 	Q_OBJECT
@@ -123,7 +135,9 @@ class MainWindow : public QMainWindow {
 	void GenerateFigurePresentation6(const QString&);
 
 	// River experiment (river-experiment.cpp)
-	bool RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix, double spreadDelayLevels = -1);
+	bool RunRiverExperiment(const QString& mode, const QString& riverFile, int seed, const QString& prefix,
+		double spreadDelayLevels = -1, const QString& probabilityFile = "", bool repairProfile = false, double bankWidth = 0,
+		const QVector<SeedBand>& bands = {});
 
 	// Parameters
 	void ResetHistogramView();

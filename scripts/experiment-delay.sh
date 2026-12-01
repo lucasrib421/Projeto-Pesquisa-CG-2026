@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Varredura do atraso de espalhamento do modo channel (--spread-delay, em níveis de altura):
 # 0 = igual a reserve, "never" = channel original. Compara com o controle, nos perfis baixo e terreno.
-# Saída em results/experiment-delay/perfil-<perfil>/<rótulo>/seed-<n>/ e resumo por perfil.
+# Saída em results/experiment-delay/perfil-<perfil>/<rótulo>/seed-<n>/; no final roda scripts/analysis.sh.
 # Uso: bash scripts/experiment-delay.sh [sementes...]   (padrão: 239 240 241 242 243)
+# Variáveis: PROFILES="baixo terreno", DELAYS="0 0.5 1 2 never", SKIP_CONTROL=1 (não refaz o controle,
+# útil para acrescentar atrasos sem regravar execuções já existentes).
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,7 +27,7 @@ run() { # rótulo, perfil, semente, argumentos extras...
 for profile in "${PROFILES[@]}"; do
     for seed in "${SEEDS[@]}"; do
         echo "=== perfil $profile, semente $seed"
-        run control "$profile" "$seed" --experiment control
+        [ "${SKIP_CONTROL:-0}" = 1 ] || run control "$profile" "$seed" --experiment control
         for d in "${DELAYS[@]}"; do
             if [ "$d" = never ]; then
                 run channel-dnever "$profile" "$seed" --experiment channel
@@ -34,8 +36,7 @@ for profile in "${PROFILES[@]}"; do
             fi
         done
     done
-    echo "### Perfil $profile"
-    python3 "$REPO_DIR/scripts/metrics.py" "$REPO_DIR/results/experiment-delay/perfil-$profile"
 done
 
-python3 "$REPO_DIR/scripts/compare_page.py" "$REPO_DIR/results/experiment-delay" "$REPO_DIR/experiments/river-fig11-perfil-alto.csv"
+# Métricas, drenagem, páginas, tabela consolidada e arquivos do artigo (todos os perfis existentes)
+bash "$REPO_DIR/scripts/analysis.sh"

@@ -1,0 +1,431 @@
+{
+  "unit": "cota normalizada / unidade XY (metros no cenário Figura 11)",
+  "scope": "arestas leito–margem na malha; não prova ausência de precipícios na superfície reconstruída",
+  "runs": [
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-239",
+      "mode": "channel",
+      "seed": 239,
+      "edge_count": 172,
+      "mean": 0.0007324196198828001,
+      "median": 0.0,
+      "p95": 0.005543046695101281,
+      "maximum": 0.006234777329441265,
+      "maximum_edge": {
+        "bed": 1129,
+        "bank": 1149,
+        "xy_length": 14.45199968481871,
+        "signed_height_difference": -0.09010499999999999,
+        "absolute_variation": 0.006234777329441265
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-240",
+      "mode": "channel",
+      "seed": 240,
+      "edge_count": 171,
+      "mean": 0.0007268052474950076,
+      "median": 0.0,
+      "p95": 0.00546601427932865,
+      "maximum": 0.006406281727741284,
+      "maximum_edge": {
+        "bed": 908,
+        "bank": 1199,
+        "xy_length": 14.065257169351716,
+        "signed_height_difference": -0.09010599999999999,
+        "absolute_variation": 0.006406281727741284
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-241",
+      "mode": "channel",
+      "seed": 241,
+      "edge_count": 172,
+      "mean": 0.000709756768782869,
+      "median": 0.0,
+      "p95": 0.005531908368660971,
+      "maximum": 0.005995257874881936,
+      "maximum_edge": {
+        "bed": 1822,
+        "bank": 1337,
+        "xy_length": 15.029411891940416,
+        "signed_height_difference": 0.0901052,
+        "absolute_variation": 0.005995257874881936
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-242",
+      "mode": "channel",
+      "seed": 242,
+      "edge_count": 174,
+      "mean": 0.0006456766793738664,
+      "median": 0.0,
+      "p95": 0.005815942268800232,
+      "maximum": 0.0062859105507706535,
+      "maximum_edge": {
+        "bed": 1071,
+        "bank": 1077,
+        "xy_length": 14.334438785316967,
+        "signed_height_difference": -0.09010499999999999,
+        "absolute_variation": 0.0062859105507706535
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-243",
+      "mode": "channel",
+      "seed": 243,
+      "edge_count": 164,
+      "mean": 0.0005899525308347865,
+      "median": 0.0,
+      "p95": 0.0052942386981384,
+      "maximum": 0.0058014075923539755,
+      "maximum_edge": {
+        "bed": 1312,
+        "bank": 1758,
+        "xy_length": 15.531609969752008,
+        "signed_height_difference": -0.0901052,
+        "absolute_variation": 0.0058014075923539755
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-239",
+      "mode": "channel",
+      "seed": 239,
+      "edge_count": 172,
+      "mean": 0.004627045845918822,
+      "median": 0.005282490418740798,
+      "p95": 0.010734109797118018,
+      "maximum": 0.011999853907158973,
+      "maximum_edge": {
+        "bed": 1543,
+        "bank": 1391,
+        "xy_length": 15.017682831329207,
+        "signed_height_difference": 0.18021,
+        "absolute_variation": 0.011999853907158973
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-240",
+      "mode": "channel",
+      "seed": 240,
+      "edge_count": 171,
+      "mean": 0.004841618114144063,
+      "median": 0.005374339422192317,
+      "p95": 0.011304348810010646,
+      "maximum": 0.013227973989937903,
+      "maximum_edge": {
+        "bed": 1648,
+        "bank": 1860,
+        "xy_length": 13.62340144734787,
+        "signed_height_difference": 0.18021,
+        "absolute_variation": 0.013227973989937903
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-241",
+      "mode": "channel",
+      "seed": 241,
+      "edge_count": 172,
+      "mean": 0.0053015901796416446,
+      "median": 0.005405829579422703,
+      "p95": 0.011152932183569737,
+      "maximum": 0.012296463382665115,
+      "maximum_edge": {
+        "bed": 733,
+        "bank": 842,
+        "xy_length": 14.655433386972895,
+        "signed_height_difference": 0.18020999999999998,
+        "absolute_variation": 0.012296463382665115
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-242",
+      "mode": "channel",
+      "seed": 242,
+      "edge_count": 174,
+      "mean": 0.004814530729452728,
+      "median": 0.005198498284465053,
+      "p95": 0.011033259636603836,
+      "maximum": 0.012245090258170926,
+      "maximum_edge": {
+        "bed": 1510,
+        "bank": 1695,
+        "xy_length": 14.716918879364663,
+        "signed_height_difference": 0.18021,
+        "absolute_variation": 0.012245090258170926
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-243",
+      "mode": "channel",
+      "seed": 243,
+      "edge_count": 164,
+      "mean": 0.004986283213398058,
+      "median": 0.005205748347934969,
+      "p95": 0.011072406771763252,
+      "maximum": 0.01252273566746803,
+      "maximum_edge": {
+        "bed": 1443,
+        "bank": 1327,
+        "xy_length": 14.390689445610313,
+        "signed_height_difference": 0.1802108,
+        "absolute_variation": 0.01252273566746803
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-239",
+      "mode": "channel",
+      "seed": 239,
+      "edge_count": 172,
+      "mean": 0.00944410799176825,
+      "median": 0.007405776297809093,
+      "p95": 0.022147519752881196,
+      "maximum": 0.02436427449008282,
+      "maximum_edge": {
+        "bed": 1089,
+        "bank": 825,
+        "xy_length": 14.792970755057965,
+        "signed_height_difference": 0.36041999999999996,
+        "absolute_variation": 0.02436427449008282
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-240",
+      "mode": "channel",
+      "seed": 240,
+      "edge_count": 171,
+      "mean": 0.009430412346629875,
+      "median": 0.0102194115775195,
+      "p95": 0.019324400638373616,
+      "maximum": 0.02575338278860726,
+      "maximum_edge": {
+        "bed": 1139,
+        "bank": 689,
+        "xy_length": 13.995093497365419,
+        "signed_height_difference": 0.360421,
+        "absolute_variation": 0.02575338278860726
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-241",
+      "mode": "channel",
+      "seed": 241,
+      "edge_count": 172,
+      "mean": 0.0076036425070416195,
+      "median": 0.005851541901806298,
+      "p95": 0.016866928331035178,
+      "maximum": 0.02459292676533023,
+      "maximum_edge": {
+        "bed": 733,
+        "bank": 842,
+        "xy_length": 14.655433386972895,
+        "signed_height_difference": 0.36041999999999996,
+        "absolute_variation": 0.02459292676533023
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-242",
+      "mode": "channel",
+      "seed": 242,
+      "edge_count": 174,
+      "mean": 0.009029193270953613,
+      "median": 0.007151308716443743,
+      "p95": 0.022421159178805085,
+      "maximum": 0.028867576349765764,
+      "maximum_edge": {
+        "bed": 1165,
+        "bank": 715,
+        "xy_length": 15.606609801298944,
+        "signed_height_difference": 0.45052499999999995,
+        "absolute_variation": 0.028867576349765764
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-243",
+      "mode": "channel",
+      "seed": 243,
+      "edge_count": 164,
+      "mean": 0.00815464158437983,
+      "median": 0.0059201302696609325,
+      "p95": 0.019679571918873782,
+      "maximum": 0.025070454149481673,
+      "maximum_edge": {
+        "bed": 895,
+        "bank": 1251,
+        "xy_length": 14.376285242022693,
+        "signed_height_difference": 0.36041999999999996,
+        "absolute_variation": 0.025070454149481673
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-239",
+      "mode": "control",
+      "seed": 239,
+      "edge_count": 172,
+      "mean": 0.0009376456204138882,
+      "median": 0.0,
+      "p95": 0.005395546592512129,
+      "maximum": 0.006184030798790053,
+      "maximum_edge": {
+        "bed": 952,
+        "bank": 1239,
+        "xy_length": 14.570593668069964,
+        "signed_height_difference": -0.09010499999999999,
+        "absolute_variation": 0.006184030798790053
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-240",
+      "mode": "control",
+      "seed": 240,
+      "edge_count": 171,
+      "mean": 0.0014616163577607355,
+      "median": 0.0,
+      "p95": 0.005857265879509565,
+      "maximum": 0.006142189772928419,
+      "maximum_edge": {
+        "bed": 1161,
+        "bank": 977,
+        "xy_length": 14.669849570121718,
+        "signed_height_difference": 0.09010499999999999,
+        "absolute_variation": 0.006142189772928419
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-241",
+      "mode": "control",
+      "seed": 241,
+      "edge_count": 172,
+      "mean": 0.0013997016743540198,
+      "median": 0.0,
+      "p95": 0.0058497113254736294,
+      "maximum": 0.006381645322231106,
+      "maximum_edge": {
+        "bed": 1253,
+        "bank": 1052,
+        "xy_length": 14.119399535745135,
+        "signed_height_difference": 0.09010499999999999,
+        "absolute_variation": 0.006381645322231106
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-242",
+      "mode": "control",
+      "seed": 242,
+      "edge_count": 174,
+      "mean": 0.0014883733129357672,
+      "median": 0.0,
+      "p95": 0.0058437574682635544,
+      "maximum": 0.006323052452712477,
+      "maximum_edge": {
+        "bed": 1790,
+        "bank": 1623,
+        "xy_length": 14.250237630299358,
+        "signed_height_difference": 0.09010499999999999,
+        "absolute_variation": 0.006323052452712477
+      }
+    },
+    {
+      "path": "results/experiment-delay/perfil-terreno/control/seed-243",
+      "mode": "control",
+      "seed": 243,
+      "edge_count": 164,
+      "mean": 0.0012418398455652762,
+      "median": 0.0,
+      "p95": 0.005778708681027069,
+      "maximum": 0.00648484476370927,
+      "maximum_edge": {
+        "bed": 1443,
+        "bank": 1869,
+        "xy_length": 13.894858440444796,
+        "signed_height_difference": -0.09010599999999999,
+        "absolute_variation": 0.00648484476370927
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-239",
+      "mode": "baseline",
+      "seed": 239,
+      "edge_count": 172,
+      "mean": 0.00019894941899043273,
+      "median": 0.0,
+      "p95": 0.0,
+      "maximum": 0.005940821988635084,
+      "maximum_edge": {
+        "bed": 911,
+        "bank": 1055,
+        "xy_length": 15.167261394530023,
+        "signed_height_difference": 0.09010599999999999,
+        "absolute_variation": 0.005940821988635084
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-240",
+      "mode": "baseline",
+      "seed": 240,
+      "edge_count": 171,
+      "mean": 0.00031925146386832385,
+      "median": 0.0,
+      "p95": 0.0047324834242556775,
+      "maximum": 0.0058919163582185794,
+      "maximum_edge": {
+        "bed": 1717,
+        "bank": 1371,
+        "xy_length": 15.293020898762945,
+        "signed_height_difference": 0.0901052,
+        "absolute_variation": 0.0058919163582185794
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-241",
+      "mode": "baseline",
+      "seed": 241,
+      "edge_count": 172,
+      "mean": 0.00027462828746032373,
+      "median": 0.0,
+      "p95": 0.001866259388647983,
+      "maximum": 0.006148218044516752,
+      "maximum_edge": {
+        "bed": 733,
+        "bank": 842,
+        "xy_length": 14.655433386972895,
+        "signed_height_difference": -0.09010480000000001,
+        "absolute_variation": 0.006148218044516752
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-242",
+      "mode": "baseline",
+      "seed": 242,
+      "edge_count": 174,
+      "mean": 0.0003921820416021905,
+      "median": 0.0,
+      "p95": 0.005046767782233748,
+      "maximum": 0.00579674952286884,
+      "maximum_edge": {
+        "bed": 742,
+        "bank": 728,
+        "xy_length": 15.54402163566431,
+        "signed_height_difference": 0.09010480000000001,
+        "absolute_variation": 0.00579674952286884
+      }
+    },
+    {
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-243",
+      "mode": "baseline",
+      "seed": 243,
+      "edge_count": 164,
+      "mean": 0.000475227998021206,
+      "median": 0.0,
+      "p95": 0.005172765398272596,
+      "maximum": 0.006090517251648832,
+      "maximum_edge": {
+        "bed": 1611,
+        "bank": 1477,
+        "xy_length": 14.79434279175658,
+        "signed_height_difference": 0.0901052,
+        "absolute_variation": 0.006090517251648832
+      }
+    }
+  ]
+}

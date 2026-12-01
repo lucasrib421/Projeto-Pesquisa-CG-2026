@@ -1,0 +1,185 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/valid.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/valid",
+        "--seed",
+        "239"
+      ],
+      "exit": 0,
+      "seconds": 5.636279500002274,
+      "log": "artifacts/execucao-2026-11-21/e2/qa/valid.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/malformed.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/malformed",
+        "--seed",
+        "239"
+      ],
+      "exit": 1,
+      "seconds": 1.4404121249972377,
+      "log": "artifacts/execucao-2026-11-21/e2/qa/malformed.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/nan.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/nan",
+        "--seed",
+        "239"
+      ],
+      "exit": 1,
+      "seconds": 1.4443836249993183,
+      "log": "artifacts/execucao-2026-11-21/e2/qa/nan.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/range.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/range",
+        "--seed",
+        "239"
+      ],
+      "exit": 1,
+      "seconds": 1.4533175409887917,
+      "log": "artifacts/execucao-2026-11-21/e2/qa/range.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/nonmonotonic.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/nonmonotonic",
+        "--seed",
+        "239"
+      ],
+      "exit": 1,
+      "seconds": 1.618563374999212,
+      "log": "artifacts/execucao-2026-11-21/e2/qa/nonmonotonic.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/repair.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/repair",
+        "--seed",
+        "239",
+        "--repair-profile"
+      ],
+      "exit": 0,
+      "seconds": 4.648228333011502,
+      "log": "artifacts/execucao-2026-11-21/e2/qa/repair.log"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/launch.sh",
+        "experiment",
+        "channel",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/bad-delay.csv",
+        "/Users/jvapamac/Documents/faculdade/2026:02/cg/projeto faculdade/investigacao-canal-local/artifacts/execucao-2026-11-21/e2/qa/bad-delay",
+        "--seed",
+        "239",
+        "--spread-delay",
+        "nan"
+      ],
+      "exit": 2,
+      "seconds": 0.3851494579866994,
+      "log": "artifacts/execucao-2026-11-21/e2/qa/bad-delay.log"
+    }
+  ],
+  "valid_course": {
+    "receiver": 1764,
+    "mouth_node": 1764,
+    "direct": true,
+    "extension_length": 0,
+    "extension_limit": 17.83203,
+    "selection": "geometry only; shortest adjacent authorized boundary edge, tie by ID",
+    "delivered_ids": [
+      1261,
+      882,
+      1193,
+      1059,
+      911,
+      819,
+      1034,
+      901,
+      1244,
+      742,
+      842,
+      952,
+      805,
+      750,
+      684,
+      1129,
+      755,
+      1089,
+      834,
+      695,
+      670,
+      800,
+      1014,
+      1259,
+      956,
+      972,
+      785,
+      1107,
+      1088,
+      1457,
+      1730,
+      1662,
+      1329,
+      1477,
+      1796,
+      1412,
+      1570,
+      1525,
+      1675,
+      1836,
+      1543,
+      1416,
+      1663,
+      1371,
+      1795,
+      1564,
+      1392,
+      1422,
+      1764
+    ],
+    "gaps": 0,
+    "graph_rises": 0,
+    "graph_max_rise": 0,
+    "graph_flat_edges": 46,
+    "graph_course_valid": true,
+    "field_missing_samples": 0,
+    "field_samples": 842,
+    "field_rises": 300,
+    "field_max_rise": 0.0034527343011648004,
+    "field_max_barrier_rise": 0.009610632395722574,
+    "field_nonascending": false,
+    "field_bed_error_mean": 0.03802380944977988,
+    "field_rise_tolerance": 1e-06
+  }
+}

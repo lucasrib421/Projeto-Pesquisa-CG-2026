@@ -1,0 +1,30 @@
+{
+    "box": [
+        -2,
+        -3,
+        6,
+        9
+    ],
+    "display_isoline_range": [
+        -6,
+        46
+    ],
+    "dtype": "float64-le",
+    "format_version": 1,
+    "height_unit": "editor display units; not calibrated geographic elevations",
+    "nx": 5,
+    "ny": 4,
+    "order": "j-major, i-fast",
+    "png_bits": 16,
+    "png_flip_y": true,
+    "range": [
+        -6,
+        46
+    ],
+    "reconstruction": "IsoLineTerrain::InterpolateField",
+    "sha256": "003e5972161e8d533daa44860c59582d98a4d37a9cde98e1a7023a71f514c8ad",
+    "source_isoline_range": [
+        -6,
+        46
+    ]
+}

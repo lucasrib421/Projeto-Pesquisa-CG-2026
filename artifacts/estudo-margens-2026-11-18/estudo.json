@@ -1,0 +1,1192 @@
+{
+  "scope": "análise pareada na malha publicada, sem nova geração ou correção de terreno",
+  "python": "3.12.13",
+  "analysis_sha256": {
+    "scripts/study_bank_tradeoff.py": "48499b701fc8abcd4cc7df72ecc7de4a8bad9776ec4539c121acfb343284399a",
+    "scripts/bank_slopes.py": "8b4436906a0be35757e99c58d37a4901effc340dffab05aba6fe269624c8b4e5",
+    "scripts/metrics.py": "cd906c04d399818268d6226f38f80ddeb6ded87955b7a2414ea0db4731f9f040",
+    "scripts/validate_runs.py": "dda27adcc9a4a6831dc5bfb8dc064bfa4dd5c7bf377c573f76f44429f8d7e742",
+    "scripts/compare_outlet.py": "707b3c82d66671203a3f6110a7394ab8fa687f1330216e5dc4ccadbc7a7357be"
+  },
+  "case_count": 70,
+  "groups": [
+    {
+      "profile": "baixo",
+      "mode": "baseline",
+      "cases": 5,
+      "riverbed_error_mean": 0.04055055772797221,
+      "incised_both_pct_mean": 0.0,
+      "bank_edge_p95_mean": 0.0033636551986820007,
+      "bank_edge_maximum_observed": 0.006148218044516752
+    },
+    {
+      "profile": "baixo",
+      "mode": "control",
+      "cases": 5,
+      "riverbed_error_mean": 0.19777252655437255,
+      "incised_both_pct_mean": 0.8603145235892692,
+      "bank_edge_p95_mean": 0.00574499798935719,
+      "bank_edge_maximum_observed": 0.00648484476370927
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0",
+      "cases": 5,
+      "riverbed_error_mean": 0.023041119222370822,
+      "incised_both_pct_mean": 0.43478260869565216,
+      "bank_edge_p95_mean": 0.005555245200338286,
+      "bank_edge_maximum_observed": 0.006406196411135584
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0.5",
+      "cases": 5,
+      "riverbed_error_mean": 0.023041119222370822,
+      "incised_both_pct_mean": 18.76077705827937,
+      "bank_edge_p95_mean": 0.005982037501870872,
+      "bank_edge_maximum_observed": 0.01196498785854107
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d1",
+      "cases": 5,
+      "riverbed_error_mean": 0.023041119222370822,
+      "incised_both_pct_mean": 64.58982423681776,
+      "bank_edge_p95_mean": 0.007062052368365471,
+      "bank_edge_maximum_observed": 0.012768230652984556
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d2",
+      "cases": 5,
+      "riverbed_error_mean": 0.023041119222370822,
+      "incised_both_pct_mean": 85.85494912118409,
+      "bank_edge_p95_mean": 0.012076755474080393,
+      "bank_edge_maximum_observed": 0.018735188331645745
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-dnever",
+      "cases": 5,
+      "riverbed_error_mean": 0.023041119222370822,
+      "incised_both_pct_mean": 85.85494912118409,
+      "bank_edge_p95_mean": 0.033585835230208964,
+      "bank_edge_maximum_observed": 0.04291933920091859
+    },
+    {
+      "profile": "terreno",
+      "mode": "baseline",
+      "cases": 5,
+      "riverbed_error_mean": 0.09850139884429006,
+      "incised_both_pct_mean": 0.0,
+      "bank_edge_p95_mean": 0.0033636551986820007,
+      "bank_edge_maximum_observed": 0.006148218044516752
+    },
+    {
+      "profile": "terreno",
+      "mode": "control",
+      "cases": 5,
+      "riverbed_error_mean": 0.07983279772713851,
+      "incised_both_pct_mean": 0.8603145235892692,
+      "bank_edge_p95_mean": 0.00574499798935719,
+      "bank_edge_maximum_observed": 0.00648484476370927
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0",
+      "cases": 5,
+      "riverbed_error_mean": 0.024492871578983926,
+      "incised_both_pct_mean": 0.0,
+      "bank_edge_p95_mean": 0.005530230062005907,
+      "bank_edge_maximum_observed": 0.006406281727741284
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0.5",
+      "cases": 5,
+      "riverbed_error_mean": 0.024492871578983926,
+      "incised_both_pct_mean": 2.9206290471785383,
+      "bank_edge_p95_mean": 0.005662259948646658,
+      "bank_edge_maximum_observed": 0.006425062908705064
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d1",
+      "cases": 5,
+      "riverbed_error_mean": 0.024492871578983926,
+      "incised_both_pct_mean": 15.246623496762258,
+      "bank_edge_p95_mean": 0.006008920621771176,
+      "bank_edge_maximum_observed": 0.008360034843502891
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d2",
+      "cases": 5,
+      "riverbed_error_mean": 0.024492871578983926,
+      "incised_both_pct_mean": 36.72155411655874,
+      "bank_edge_p95_mean": 0.011059411439813097,
+      "bank_edge_maximum_observed": 0.013227973989937903
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-dnever",
+      "cases": 5,
+      "riverbed_error_mean": 0.024492871578983926,
+      "incised_both_pct_mean": 37.669935245143385,
+      "bank_edge_p95_mean": 0.02008791596399377,
+      "bank_edge_maximum_observed": 0.028867576349765764
+    }
+  ],
+  "runs": [
+    {
+      "profile": "baixo",
+      "mode": "baseline",
+      "seed": 239,
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-239",
+      "riverbed_error_mean": 0.04038099216326531,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0,
+      "bank_edge_maximum": 0.005940821988635084,
+      "inputs_sha256": {
+        "nodes.csv": "469f620efc3f8f55b3af659c7a0f302dd725caeb477cf98e18e407daf8a1f7b6",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "2810a529cbab93aa36edad6e613915dcc13f1e7a27b1294f76df1d2aeb0b8a83"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "control",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-baixo/control/seed-239",
+      "riverbed_error_mean": 0.19350483706122448,
+      "incised_both_pct": 2.127659574468085,
+      "bank_edge_p95": 0.005395546592512129,
+      "bank_edge_maximum": 0.006184030798790053,
+      "inputs_sha256": {
+        "nodes.csv": "2ecd192355b337d1ff09e951f8c973bc13aed5610d8d9018757c522fa6190926",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "f1e1aeb2e48f8429ec5717e3af6973335e605cdb3e8fe6f7c34170ab3add6a8d"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-239",
+      "riverbed_error_mean": 0.023304812571428572,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005462828469911351,
+      "bank_edge_maximum": 0.006012774476238283,
+      "inputs_sha256": {
+        "nodes.csv": "53ccd772e631f48a762385267b973e1615eda9b38bef3a388f4e6f0200de15c6",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "191f70c79cd1390a7a02dc7754e30928c8aec60f3e1dddfee68866cfb03f6fe0"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0.5",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-239",
+      "riverbed_error_mean": 0.023304812571428572,
+      "incised_both_pct": 17.02127659574468,
+      "bank_edge_p95": 0.005818448910554086,
+      "bank_edge_maximum": 0.006133492343748027,
+      "inputs_sha256": {
+        "nodes.csv": "0e0bc7479a6d4d980dc1667a946f6c518aa241241d2de4e4e5ec4f9bcaed53ce",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "fe398f892b861d4348961c720f7c82cdb65955aa81bf2fb826b044c7601142e6"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d1",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-239",
+      "riverbed_error_mean": 0.023304812571428572,
+      "incised_both_pct": 72.34042553191489,
+      "bank_edge_p95": 0.009309788687340132,
+      "bank_edge_maximum": 0.012182191324780583,
+      "inputs_sha256": {
+        "nodes.csv": "371ce83e541de34088352fcb1a8e1bde3134772b7ed823eb8b0824cb3958ceef",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "c79de45c20c44afc069f136d0bd738dab7e1b5c87986dd23134852efd5b6e1a8"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d2",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-239",
+      "riverbed_error_mean": 0.023304812571428572,
+      "incised_both_pct": 89.36170212765957,
+      "bank_edge_p95": 0.011790365702319637,
+      "bank_edge_maximum": 0.012368116502686806,
+      "inputs_sha256": {
+        "nodes.csv": "5fc8aee4656e5f29eea45ecfe2bff07584c9ad6be92939b165b62172aa899209",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "51c87108ffff0cad91ded9f317823d26274c0963fcaa4b29578a3a9ef505e15d"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-dnever",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-239",
+      "riverbed_error_mean": 0.023304812571428572,
+      "incised_both_pct": 89.36170212765957,
+      "bank_edge_p95": 0.0349580117552642,
+      "bank_edge_maximum": 0.03992528807471523,
+      "inputs_sha256": {
+        "nodes.csv": "975ed6ecf664c42aaebf40363fff5a88076fe2a6e8128f1799249c4c00ce6c38",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "cdb7555fdc100718cc8c6731df484cf5ad550beb1f71a051beb6753a2f106cd8"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "baseline",
+      "seed": 240,
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-240",
+      "riverbed_error_mean": 0.0429852162,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0047324834242556775,
+      "bank_edge_maximum": 0.0058919163582185794,
+      "inputs_sha256": {
+        "nodes.csv": "296b02832c34050372efcf2f45c014e60bf9cead45f6cf5d57d0662cca8eb359",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "292d15f705f2387a6775ae31b10a0c0ea62b74646f9b662f5ea2df4fa2bc0e84"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "control",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-baixo/control/seed-240",
+      "riverbed_error_mean": 0.2006328762,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005857265879509565,
+      "bank_edge_maximum": 0.006142189772928419,
+      "inputs_sha256": {
+        "nodes.csv": "026266d1a27554d8925047721fd7b8c30d27ab4506539008c212f724a37d0007",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "5e082d72a6919546c2f112e0c6ebaebc94be9c8a2bb005b2c39acea170be3f7c"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-240",
+      "riverbed_error_mean": 0.022457768200000002,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005511533707570479,
+      "bank_edge_maximum": 0.006406196411135584,
+      "inputs_sha256": {
+        "nodes.csv": "2adc9b9ab9258d4bf953c7fa474227f43ddaae2072ab1314e2399437ecd5c0ce",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "84750660a2ee26710f52c4802b7a9e9ded0943e4e8cf5a6c75332ca700ea38c8"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0.5",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-240",
+      "riverbed_error_mean": 0.022457768200000002,
+      "incised_both_pct": 22.0,
+      "bank_edge_p95": 0.0058929797593660375,
+      "bank_edge_maximum": 0.010691489087144204,
+      "inputs_sha256": {
+        "nodes.csv": "87068aa456764f08f2f44cdba609ce22785a68b3992cf3fc9518f2bfb9280dc5",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "5ac7bb5d4ad8392f1a9073b9221c69e074b51639de3d094b4a18b89dc215c0e0"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d1",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-240",
+      "riverbed_error_mean": 0.022457768200000002,
+      "incised_both_pct": 70.0,
+      "bank_edge_p95": 0.006292482540467754,
+      "bank_edge_maximum": 0.012414655403485247,
+      "inputs_sha256": {
+        "nodes.csv": "d5c230a071d43578bcf779e1c2b23eda17b18c21c38e8233f5621fcd75887d37",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "4459d63114ebc809b66245a86ce237f81460d79e42226ac02907a576ae6071b1"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d2",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-240",
+      "riverbed_error_mean": 0.022457768200000002,
+      "incised_both_pct": 84.0,
+      "bank_edge_p95": 0.012311075451197955,
+      "bank_edge_maximum": 0.017355746281798413,
+      "inputs_sha256": {
+        "nodes.csv": "20325a009ced408b30f52556fcdc9a3c214df82f34af35f3875b4815b42a7efe",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "401e86672b78c5c5aab10ecab92c9b47d0cf6555fbdafa34b58942354f3fc788"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-dnever",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-240",
+      "riverbed_error_mean": 0.022457768200000002,
+      "incised_both_pct": 84.0,
+      "bank_edge_p95": 0.03426236988135685,
+      "bank_edge_maximum": 0.038860396273859774,
+      "inputs_sha256": {
+        "nodes.csv": "3aa5fef8bd9a7297f76bae2ef6353c06d48b3c812c89146565d492c11faa46b3",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "9f122afcc410d01fb2c9c3a915ac9de3a3c50837fd3b9f52c7706da3dc26e789"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "baseline",
+      "seed": 241,
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-241",
+      "riverbed_error_mean": 0.040876469000000006,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.001866259388647983,
+      "bank_edge_maximum": 0.006148218044516752,
+      "inputs_sha256": {
+        "nodes.csv": "c70a7f0b13a10ba02e356d0e2336087c7518345bb3ed1aee4cb0df8085202108",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "2c8e341a5b152f8922c95d29c6d60116e689e8d381ab2bb52ba4a33d33a32f38"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "control",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-baixo/control/seed-241",
+      "riverbed_error_mean": 0.197368721,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0058497113254736294,
+      "bank_edge_maximum": 0.006381645322231106,
+      "inputs_sha256": {
+        "nodes.csv": "2713733d7b90163823077c5c74592922e40be5f33bad81ba58e97a76e0eb5e63",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "a0b333ccb5dbc855bce4df3bffcfd840ec23778175288971b0b6b658a229b7c0"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-241",
+      "riverbed_error_mean": 0.023376653,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005651397349896839,
+      "bank_edge_maximum": 0.006260262590105479,
+      "inputs_sha256": {
+        "nodes.csv": "4785638d2bfb3a096e2bb1e2d7199feb078d4a6beb1ad1514043452bc6ddf4b7",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "4d4ec1c899c48d2626704b2fe3e911b763ef69a16f61d96cef18a05b1facf597"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0.5",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-241",
+      "riverbed_error_mean": 0.023376653,
+      "incised_both_pct": 20.0,
+      "bank_edge_p95": 0.006050644693285575,
+      "bank_edge_maximum": 0.01196498785854107,
+      "inputs_sha256": {
+        "nodes.csv": "6f4853c65777638df7cdd393612c63d34872774a75201bdcc182bb050384c81d",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "ae79e141178aaaa005a7441d4e1b01991d52c8c529a51f8057ad089b8e2ae6ec"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d1",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-241",
+      "riverbed_error_mean": 0.023376653,
+      "incised_both_pct": 48.0,
+      "bank_edge_p95": 0.0061362000498936435,
+      "bank_edge_maximum": 0.01141700247473303,
+      "inputs_sha256": {
+        "nodes.csv": "ceaa6a4746029d25f42569ce38897a1a5ff9c3988488ed199b4b416b8609f7c7",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "21bc187c9ef259b2cec0b73ec04297c82d81005602428c9ad9df37b35c4b01b4"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d2",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-241",
+      "riverbed_error_mean": 0.023376653,
+      "incised_both_pct": 82.0,
+      "bank_edge_p95": 0.011987868769734733,
+      "bank_edge_maximum": 0.013657891538335317,
+      "inputs_sha256": {
+        "nodes.csv": "3188a9486b8c1805bca68c92dc46ea837cbc93f41fcddd07b41fa92d776414a0",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "74085520f265aba9e03fd06a9b27a97762a28da6a0589d11bd6cbef1ce3227c0"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-dnever",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-241",
+      "riverbed_error_mean": 0.023376653,
+      "incised_both_pct": 82.0,
+      "bank_edge_p95": 0.02941395993393147,
+      "bank_edge_maximum": 0.03857539496190727,
+      "inputs_sha256": {
+        "nodes.csv": "ab45e1c179e07c03dbb81b3bc20124505e5cb1eb8e7e765ec58bc9b67316f430",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "51e43ec19da7a5c935e55cec2dafe8d9964a7cdd22ba3e3e0c9dcff7221cfa5e"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "baseline",
+      "seed": 242,
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-242",
+      "riverbed_error_mean": 0.041674418936170216,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005046767782233748,
+      "bank_edge_maximum": 0.00579674952286884,
+      "inputs_sha256": {
+        "nodes.csv": "0293f024c3a667873f27e42fbd30cf16978eaa5587181082a21b1bcb421eeb2c",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "34364fb4573608b5732261a48e5d45da0c5a92725fa5ba6faccc41db44f4fa7a"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "control",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-baixo/control/seed-242",
+      "riverbed_error_mean": 0.2059070444680851,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0058437574682635544,
+      "bank_edge_maximum": 0.006323052452712477,
+      "inputs_sha256": {
+        "nodes.csv": "40516c4d2369aa9d7ec78150a6fcd44504aff731bbf60ac27d1d0f61afb1e3ee",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "77ad343e1109e0d8082c4d16c907fa734f2a02bdde2373398b7cc1d0a642074e"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-242",
+      "riverbed_error_mean": 0.022602789148936174,
+      "incised_both_pct": 2.1739130434782608,
+      "bank_edge_p95": 0.0057001012382543615,
+      "bank_edge_maximum": 0.006245701315333724,
+      "inputs_sha256": {
+        "nodes.csv": "d7b75a79468e43c2f60931a37309b0eb23cedc59e92ff3f311e39755ee6cc2fa",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "f182eb712f983a774c7fa4b10bfed59fb08fe39139a9fc0092796905e0e30bbd"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0.5",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-242",
+      "riverbed_error_mean": 0.022602789148936174,
+      "incised_both_pct": 15.217391304347826,
+      "bank_edge_p95": 0.005974456592937634,
+      "bank_edge_maximum": 0.008701604805331267,
+      "inputs_sha256": {
+        "nodes.csv": "74446d38fe7d709b6521ab7710231de24102d77efbd1f4ac80c8fb48da74467c",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "60779895115bd0cc9db87d9c31b837df2ce50e7e7a72393fb12227cee711d1da"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d1",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-242",
+      "riverbed_error_mean": 0.022602789148936174,
+      "incised_both_pct": 67.3913043478261,
+      "bank_edge_p95": 0.007305127792011787,
+      "bank_edge_maximum": 0.012768230652984556,
+      "inputs_sha256": {
+        "nodes.csv": "c61bee085bbb8fd7b80c45129902fb04a7bf451794c8907d8cd0ba0ebb80595d",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "811084a8c4938150fbe6f2af228be5ee3bc7b431a37c419b4c17b49c394eb8b2"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d2",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-242",
+      "riverbed_error_mean": 0.022602789148936174,
+      "incised_both_pct": 86.95652173913044,
+      "bank_edge_p95": 0.012312780321998723,
+      "bank_edge_maximum": 0.018735188331645745,
+      "inputs_sha256": {
+        "nodes.csv": "f99d0047cc1f3b7fd5cc5ba87a6abac339253e97ce85de9fafd75d518da12949",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "5f08266fabe03b6434bb3f03d2593c05fc09178013211840f6f6bc27f9e21f3e"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-dnever",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-242",
+      "riverbed_error_mean": 0.022602789148936174,
+      "incised_both_pct": 86.95652173913044,
+      "bank_edge_p95": 0.036365306040796304,
+      "bank_edge_maximum": 0.04291933920091859,
+      "inputs_sha256": {
+        "nodes.csv": "a927e64494fd88f10f2d00386afc612bab0c3ad1f9f820b6c79eb96c5ee4e6b0",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "9c077df0725611793269179605277eb8d94f981258afb29004491ab909c4eb84"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "baseline",
+      "seed": 243,
+      "path": "results/experiment-river/perfil-baixo/baseline/seed-243",
+      "riverbed_error_mean": 0.03683569234042553,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005172765398272596,
+      "bank_edge_maximum": 0.006090517251648832,
+      "inputs_sha256": {
+        "nodes.csv": "165c3c2be1f8ae5472d1583ffd0c2703c9ba019a5610e108fc1938ee69c1f9fb",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "8a9651f01a666c96720da26680b4e81813cfa55a00023d1b9654eaf189e96773"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "control",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-baixo/control/seed-243",
+      "riverbed_error_mean": 0.1914491540425532,
+      "incised_both_pct": 2.1739130434782608,
+      "bank_edge_p95": 0.005778708681027069,
+      "bank_edge_maximum": 0.00648484476370927,
+      "inputs_sha256": {
+        "nodes.csv": "b379693d8a8763b523c7aa0655fb03bc0ae189bb990cffd21c4a4488103bf8a4",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "03c6e17d69f0b8628c98fc61ba2ab0a2fd8327f3e7dda5e8f785496d3ebf37bb"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0/seed-243",
+      "riverbed_error_mean": 0.023463573191489364,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0054503652360584,
+      "bank_edge_maximum": 0.005935993160888074,
+      "inputs_sha256": {
+        "nodes.csv": "8171c7626dc1e096eead9e2ff40367244f9fb0f9d6a21ea1b2105c30a334291b",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "6b5ec5041c2c1f76244f81a15fe51dba9c9e6da53dc61292e3302bcfd359e4fc"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d0.5",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-baixo/channel-d0.5/seed-243",
+      "riverbed_error_mean": 0.023463573191489364,
+      "incised_both_pct": 19.565217391304348,
+      "bank_edge_p95": 0.006173657553211026,
+      "bank_edge_maximum": 0.011182994875677983,
+      "inputs_sha256": {
+        "nodes.csv": "832cda08866361c79eb210ea56829e908f3aeb81bacf0a23b1b0f9faf9ecd666",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "59eb8d42335b3562b0da06a616a204f1ad80277093806eb8b58524757623bbf5"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d1",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-baixo/channel-d1/seed-243",
+      "riverbed_error_mean": 0.023463573191489364,
+      "incised_both_pct": 65.21739130434783,
+      "bank_edge_p95": 0.006266662772114039,
+      "bank_edge_maximum": 0.011823007915323109,
+      "inputs_sha256": {
+        "nodes.csv": "a68dac5082c8f062f1dc31341ae6d721d2433b8d9ef4239352ec9ef52e0055cd",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "0cc7b97fa0f4a901c2afe8507371aee566b5c171d35566c5cffb30d35dbdeb55"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-d2",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-baixo/channel-d2/seed-243",
+      "riverbed_error_mean": 0.023463573191489364,
+      "incised_both_pct": 86.95652173913044,
+      "bank_edge_p95": 0.011981687125150912,
+      "bank_edge_maximum": 0.012969545589284263,
+      "inputs_sha256": {
+        "nodes.csv": "8cd95298b530bc9756a1d7beab1e108628ab8b31ab3bca13efc0cb8c0a2a9071",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "cdfbca0fdf1ebc0de2fe3fd49bfb02fed9fcbe677438fffd424a2077b6d93635"
+      }
+    },
+    {
+      "profile": "baixo",
+      "mode": "channel-dnever",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-baixo/channel-dnever/seed-243",
+      "riverbed_error_mean": 0.023463573191489364,
+      "incised_both_pct": 86.95652173913044,
+      "bank_edge_p95": 0.03292952853969601,
+      "bank_edge_maximum": 0.03760573687142111,
+      "inputs_sha256": {
+        "nodes.csv": "d8efaec917806e74faddd4d14fea3ef9b7c9158d20bbff028e2135cab4b25b92",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "75092a5552aa49204dbd9142d6cdb0ea7bfd8d3302ed2a6059a02faa8822b251"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "baseline",
+      "seed": 239,
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-239",
+      "riverbed_error_mean": 0.09563718979591837,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0,
+      "bank_edge_maximum": 0.005940821988635084,
+      "inputs_sha256": {
+        "nodes.csv": "d8b199ec1573114a5a601d5e8196f80ac6172d695469dfa9e8cee7b653f2145c",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "d67f589f36e844538c507c0c45600bc572a5589596636b751f2d87772d833c8d"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "control",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-terreno/control/seed-239",
+      "riverbed_error_mean": 0.07202775306122448,
+      "incised_both_pct": 2.127659574468085,
+      "bank_edge_p95": 0.005395546592512129,
+      "bank_edge_maximum": 0.006184030798790053,
+      "inputs_sha256": {
+        "nodes.csv": "84a10ff6fe1a65ddc1391262a9c97c1c52c98f27740856e4dd31e69c20f0ad13",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "d64cc20baa77b7f0e0d44f7038e91bfbe8651f7bc69e97e03e81305cae2dfd9f"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-239",
+      "riverbed_error_mean": 0.02476617346938775,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005543046695101281,
+      "bank_edge_maximum": 0.006234777329441265,
+      "inputs_sha256": {
+        "nodes.csv": "04e9dd593115ff20346e1b9e3dde7357d5ce238d65521495285db88230c521b2",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "b16559f4757ecef9d7db7187e74343aa3dd25bab46da4676ba1db8f78e1d417f"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0.5",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-239",
+      "riverbed_error_mean": 0.02476617346938775,
+      "incised_both_pct": 4.25531914893617,
+      "bank_edge_p95": 0.005352099577811557,
+      "bank_edge_maximum": 0.006133492343748027,
+      "inputs_sha256": {
+        "nodes.csv": "1d7086ab20864e9bab7cdcb05e24185c34bed04d2ae8c2012eb334bf9a9716f8",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "e484403f1367560f49d5a619c3090326ca85eefd10447b05ce21cf39e1880e06"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d1",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-239",
+      "riverbed_error_mean": 0.02476617346938775,
+      "incised_both_pct": 21.27659574468085,
+      "bank_edge_p95": 0.005998595285733225,
+      "bank_edge_maximum": 0.008332154086679026,
+      "inputs_sha256": {
+        "nodes.csv": "c35dab9853c1c484e9d83bc855a8aa95185c0a6a51ed0b0c321a325c30089e54",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "dad01d43c3ab1f42a7a7fef2da89f695dc2b9f56b3e6ed0b0bfa86ce8c4ab89f"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d2",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-239",
+      "riverbed_error_mean": 0.02476617346938775,
+      "incised_both_pct": 34.04255319148936,
+      "bank_edge_p95": 0.010734109797118018,
+      "bank_edge_maximum": 0.011999853907158973,
+      "inputs_sha256": {
+        "nodes.csv": "a276e04517b73254795a88941f6c0c6c0b3bdf04c0254fee57363f923365473e",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "3c70b4a152f4a49e1070e3c69bacfe9cdb9b12ea4a91711e737435b39f66a341"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-dnever",
+      "seed": 239,
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-239",
+      "riverbed_error_mean": 0.02476617346938775,
+      "incised_both_pct": 31.914893617021278,
+      "bank_edge_p95": 0.022147519752881196,
+      "bank_edge_maximum": 0.02436427449008282,
+      "inputs_sha256": {
+        "nodes.csv": "3a4e92dc1fa6c23e4d228dbaf75cbbe6f009342202948ddff63043255ae50b69",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "0f9b70ef556879d1dc958b1006a408a64c2d0000d9274ee1175aa0b345b5346c"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "baseline",
+      "seed": 240,
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-240",
+      "riverbed_error_mean": 0.09262999200000001,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0047324834242556775,
+      "bank_edge_maximum": 0.0058919163582185794,
+      "inputs_sha256": {
+        "nodes.csv": "c0f3ef931858487c57ecce4433a2a2d1f44c9f0abee882c1f52505cdca46f550",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "9db3dbbd543fa7d5f38411eb30414fdc0aaba92a8cc73667f0a3f18d242f42ff"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "control",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-terreno/control/seed-240",
+      "riverbed_error_mean": 0.08711945199999999,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005857265879509565,
+      "bank_edge_maximum": 0.006142189772928419,
+      "inputs_sha256": {
+        "nodes.csv": "b710c03c65ab12294b57694b6df50ae25ace33d9b2e67c4e4f402e7b5b99c7bf",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "9c89c7f382113e6c42de307d3455dc7da1190b5e955a00153e989c07f872ead4"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-240",
+      "riverbed_error_mean": 0.024796535999999994,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.00546601427932865,
+      "bank_edge_maximum": 0.006406281727741284,
+      "inputs_sha256": {
+        "nodes.csv": "59fa6e4ac351a1d63781255146a6e6fa568a3bf2b800f6654caa7316bd416858",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "e91a67903949a4c91e776eac0c0ee8205ffb4f950c8e9836695e47c27b958c32"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0.5",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-240",
+      "riverbed_error_mean": 0.024796535999999994,
+      "incised_both_pct": 4.0,
+      "bank_edge_p95": 0.005624827704993228,
+      "bank_edge_maximum": 0.006161025925788344,
+      "inputs_sha256": {
+        "nodes.csv": "437a8d0b93a1259d1f43ac473ba57d4aa9ed0c66061132a33a45d037add7f01d",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "2c10d2e733676f692a528fe7fa612d1823cfb1c60c26afd1880810c570a88284"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d1",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-240",
+      "riverbed_error_mean": 0.024796535999999994,
+      "incised_both_pct": 10.0,
+      "bank_edge_p95": 0.005982006391073375,
+      "bank_edge_maximum": 0.008360034843502891,
+      "inputs_sha256": {
+        "nodes.csv": "bef4253e21cc913b41e583b2b9c2028726e0ffaa636b1778d59e1198e0ec5c96",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "7f81b3264f50213bf39b087307258eae6358e5c65e5aed070995956511bbc893"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d2",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-240",
+      "riverbed_error_mean": 0.024796535999999994,
+      "incised_both_pct": 40.0,
+      "bank_edge_p95": 0.011304348810010646,
+      "bank_edge_maximum": 0.013227973989937903,
+      "inputs_sha256": {
+        "nodes.csv": "1009ddc1a4a9d11c36e8d960aa3d64411e44d1d79329fa4c051ed76ecca1e8a4",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "58789c236a56044e0f871ffc930d76ee5737f7d1622b7b00834db69ee0171266"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-dnever",
+      "seed": 240,
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-240",
+      "riverbed_error_mean": 0.024796535999999994,
+      "incised_both_pct": 46.0,
+      "bank_edge_p95": 0.019324400638373616,
+      "bank_edge_maximum": 0.02575338278860726,
+      "inputs_sha256": {
+        "nodes.csv": "5949f569a59d9b212f163460511efeeea24e14e71a8976297cfd34d968d2ec54",
+        "edges.csv": "317d8922a40156eac39e3a22430a38a88065655720e0d05d9b6a84a81f3687a1",
+        "run_info.txt": "6a6b38a87e308a4b75a96a13eca2c3be7e5f354bdf36bea637e840f214f9927e"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "baseline",
+      "seed": 241,
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-241",
+      "riverbed_error_mean": 0.097486972,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.001866259388647983,
+      "bank_edge_maximum": 0.006148218044516752,
+      "inputs_sha256": {
+        "nodes.csv": "4af6fa31edd2aa5f458019c8ab3b6c81052b3aaf0f31d3b96900724bdd9d12c4",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "5aaa76cc77bb0531761d976df70af64376dcf8ecbe248250fa9daa120eb35add"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "control",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-terreno/control/seed-241",
+      "riverbed_error_mean": 0.07947942399999999,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0058497113254736294,
+      "bank_edge_maximum": 0.006381645322231106,
+      "inputs_sha256": {
+        "nodes.csv": "cc1f6a2aba7f352e89576a50990327b54c8514b69d9715c2c1092dd2188d4c53",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "2f2262b2c2269b8692a44e2dc039556899641abc51b9106990f8edd25ab1414a"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-241",
+      "riverbed_error_mean": 0.023931807999999992,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005531908368660971,
+      "bank_edge_maximum": 0.005995257874881936,
+      "inputs_sha256": {
+        "nodes.csv": "8ad9f3461cae8f91e4477401854412e9182316211aa173215438648d68ebedb7",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "86eb9a0a44c2422d5f8bb0d26a3116df2391c899e7a4d49e0313b3244e0ed3a8"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0.5",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-241",
+      "riverbed_error_mean": 0.023931807999999992,
+      "incised_both_pct": 2.0,
+      "bank_edge_p95": 0.005871355937878167,
+      "bank_edge_maximum": 0.00621468354182246,
+      "inputs_sha256": {
+        "nodes.csv": "b1f9386cc6d80853fd787780072399f7121ea9ea0af91be58fe18688a1393bb1",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "eca15e57592466a23f16b95276c93b4efb80c7719b98b13b66cd9b65d4531ac9"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d1",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-241",
+      "riverbed_error_mean": 0.023931807999999992,
+      "incised_both_pct": 8.0,
+      "bank_edge_p95": 0.00608071153838105,
+      "bank_edge_maximum": 0.006381645322231106,
+      "inputs_sha256": {
+        "nodes.csv": "511f2e34d62e140b6da38d3894b71a8daf74dfc34ee3ff0af5fe45f20fd25e58",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "08d53c79b75d2d43a24fc8a5161c57f11eab4c9e1dab6738b62bd734c4a27e0d"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d2",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-241",
+      "riverbed_error_mean": 0.023931807999999992,
+      "incised_both_pct": 40.0,
+      "bank_edge_p95": 0.011152932183569737,
+      "bank_edge_maximum": 0.012296463382665115,
+      "inputs_sha256": {
+        "nodes.csv": "eec484271fefb52794b186404ddfc6262a8947a41e2113d6a7e617e2324be79f",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "582ec5603e4e4a6652afceaf99fd3856f7945187c642d956b370205a67bea917"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-dnever",
+      "seed": 241,
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-241",
+      "riverbed_error_mean": 0.023931807999999992,
+      "incised_both_pct": 30.0,
+      "bank_edge_p95": 0.016866928331035178,
+      "bank_edge_maximum": 0.02459292676533023,
+      "inputs_sha256": {
+        "nodes.csv": "469879bccb6c7c20c31ad9429e23d27ee20575371be214b21db0e4da6cb35f1f",
+        "edges.csv": "cd8010b0c03b0c16d38c39e1b396a1f593c61fb7c6c2605fcc192e13da9a56e2",
+        "run_info.txt": "0a0da6d2e311abc0638ca94bd49a04188e47fbc8701e14dd4e8cad66193edbe3"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "baseline",
+      "seed": 242,
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-242",
+      "riverbed_error_mean": 0.10089090425531914,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005046767782233748,
+      "bank_edge_maximum": 0.00579674952286884,
+      "inputs_sha256": {
+        "nodes.csv": "94406ea22cb55d44c3b74a7c72c141b173f50e3e8a20af6208204eb628c9533b",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "6c5b20776a950fa7314847bea681d2a55ebf08ed57781b47bbc19019d761868f"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "control",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-terreno/control/seed-242",
+      "riverbed_error_mean": 0.08179559787234042,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0058437574682635544,
+      "bank_edge_maximum": 0.006323052452712477,
+      "inputs_sha256": {
+        "nodes.csv": "8a4aa74f90106aa1149c71f96f6b291b8ca41ff098ffb3eb2529b6f5b1c36a2d",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "dcea59ad272f5b922a8db67dd3ec4ea534f6a2455aa9977d977da542154bd3fd"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-242",
+      "riverbed_error_mean": 0.024571810638297865,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005815942268800232,
+      "bank_edge_maximum": 0.0062859105507706535,
+      "inputs_sha256": {
+        "nodes.csv": "8d9297096101df9570cab88e2aba046a6411f678d25374357a4f45d148a0781d",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "d53a4a4f33a40e68b36db70a780e7c56d5236369d1af017b409198a559ac2bf7"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0.5",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-242",
+      "riverbed_error_mean": 0.024571810638297865,
+      "incised_both_pct": 2.1739130434782608,
+      "bank_edge_p95": 0.00589609295843592,
+      "bank_edge_maximum": 0.006384086985836438,
+      "inputs_sha256": {
+        "nodes.csv": "f12f40a8b7009c506708b06e2ff6b1e8ac0b1bf12d446b3ab12b504e658394d7",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "dc7519608b5078bec57a3ff813d209f6aea7363d4a73039189e4f3819ac21224"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d1",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-242",
+      "riverbed_error_mean": 0.024571810638297865,
+      "incised_both_pct": 15.217391304347826,
+      "bank_edge_p95": 0.005860790130701931,
+      "bank_edge_maximum": 0.006245113603464064,
+      "inputs_sha256": {
+        "nodes.csv": "79e5c3e19406d6b268dc6b5b9e3c75834bad75faf53da1d2565906154f6f87fd",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "fba7f89cbcaa88201de2382ab2fcf48022b70aadcff945127dd50620c7bfc7b3"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d2",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-242",
+      "riverbed_error_mean": 0.024571810638297865,
+      "incised_both_pct": 43.47826086956522,
+      "bank_edge_p95": 0.011033259636603836,
+      "bank_edge_maximum": 0.012245090258170926,
+      "inputs_sha256": {
+        "nodes.csv": "b505ef7ff3f45c5d9819eb49f38d424c337e36e7149f51f8b5f2dcee3dea426c",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "8cb04e5a39c479fab759835d143786e2ff6624a6f1a2358d9a59069ed4395562"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-dnever",
+      "seed": 242,
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-242",
+      "riverbed_error_mean": 0.024571810638297865,
+      "incised_both_pct": 45.65217391304348,
+      "bank_edge_p95": 0.022421159178805085,
+      "bank_edge_maximum": 0.028867576349765764,
+      "inputs_sha256": {
+        "nodes.csv": "d3ccda9f382657c33fc3598b3c27e0e81785847932c5717bb90d9ce36d617323",
+        "edges.csv": "05af34a77f31e76bcf33cd8e4ed3a0623da2791b105480fa692e68fecc7b5572",
+        "run_info.txt": "26243bb1cd75b27e471d2c4d2838e6b51758114d70f4b4ba2e7965ea8cf184cc"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "baseline",
+      "seed": 243,
+      "path": "results/experiment-river/perfil-terreno/baseline/seed-243",
+      "riverbed_error_mean": 0.10586193617021276,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.005172765398272596,
+      "bank_edge_maximum": 0.006090517251648832,
+      "inputs_sha256": {
+        "nodes.csv": "91d41bfea1dc3286314fcea4fd862f68c3ba0165874f1ef756c8125603474836",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "611be1bff21c92e1757aae22263ae25e65cade5a617ac20ee345ae9c8086eda7"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "control",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-terreno/control/seed-243",
+      "riverbed_error_mean": 0.07874176170212766,
+      "incised_both_pct": 2.1739130434782608,
+      "bank_edge_p95": 0.005778708681027069,
+      "bank_edge_maximum": 0.00648484476370927,
+      "inputs_sha256": {
+        "nodes.csv": "0ff533747c669fdb9b6fb27aea9dc61e306bae85869ba1c6a80ef1216f178d64",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "23537d7f46d16ab685a49a8a98e0a11a6ae9300c1dbfc0dfa3851b055df5d614"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0/seed-243",
+      "riverbed_error_mean": 0.024398029787234037,
+      "incised_both_pct": 0.0,
+      "bank_edge_p95": 0.0052942386981384,
+      "bank_edge_maximum": 0.0058014075923539755,
+      "inputs_sha256": {
+        "nodes.csv": "3334b7a8ec19ad8b127bd0331d60720318102d3057609cbc9fc0a74a1801fd6a",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "eb5444f2fb3a41fe6cb74b1eb46912b0074a37fdd144f69b90da2cf9b321f481"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d0.5",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-terreno/channel-d0.5/seed-243",
+      "riverbed_error_mean": 0.024398029787234037,
+      "incised_both_pct": 2.1739130434782608,
+      "bank_edge_p95": 0.005566923564114416,
+      "bank_edge_maximum": 0.006425062908705064,
+      "inputs_sha256": {
+        "nodes.csv": "e0c4a5c34ee96b3ca6905414016aada17c773ddd65bc41fd62ea3402edd86797",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "45d6ab2fe6d7a614ae0b62586f8f08a43cb93041975d57f2355c2a1bdc37c911"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d1",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-terreno/channel-d1/seed-243",
+      "riverbed_error_mean": 0.024398029787234037,
+      "incised_both_pct": 21.73913043478261,
+      "bank_edge_p95": 0.0061224997629663,
+      "bank_edge_maximum": 0.006490775516860099,
+      "inputs_sha256": {
+        "nodes.csv": "234024c75b6cffbca185756307ec09d9fe509a2f3ca254415cb9c6d3557f4027",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "9d95630e7ce0d8033a37daf8d721e0bd744e8949bbbc3d3124130781db683878"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-d2",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-terreno/channel-d2/seed-243",
+      "riverbed_error_mean": 0.024398029787234037,
+      "incised_both_pct": 26.08695652173913,
+      "bank_edge_p95": 0.011072406771763252,
+      "bank_edge_maximum": 0.01252273566746803,
+      "inputs_sha256": {
+        "nodes.csv": "a977de3ce25ac6a10bd63ff14f52ff2ef87882a5cd976e4234896866a7275fa9",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "be8c0e5631c6d515bf9c35303dc8ec052d61581b3df4964e6fbbf230c58bb7bd"
+      }
+    },
+    {
+      "profile": "terreno",
+      "mode": "channel-dnever",
+      "seed": 243,
+      "path": "results/experiment-delay/perfil-terreno/channel-dnever/seed-243",
+      "riverbed_error_mean": 0.024398029787234037,
+      "incised_both_pct": 34.78260869565217,
+      "bank_edge_p95": 0.019679571918873782,
+      "bank_edge_maximum": 0.025070454149481673,
+      "inputs_sha256": {
+        "nodes.csv": "129b92d963b2dd17677fbe9c697eb15526c4af2107affafcce6d29a5d09d87fe",
+        "edges.csv": "a397114792512e128bb107fee2e6247162b68df24a72a206d1a25f60600f3c49",
+        "run_info.txt": "9ed7e1674a4c24380b2c939914089200b017b2691e3f4e752de67dba91b42de1"
+      }
+    }
+  ]
+}

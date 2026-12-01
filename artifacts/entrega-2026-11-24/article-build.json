@@ -1,0 +1,38 @@
+{
+  "status": "version for the 29/11/2026 delivery",
+  "format_decision": "official course template (paper/modelo-oficial/artigo_cg_conferencia.tex), used through paper/modelo-cg2026.tex with the preamble unchanged",
+  "tools": {
+    "pandoc": "pandoc 3.9",
+    "latexmk": "Latexmk, John Collins, 15 June 2025. Version 4.87"
+  },
+  "sha256": {
+    "paper/artigo.md": "17dbf096ba7af568bcd00cbfea4b5b3904202496ca25d8e496291cee3837cbd1",
+    "paper/artigo.tex": "013293c762a4018d980ffb2753f7db3d57c1d575e562f30fefb843a86cc0a7c4",
+    "paper/modelo-cg2026.tex": "bf250867e68d44ed39e676fc7c00fc8e88ee24934650f8cde5ffa2a7afc790c6",
+    "paper/tabela-principal.tex": "22a444fd3786f4324a0bf94300f0e92fb66135395c0e029b1e9acb26fd433841",
+    "paper/referencias.bib": "415f1857ed24050d2770221335015a3e76cbdfc111291c40d338a7eba2136089",
+    "paper/tabela-artigo.lua": "e96832c924ef931a3d03d9628f915e03edf6e2b7bbcda3b319ce16c1bed5b83a",
+    "scripts/build_article.py": "76b0a56532e7e978d14d0e970c5e436f0f7ae71e9666eba582d648c0c4f48941",
+    "output/pdf/artigo.pdf": "9e9b67c94f306eb0159731e3794213f532fef8f67030573c5385548d25e28452",
+    "artifacts/execucao-2026-11-21/e3/report.json": "392d18dc4d568d0a6330e9c77d717b835adb7a5c2692b4522801c38ce81c31c9",
+    "artifacts/execucao-2026-11-21/e5/report.json": "9a1fb4d14023b8de0bd3ad4cf7540ba29b0d2877d7b9c4ac3d984a8be82c7723",
+    "paper/figures/campos-e-guia.pdf": "7d21230a00e01613996677453c56911d0df25340360efef3cc5decfbffc20edf",
+    "paper/figures/compromisso.pdf": "3a15efc643f3905602528f4af86568e446cc02281ea6967408607fbbd34c47e7",
+    "paper/figures/erro-nos-campo.pdf": "47d8c0023c844c44885a6165bbd148d56dee16983d783e96e2c2d27af85c426d",
+    "paper/figures/perfil-transversal.pdf": "bc7070e5c3710e7c71bb9aa1b767d36505d0578a88612a501a20d2aa7f7df2a0",
+    "paper/figures/pipeline.pdf": "8df5de4edbe0a7d09c87ef0ccf022633ef4573c3111d2597237c14addb9fc36a",
+    "paper/gerado/fig-drenagem-baseline.tex": "e93b7b0c8e7a3e26cb5acb18c04bb51d157e88ba3a75b8d6a1cfa3a858c770f5",
+    "paper/gerado/fig-drenagem-control.tex": "4f13d6bf6aa84737d2ca79484c4e4dd3180f5d6ef9ea5268265e65d421b120bd",
+    "paper/gerado/fig-drenagem-ddois.tex": "0463808556864a695d7cdd820ee87bfc4eee76e625e8cbc6771751df47b06d08",
+    "paper/gerado/fig-drenagem-reserve.tex": "513525989e85dd5903ee55eb65c23ed8a3171054a29b81921cf173a431f2fb80",
+    "paper/gerado/fig-troca.tex": "27cd736ca8618e8cccb66cbc3ace75abf1412408dfc03a0d1eb4be6642b69b92",
+    "paper/gerado/numeros.tex": "bffe4a60db0fbd089320925553de41c8b9dd0ea61bfccdade2572852342b42da",
+    "paper/gerado/tab-criterio.tex": "6489a4deaa7199abf28dc4270c3dd3e35e06332ad63a561cac341a4d7f1ca391",
+    "paper/gerado/tab-perfis.tex": "8ca0622cacbcf0ba672a1ef26fb192f0513e00e516520862b99e07693e81485d",
+    "paper/gerado/tab-resultados.tex": "255945833514e4c146d21c21a7d7dbbdb28ab20fab385f79bec3bd2d921d8126",
+    "paper/gerado/terreno-baseline.png": "6259766d52c87ba2b0fb2cf6d2bce202e6353bab44b4462c35506d3aaa7d1260",
+    "paper/gerado/terreno-control.png": "0454342df28f163f5bff39f6e9499f995aef71eac603ebd441fef4dd1331763c",
+    "paper/gerado/terreno-ddois.png": "5950168b903e6f5aa22b1a04f3546aa937486473d7bb2f740af177ebe8a024e0",
+    "paper/gerado/terreno-reserve.png": "a427891244798f7f0814b24b7275c6fccf43e4feb08fdaa84a507801db2803f5"
+  }
+}

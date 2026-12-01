@@ -1,0 +1,4 @@
+Dropped Escape call with ulEscapeCode : 0x03007703
+[Zones graph] nb particles: 3027
+[River] "channel" seed 240 : 49 river nodes, 0 gaps, 490 on target, 0 already assigned, 0 forced
+Experiment written to "../../../results/experiment-confirm/perfil-baixo/pente-duplo-fechado/seed-240/"

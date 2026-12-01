@@ -1,0 +1,172 @@
+{
+  "status": "frozen before generation of any terrain",
+  "rule": "Gera e congela rios sintéticos para testar as variantes em outros traçados (experimento 6).\n\nRegra (fixada antes de gerar qualquer terreno; ver docs/experimentos-drenagem.md):\n  1. Terra e costa vêm do grafo de uma execução já publicada (controle, perfil baixo, semente 239): o grafo só\n     tem nós sobre a terra, e os nós de borda são a costa. \"Distância à costa\" conta também a borda da caixa\n     do domínio, porque a terra chega até ela.\n  2. Fozes: nós de costa junto ao mar (a mais de 20 m da borda da caixa), ordenados ao longo da linha da costa\n     pelo ângulo em torno do canto do mar (-500, 500); escolhidos nos quantis 0,1; 0,3; 0,5; 0,7; 0,9.\n  3. Nascente comum: o nó mais distante da costa e da borda (o \"interior\" da ilha). Cada execução tem um rio\n     só, então rios diferentes podem terminar no mesmo lugar sem se encontrarem.\n  4. Traçado: caminho de menor custo no próprio grafo (sempre sobre a terra), da foz até a nascente. O custo\n     de cada aresta é comprimento x (1 + 0,8 ruído) x (1 + 30 / distância à costa). O ruído é um campo suave\n     em [0, 1], soma de 3 senoides com direção, comprimento de onda (150 a 300 m) e fase sorteados por um\n     gerador com semente fixa, um por rio (2026 + índice da foz); ele faz o rio serpentear. O segundo fator\n     afasta o rio da costa.\n  5. Válido se, depois dos primeiros 100 m, o traçado fica a pelo menos 30 m da costa (fora da faixa da foz),\n     e se é admissível no grafo de **cada uma das 5 sementes** (239-243; grafos dos controles publicados),\n     com a mesma projeção do AppIso: passo de r/4 ao longo do traçado, nó mais próximo, sem lacunas entre nós\n     consecutivos e a no máximo 3r do traçado. Se inválido, novo sorteio do ruído, até 50 tentativas por foz\n     (contadas no manifesto).\n  6. Perfil: o do perfil baixo original (0 na foz, 0,15 na nascente), em função do comprimento relativo,\n     reamostrado em 26 pontos ao longo do caminho. O comprimento varia de rio para rio: o traçado original\n     tem 613 m, mas o ponto mais interior fica a ~324 m da costa ou da borda.\n  7. Mapa P de cada rio: mesma receita do segundo traçado do colega (gaussiana em torno do traçado, largura\n     efetiva de 50 m depois da potência 4), 512 x 512.",
+  "graph_source": "results/experiment-delay/perfil-baixo/control/seed-239",
+  "original_trace": "experiments/river-fig11-perfil-baixo.csv",
+  "rng_seed": 2026,
+  "original_length_m": 613.5,
+  "source_node": 1118,
+  "source": [
+    152.5,
+    -176.173
+  ],
+  "rivers": [
+    {
+      "name": "rio-1",
+      "quantile": 0.1,
+      "attempts": 3,
+      "mouth_node": 579,
+      "mouth": [
+        -386.798,
+        -84.7661
+      ],
+      "length_m": 699.1,
+      "straight_m": 547.0,
+      "waves": [
+        [
+          2.8253,
+          272.2,
+          4.3051
+        ],
+        [
+          4.2687,
+          181.5,
+          1.5803
+        ],
+        [
+          6.157,
+          289.4,
+          5.0588
+        ]
+      ]
+    },
+    {
+      "name": "rio-2",
+      "quantile": 0.3,
+      "attempts": 1,
+      "mouth_node": 259,
+      "mouth": [
+        -196.218,
+        -171.839
+      ],
+      "length_m": 373.2,
+      "straight_m": 348.7,
+      "waves": [
+        [
+          0.6807,
+          219.6,
+          0.0852
+        ],
+        [
+          2.0262,
+          210.9,
+          5.6822
+        ],
+        [
+          1.1529,
+          177.0,
+          3.7406
+        ]
+      ]
+    },
+    {
+      "name": "rio-3",
+      "quantile": 0.5,
+      "attempts": 1,
+      "mouth_node": 565,
+      "mouth": [
+        -155.221,
+        63.0793
+      ],
+      "length_m": 404.6,
+      "straight_m": 389.8,
+      "waves": [
+        [
+          2.2312,
+          176.8,
+          0.1747
+        ],
+        [
+          2.2764,
+          294.4,
+          4.125
+        ],
+        [
+          1.1796,
+          243.4,
+          2.2343
+        ]
+      ]
+    },
+    {
+      "name": "rio-4",
+      "quantile": 0.7,
+      "attempts": 1,
+      "mouth_node": 1727,
+      "mouth": [
+        36.5117,
+        153.551
+      ],
+      "length_m": 365.0,
+      "straight_m": 349.5,
+      "waves": [
+        [
+          4.5245,
+          222.6,
+          5.8045
+        ],
+        [
+          4.6763,
+          299.2,
+          5.3381
+        ],
+        [
+          3.2689,
+          229.5,
+          1.8105
+        ]
+      ]
+    },
+    {
+      "name": "rio-5",
+      "quantile": 0.9,
+      "attempts": 1,
+      "mouth_node": 1918,
+      "mouth": [
+        13.6013,
+        353.981
+      ],
+      "length_m": 644.5,
+      "straight_m": 548.0,
+      "waves": [
+        [
+          1.7954,
+          205.8,
+          3.1473
+        ],
+        [
+          2.9472,
+          218.7,
+          2.7442
+        ],
+        [
+          5.2116,
+          259.1,
+          1.8711
+        ]
+      ]
+    }
+  ],
+  "sha256": {
+    "rio-1.csv": "895ff5bb65bbb91afce2bb8cb3aebfb9bbf1aa598f9d319d983eae9e35a74e3c",
+    "rio-1-proba.png": "bdd9e1d89516fa555941da532a0ec640a28540293812419714f003a93bc89c4c",
+    "rio-2.csv": "d63767383545ca3ce34ff04419f8751a2250f38ca75c027432b1491267b73cfb",
+    "rio-2-proba.png": "e350a4011a1b792ff0316541b9a4a35deb82bd6f8b8c73fe813c74877db35e39",
+    "rio-3.csv": "fefa4e27104295b216a3e61821bcc3912c035588b40f35c1ab146c317b52c94c",
+    "rio-3-proba.png": "661e7fa65a421cf4f43f7c1c9b00bfb35ad4a3430a26d137f596341fd26248e6",
+    "rio-4.csv": "1186db61efd34e7a781a12c2730d2c028fbeb19c30cdabe7756f316ae70a0fe2",
+    "rio-4-proba.png": "8ead05a7acdbb6d19daa5375edb08ccc18ede7051ce075dbca8cdf1cf5218a82",
+    "rio-5.csv": "02e957a20ce1c3ddfdcd3b8446855c74354c3b4b2a80a12b8c66e5eb510ac55d",
+    "rio-5-proba.png": "f3c1d72b86b0ed48115bea3905775267f83384017ddc3660a4149d776b26c166"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "case": "original",
+  "stage": "reconstructed field; not hydraulic certification",
+  "sections": "2m step, +/-60m; incomplete/ambiguous sections excluded",
+  "groups": [
+    {
+      "profile": "baixo",
+      "mode": "channel-d2-w30",
+      "n": 1,
+      "nodal_bed_mae": 0.023304812571428572,
+      "nodal_incised_pct": 85.1063829787234,
+      "field_bed_error_mean": 0.032957098324927665,
+      "field_incision_pct": 52.38095238095238,
+      "field_gradient_p95": 0.006320480913242187,
+      "field_gradient_max": 0.010347828345532467,
+      "field_max_barrier_rise": 0.005854488067300184,
+      "graph_valid": 1,
+      "field_nonascending": 0
+    }
+  ],
+  "runs": [
+    {
+      "path": "artifacts/execucao-2026-11-21/datasets/original/baixo/channel-d2-w30/seed-239",
+      "seed": 239,
+      "nodal_bed_mae": 0.023304812571428572,
+      "nodal_incised_pct": 85.1063829787234,
+      "field_incision_pct": 52.38095238095238,
+      "eligible_sections": 21,
+      "excluded_sections": 26,
+      "field_gradient_p95": 0.006320480913242187,
+      "field_gradient_max": 0.010347828345532467,
+      "receiver": 1764,
+      "mouth_node": 1764,
+      "direct": true,
+      "extension_length": 0,
+      "extension_limit": 17.83203,
+      "selection": "geometry only; shortest adjacent authorized boundary edge, tie by ID",
+      "gaps": 0,
+      "graph_rises": 0,
+      "graph_max_rise": 0,
+      "graph_flat_edges": 46,
+      "graph_course_valid": true,
+      "field_missing_samples": 0,
+      "field_samples": 842,
+      "field_rises": 293,
+      "field_max_rise": 0.000994492237663236,
+      "field_max_barrier_rise": 0.005854488067300184,
+      "field_nonascending": false,
+      "field_bed_error_mean": 0.032957098324927665,
+      "field_rise_tolerance": 1e-06,
+      "inputs_sha256": {
+        "nodes.csv": "fb857ac863f18f110814287779b0fdb8b5b5692836c54cc34f01dc699a1643ab",
+        "edges.csv": "8e3745e09cb0e36b8f9f0e9a807460d4b02a8d3a50222aa69c20891611c5ad68",
+        "run_info.txt": "0acbbbcfce109778fc19ae6868d30dbaa7941ff334ce0590aa8295f71897fd42",
+        "field.json": "6ede316d424b52647ae6b4f02232fb8a4f454d56e0bf6234787fed95eb0889be",
+        "field.bin": "2461388ee1205e3ca1a91136c9a1302db7eaf9b9f56188ef673d12c7c9ddf200",
+        "domain.bin": "ee9b68812540ae6a331a40b962976e4c2c8f848852936ae190c525d0e36e48b2"
+      },
+      "profile": "baixo",
+      "mode": "channel-d2-w30"
+    }
+  ],
+  "rejected_prototypes": [
+    {
+      "path": "artifacts/execucao-2026-11-21/datasets/original/baixo/channel-d2-w60/seed-239",
+      "reason": "ambiguous 7"
+    }
+  ],
+  "confirmation_manifest": null,
+  "selection": {
+    "case": "original",
+    "profiles": [
+      "baixo"
+    ],
+    "modes": [
+      "channel-d2-w30",
+      "channel-d2-w60"
+    ],
+    "seeds": [
+      239
+    ]
+  }
+}

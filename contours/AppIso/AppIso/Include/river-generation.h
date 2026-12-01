@@ -31,6 +31,7 @@ public:
 	{
 		int node;
 		int targetRank;
+		bool immediate = false; // joins the growth front as soon as it is activated, even in Channel mode (bank band)
 	};
 
 	struct Stats
@@ -46,12 +47,13 @@ public:
 	// 0 behaves as Reserve; -1 (default) never joins.
 	void SetSpreadDelay(int ranks);
 
-	void Generate();
+	// False means incomplete/invalid ranks: do not map them to heights or export.
+	bool Generate();
 	Stats GetStats() const;
 
 protected:
 	void PreProcessRiver();
-	void ActivateSeed(int node, bool forced);
+	void ActivateSeed(int node, bool forced, bool immediate = false);
 	void ActivateSeedsOnTarget();
 	void ReleaseDelayed();
 	bool ReleaseNextDelayed();
