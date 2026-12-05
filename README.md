@@ -8,6 +8,20 @@ Projeto de Pesquisa da disciplina de Computação Gráfica (IFNMG, 2026/2). Prof
 
 **Slides do Checkpoint 2:** https://claude.ai/artifact/1UBaWMzWhfY5voAZN24pEk
 
+**Slides da apresentação final:** https://www.canva.com/design/DAHcqiYIzLY/oPse-hM_xw8i2ZZVdX23eQ/edit?ui=e30
+
+## Resumo
+
+**Pergunta:** é possível, dentro do crescimento do método, obter um leito entalhado que capte a água do relevo ao redor tão bem quanto o rio do método original? A resposta se mantém no terreno interpolado?
+
+**Resposta, nas condições avaliadas:** não. Nesta família de métodos, **entalhe e captação continuam em troca**, no grafo e no terreno.
+
+- Atrasar o leito em dois níveis (D2) entalha 85,9% dos nós, mas a bacia do rio cai de 52,8% (referência) para 32,7% do terreno (traçado original, perfil baixo).
+- Faixas ligadas ao leito por corredores não criam poças e deslocam a troca: o pente +2 supera D2 em entalhe e bacia, no grafo, em todos os traçados testados.
+- Nenhuma variante satisfaz de forma robusta o critério no terreno interpolado: a única aprovação é o pente duplo fechado em 1 de 7 traçados.
+
+A contribuição é o mapa desse compromisso, a regra que preserva a garantia do método-base e um conjunto de execuções reproduzíveis nó a nó.
+
 ## Artigo base
 
 B. Huftier, H. Schott, E. Galin, O. Argudo, A. Peytavie, E. Guérin. *Terrain Synthesis and Authoring based on Iso-Contours*. Computer Graphics Forum 45(2), 2026. DOI: [10.1111/cgf.70389](https://doi.org/10.1111/cgf.70389). Código original: [Arches-Team/Contours](https://github.com/Arches-Team/Contours).
@@ -22,7 +36,63 @@ Na seção 6.6, os autores apontam que gerar rios com largura e inclinação var
 - **Métricas medidas:** erro de elevação no leito, nós sem vizinho mais baixo (garantia, no grafo, de não haver bacias endorreicas), forma do vale (leito entalhado nos dois lados, rebaixamento do corredor, degrau entre as margens), drenagem (caminho da água, rede de canais, bacia do rio, área drenada e ordem de Strahler) e tempo de geração. Cada uma está definida no [dicionário de métricas](#dicionário-de-métricas).
 - **Validação:** um critério de "bom resultado" fixado antes de rodar, com base na drenagem e comparado com a baseline (seção [Validação por drenagem](#validação-por-drenagem)).
 - **Terreno reconstruído:** as mesmas propriedades medidas também no terreno final interpolado, com um segundo traçado de confirmação (seção [Estudo no terreno reconstruído](#estudo-no-terreno-reconstruído)).
-- **Artigo:** manuscrito em [paper/artigo.md](paper/artigo.md) (PDF candidato em `output/pdf/artigo.pdf`). Versão alternativa, com os experimentos de drenagem 1 a 12: [paper/artigo-v2.md](paper/artigo-v2.md) (PDF em `output/pdf/artigo-v2.pdf`).
+- **Artigo:** manuscrito em [paper/artigo.md](paper/artigo.md) (PDF candidato em `output/pdf/artigo.pdf`). Versão 2, com os experimentos de drenagem 1 a 12: [paper/artigo-v2.md](paper/artigo-v2.md) (PDF em `output/pdf/artigo-v2.pdf`).
+
+### Leito prescrito e atraso do espalhamento
+
+A entrada é uma polilinha `x,y,elevation`, da foz para a nascente. Cada nó do leito fica reservado até o crescimento chegar à sua senha-alvo. Com atraso `D`, medido em níveis do histograma, ele só passa a espalhar o crescimento depois de mais
+
+```
+Δ = arredondar(D · n / K)
+```
+
+senhas, em que `n` é o número de nós e `K = 12` o número de níveis. Com `n = 2986`, D2 corresponde a `Δ = 498`.
+
+### Faixas, corredores e a regra sem poças
+
+Uma **faixa** é um conjunto de nós semeados a uma distância fixa do traçado, com alvo `t*(v)` igual ao nível do leito mais um deslocamento. Sem ligação com o leito, um nó semeado pode ficar abaixo de todos os vizinhos e virar uma poça. Por isso, **corredores** transversais ligam a faixa ao leito, formando um **pente**. Uma busca em largura parte do leito e atribui a cada nó `v`, alcançado a partir de `u`:
+
+```
+t(v) = max( t*(v), t(u) + 1 )
+```
+
+Assim, todo nó semeado tem um vizinho com alvo menor, ativado antes. Nós não alcançados não são semeados. A **barragem** eleva a faixa externa junto à costa.
+
+### Variantes
+
+Em todas as faixas e pentes, o leito usa D2. As distâncias são medidas a partir do traçado.
+
+| Variante | O que é | Opções |
+|---|---|---|
+| Referência | Método original, rio sugerido pelo mapa P | `--experiment baseline` |
+| Controle | Sem rio, mapa P uniforme | `--experiment control` |
+| D0 | Leito prescrito que espalha sem atraso | `--spread-delay 0` |
+| D2 | Leito que espalha 2 níveis depois (a curva do atraso vai de D0 a D4) | `--spread-delay 2` |
+| Sem liberação | Leito que nunca espalha | `--experiment channel`, sem `--spread-delay` |
+| Faixa A | 20–40 m, +1 nível, sem corredores | `--seed-band 20,40,1` |
+| Faixa B | 60–100 m, no nível do leito, sem corredores | `--seed-band 60,100,0` |
+| Pente A | Faixa A com corredores a cada 50 m | `--seed-band 20,40,1,50` |
+| Pente B | Faixa B com corredores a cada 50 m | `--seed-band 60,100,0,50` |
+| Pente +2 | 20–40 m, +2 níveis, corredores a cada 50 m | `--seed-band 20,40,2,50` |
+| Pente duplo | Pente +2 junto com o pente B | `--seed-band 20,40,2,50 --seed-band 60,100,0,50` |
+| Duplo fechado | Pente duplo com barragem e corredores a cada 25 m | `--seed-band 20,40,2,25 --seed-band 60,100,0,25,60,2` |
+| Pente B largo | Pente B com corredores de 40 m a cada 100 m | `--seed-band 60,100,0,100,0,0,20` |
+| Duplo largo | Pente duplo com barragem e corredores de 40 m a cada 100 m | `--seed-band 20,40,2 --seed-band 60,100,0,100,60,2,20` |
+
+### Nomes no código e no artigo
+
+| No código | No artigo e neste README |
+|---|---|
+| `baseline` | Referência |
+| `control` | Controle |
+| `reserve` | D0 |
+| `channel` com `--spread-delay 2` (`channel-d2`) | D2 |
+| `channel` sem atraso | Sem liberação |
+| senha (*rank*) | Ordem de chegada do nó no crescimento |
+| `pente-20-40-n2` | Pente +2 |
+| `pente-60-100-n0` | Pente B |
+
+O modo `passive` não é descrito no artigo.
 
 ## Estrutura do repositório
 
@@ -187,7 +257,7 @@ Limitações conhecidas destes resultados preliminares:
 - O canal tem a largura de um nó (~17 m entre nós vizinhos); o rio pintado da baseline tem ~50 m.
 - O perfil `terreno` usa as alturas do próprio controle; os perfis lineares foram escolhidos pela equipe.
 - O traçado segue só o braço esquerdo do rio da Figura 11.
-- Métricas medidas nas alturas do grafo (12 níveis), não no terreno interpolado.
+- As métricas desta seção usam as alturas do grafo (12 níveis). As medições no terreno interpolado estão no [estudo no terreno reconstruído](#estudo-no-terreno-reconstruído) e na [drenagem no terreno](#drenagem-no-terreno-interpolado).
 
 ## Canal com espalhamento atrasado (varredura)
 
@@ -247,7 +317,7 @@ O que isso mostra: há uma **troca entre forma e captação** (figura em `result
 Cuidados com estas métricas:
 - No nosso método, os nós do rio recebem senhas baixas que sobem da foz para a nascente, então a água do leito desce pela própria fila do rio: o caminho sobre o rio (~100%) é quase garantido por construção. A bacia e a rede de canais dependem do terreno gerado em volta e são as que testam alguma coisa.
 - "Água chega à foz", área drenada e Strahler na foz são frágeis: toda a água do leito sai por um único caminho final, então cada execução vira um "sim ou não" que depende da tolerância de 30 m (na baseline, semente 239, a água desce pelo rio inteiro e desemboca ~70 m ao lado da foz desenhada). Aparecem nas tabelas, mas não entram no critério.
-- A drenagem é medida no grafo (12 alturas), não no terreno interpolado. No terreno interpolado, o percurso do rio não desce sem subir em nenhuma execução (seção seguinte); medir a drenagem também lá é um próximo passo.
+- A drenagem desta seção é medida no grafo (12 alturas). A medição no terreno interpolado foi feita depois, no experimento 10 ([drenagem no terreno](#drenagem-no-terreno-interpolado)): grafo e terreno concordam nas variantes sem faixa baixa, mas não nas que têm faixa baixa.
 
 ## Estudo no terreno reconstruído
 
@@ -323,6 +393,105 @@ Testes dos experimentos (em `tests/`, rodam junto com os 40 anteriores):
 | `test_seed_bands.py` | Regra sem poças nas execuções gravadas: com corredores, todo nó semeado tem vizinho mais baixo e não há poças; as faixas soltas do experimento 2 são o controle negativo (o teste precisa achar as poças delas) |
 | `test_make_rivers.py` | A projeção do gerador aceita o traçado original e o segundo nas 5 sementes e recusa um traçado que entra no mar; regenerar os 5 rios dá os hashes do manifesto (~15 s) |
 
+### Critérios de sucesso
+
+| Critério | Quando vale | Exigências |
+|---|---|---|
+| Original | Experimentos 1 a 4 | Caminho sobre o rio, rede de canais e bacia no grafo ≥ referência; zero poças; erro no leito ≤ referência; entalhe ≥ referência |
+| Revisado | A partir do experimento 5 | Igual ao original, mas o entalhe passa a exigir pelo menos metade do de D2 no mesmo traçado e perfil |
+| No terreno | Experimento 11 em diante | Bacia e caminho no terreno ≥ referência no terreno; entalhe (critério revisado), poças e erro medidos nos nós |
+
+O critério revisado existe porque o rio da referência não entalha, e a trava original valia 0%. O critério no terreno foi definido depois de ver parte dos dados do terreno, o que limita a força das conclusões do experimento 11.
+
+### Resultados consolidados
+
+Traçado original, perfil baixo, média das sementes 239 a 243:
+
+| Variante | Entalhe (%) | Bacia no grafo (%) | Bacia no terreno (%) | Poças por execução |
+|---|---|---|---|---|
+| Referência | 0,0 | 52,8 | 53,9 | 0 |
+| D2 | 85,9 | 32,7 | 32,5 | 0 |
+| Faixa A | 26,3 | 21,8 | 45,0 | 18 |
+| Faixa B | 40,3 | 4,6 | 4,1 | 44 |
+| Pente A | 30,9 | 47,0 | 44,9 | 0 |
+| Pente B | 3,6 | 62,3 | 15,1 | 0 |
+| Pente +2 | 99,6 | 39,8 | 37,8 | 0 |
+| Pente duplo | 80,0 | 53,9 | 42,0 | 0 |
+| Duplo fechado | 36,7 | 60,2 | 57,2 | 0 |
+| Pente B largo | 0,4 | 68,0 | 24,6 | 0 |
+| Duplo largo | 26,3 | 66,4 | 47,2 | 0 |
+
+Em quantos traçados cada condição passa:
+
+| Condição | Traçados rodados | Critério revisado (grafo) | Critério no terreno |
+|---|---|---|---|
+| D2 | 7 | 0 | 0 |
+| Pente B | 7 | 0 | 0 |
+| Pente +2 | 6 | 0 | 0 |
+| Pente duplo | 7 | 1 | 0 |
+| Duplo fechado | 7 | 2 | 1 |
+| Pente B largo | 7 | 0 | 0 |
+| Duplo largo | 7 | 0 | 0 |
+
+Escolhas de autoria e seus custos (perfil baixo, medidas do artigo; bacia em relação à referência, em p.p.):
+
+| Configuração | O que entrega | Custo |
+|---|---|---|
+| Referência | Bacia de 51 a 68% | Sem entalhe; cota livre |
+| D0 | Cotas prescritas | Sem vale; bacia −6 (só no traçado original) |
+| D2 | Entalhe de 28 a 86% | Bacia de −19 a −28 |
+| Pente +2 | Entalhe de 89 a 100% | Bacia próxima da de D2 |
+| Duplo fechado | Bacia de −5 a +3 em seis traçados (−17 no rio 3) | Entalhe de 34 a 53% |
+
+### Os sete traçados
+
+| Traçado | Origem | Entrada |
+|---|---|---|
+| Original | Braço esquerdo do rio da Figura 11 (613 m) | `experiments/river-fig11-perfil-baixo.csv` |
+| Segundo | Original deslocado lateralmente em até 40 m | `experiments/confirm/perfil-baixo.csv` |
+| Rios 1 a 5 | Sintéticos, de 365 a 699 m, gerados por `make_rivers.py` e congelados com hashes | `experiments/rivers/rio-<k>.csv` |
+
+Todos usam o perfil baixo (0 na foz a 0,15 na nascente). Os cinco rios sintéticos terminam no mesmo ponto interior.
+
+### Drenagem no terreno interpolado
+
+```bash
+python3 scripts/field_drainage.py     # todas as condições dos 7 traçados, perfil baixo
+python3 scripts/criterion_field.py    # critério no terreno (results/summary/criterio-campo.md)
+```
+
+1. A saída da água é o mar; a borda da caixa não é saída.
+2. As depressões são preenchidas por *priority-flood* com ε (Barnes et al., 2014).
+3. A direção é a D8, de maior declive.
+4. O rio no terreno são as amostras a até 6 m da linha dos nós do leito.
+
+A correlação da bacia entre grafo e terreno é 0,99 sem faixa baixa (27 pares traçado–condição) e 0,59 com todas as condições (48 pares). No traçado original, a bacia do pente B cai de 62,3% no grafo para 15,1% no terreno.
+
+### Reprodutibilidade
+
+- Os experimentos somam 395 execuções novas. Todas foram regeneradas a partir dos registros e comparadas nó a nó: 395 idênticas.
+- A drenagem usa 530 execuções, geradas no AMD Ryzen 7 5700X com WSL2/Ubuntu 26.04, Qt 6.10.2, GCC 15.2 e CMake 4.2.3, a cerca de 8 s cada.
+- Os 60 casos da avaliação anterior (erro nos nós e no terreno) foram gerados em um Mac arm64, em contêiner Ubuntu 26.04 com as mesmas versões de Qt e CMake. Nos casos conferidos, as duas máquinas produzem nós, senhas e cotas idênticos.
+
+## Conclusão, limitações e trabalhos futuros
+
+O leito só fica entalhado se o relevo ao redor nascer depois dele e acima dele. A água só chega ao leito se esse relevo estiver ligado a ele por caminhos descendentes. Cada corredor que leva água também corta a parede que forma o entalhe. Estruturas estreitas que captam no grafo podem desaparecer na interpolação.
+
+**Limitações**
+
+- Uma máscara, um histograma, um perfil de cotas nos critérios e cinco sementes.
+- Os rios sintéticos terminam no mesmo ponto e usam o mesmo perfil.
+- Larguras de faixa, espaçamento dos corredores e limiares sem estudo de sensibilidade.
+- A bacia de uma variante varia de 2 a 8 p.p. entre sementes; não há teste de superioridade estatística.
+- As faixas criam áreas planas, e o preenchimento com ε dirige a água em linha reta sobre elas.
+- O entalhe das variantes é medido nos nós.
+
+**Trabalhos futuros**
+
+- Medir o entalhe das variantes no terreno.
+- Testar estruturas semeadas largas o bastante para sobreviver à interpolação sem cortar as paredes.
+- Avaliar a sensibilidade aos parâmetros das faixas e a outras máscaras.
+
 ## Arquivos do artigo
 
 O manuscrito é [paper/artigo.md](paper/artigo.md). Para compilar:
@@ -380,6 +549,9 @@ Como ler as comparações: porcentagens são comparadas em **pontos percentuais*
 | Área drenada na foz | Água que chega à costa na zona da foz | % do terreno | Frágil, pelo mesmo motivo | Descritiva |
 | Ordem de Strahler na foz | Hierarquia da rede de canais: 1 = canal sem afluentes; sobe quando dois canais da mesma ordem se juntam | ordem | Maior = rede mais ramificada chegando à foz | Descritiva |
 | Tempo de crescimento | Tempo do Open Eden Growth | ms | Custo da proposta | Descritiva |
+| Bacia do rio no terreno | Terra cuja água passa pelo rio antes do mar, no terreno interpolado | % da terra | Maior = mais captação no terreno que o usuário vê | Critério no terreno |
+| Caminho sobre o traçado no terreno | Parte do percurso da água, do rio ao mar, a até 20 m do rio | % do caminho | Maior = a água segue o rio | Critério no terreno |
+| Terra elevada pelo preenchimento | Depressões fechadas e áreas planas elevadas pelo ε | % da terra | Quanto o preenchimento interferiu | Descritiva |
 | ~~Abaixo das margens imediatas~~ | Comparava a ordem de chegada, e não a altura | % | **Não usar:** ordens diferentes caem na mesma altura (75% por senha contra 0% por altura) | Descartada |
 
 ## Decisões de implementação (provisórias)
@@ -398,6 +570,27 @@ Para rodar um modo isolado (os caminhos são relativos a `contours/AppIso/AppIso
 bash scripts/run.sh --experiment channel --spread-delay 2 --river ../../../experiments/river-fig11-perfil-baixo.csv --seed 239 --out ../../../results/teste/ --stay
 ```
 
+Para o pente duplo (a opção `--seed-band` pode ser repetida):
+
+```bash
+bash scripts/run.sh --experiment channel --spread-delay 2 --seed 239 --river ../../../experiments/river-fig11-perfil-baixo.csv --seed-band 20,40,2,50 --seed-band 60,100,0,50 --out ../../../results/teste/
+```
+
+Sintaxe completa (3, 4, 6 ou 7 valores):
+
+```
+--seed-band interno,externo,deslocamento[,espaçamento[,alcance-barragem,deslocamento-barragem[,meia-largura-corredor]]]
+```
+
+| Valor | Significado |
+|---|---|
+| `interno`, `externo` | Distâncias da faixa ao traçado, em metros |
+| `deslocamento` | Níveis acima do leito |
+| `espaçamento` | Distância entre corredores, em metros (0 ou ausente: sem corredores) |
+| `alcance-barragem` | Distância até a costa em que vale a barragem, em metros |
+| `deslocamento-barragem` | Níveis acima do leito dentro da barragem |
+| `meia-largura-corredor` | Metade da largura do corredor, em metros (0 ou ausente: um nó) |
+
 ## Modificações em relação ao original
 
 O commit com a tag `original` contém o código dos autores (commit `090e35a`) sem alterações. Todas as mudanças da equipe podem ser vistas com:
@@ -412,7 +605,7 @@ git diff original -- contours/
 | Caminhos `../images/` → `../Images/` | 26 caminhos em minúsculas que falhavam no Linux (a imagem carregava vazia, sem erro) |
 | Modo em lote `--figure 11 --out <pasta>` | Gera uma única figura do artigo e fecha (`main.cpp`); sem a opção, comportamento original |
 | Rios com elevação explícita (proposta) | Arquivos novos `river-generation.h/.cpp` (subclasse de `IsoVectoGenerationV1`, sem alterar o original) e `river-experiment.cpp`; opções `--experiment` (`baseline`, `control`, `reserve`, `passive`, `channel`), `--river`, `--seed`, `--spread-delay`, `--stay` |
-| Faixa de margem semeada e pente (branch `experimentos-drenagem`) | Opção `--seed-band interno,externo,deslocamento[,espaçamento]` no modo `channel` (`river-experiment.cpp`, `river-generation.cpp`, `main.cpp`): nós a uma distância fixa do traçado viram sementes que entram na frente na hora. Com espaçamento, corredores ligam a faixa ao leito, com alvos crescentes, sem poças. Sem a opção, idêntico ao anterior (conferido nó a nó) |
+| Faixa de margem semeada e pente (branch `experimentos-drenagem`) | Opção `--seed-band` (sintaxe completa [acima](#decisões-de-implementação-provisórias)) no modo `channel` (`river-experiment.cpp`, `river-generation.cpp`, `main.cpp`): nós a uma distância fixa do traçado viram sementes que entram na frente na hora. Com espaçamento, corredores ligam a faixa ao leito, com alvos crescentes, sem poças. Sem a opção, idêntico ao anterior (conferido nó a nó) |
 | Instrumentação (branch `docs/viabilidade-curso-dagua`) | `field-export.cpp` (terreno numérico), `rank-validation.h`, `growth-regression.cpp` (crescimento bloqueado), guardas em `river-experiment.cpp`/`main.cpp` e protótipo `bank-adaptation.h` (desligado por padrão); as execuções sem as opções novas ficam idênticas às publicadas |
 
 ## Problemas conhecidos
